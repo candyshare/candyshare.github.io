@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- PeerJS WebRTC Signaling Client -->
+  <!-- PeerJS 1.5.4 WebRTC Signaling Client -->
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 
   <style>
@@ -28,18 +28,27 @@
       --track: #E4E4DE;
       --pill: #FFFFFF;
       --border: #D8D8D2;
-      --border-strong: #C6C6BE;
+      --border-strong: #C8C8C0;
       --ink: #141413;
       --muted: #5C5C57;
-      --accent: #141413;
-      --accent-ink: #FFFFFF;
+      --accent: #D93829;
+      --btn-primary-bg: #141413;
+      --btn-primary-ink: #FFFFFF;
       --ok: #10B981;
       --warn: #D97706;
-      --danger: #E0473C;
+      --danger: #D93829;
       --shadow-card: 0 12px 32px rgba(20, 20, 19, 0.06), 0 1px 3px rgba(20, 20, 19, 0.04);
       --shadow-pill: 0 1px 4px rgba(20, 20, 19, 0.09);
       --backdrop: rgba(20, 20, 19, 0.40);
       --hover-circle: rgba(20, 20, 19, 0.07);
+      --prog-track: #E0E0D9;
+      --prog-track-border: rgba(20, 20, 19, 0.09);
+      --prog-track-shadow: inset 0 1px 2px rgba(20, 20, 19, 0.08);
+      --prog-fill: linear-gradient(90deg, #141413 0%, #2B2B29 100%);
+      --prog-shimmer: linear-gradient(105deg, transparent 22%, rgba(255, 255, 255, 0.28) 48%, rgba(255, 255, 255, 0.42) 52%, transparent 78%);
+      --prog-edge-glow: 0 0 8px rgba(20, 20, 19, 0.28);
+      --prog-edge-tip: rgba(255, 255, 255, 0.55);
+      --prog-indet: linear-gradient(90deg, transparent 0%, #141413 45%, #2B2B29 55%, transparent 100%);
       --ease-fast: cubic-bezier(0.2, 0, 0, 1);
     }
 
@@ -50,18 +59,27 @@
       --track: #18181E;
       --pill: #2A2A34;
       --border: #202027;
-      --border-strong: #2E2E38;
+      --border-strong: #2A2A34;
       --ink: #F5F5F7;
       --muted: #9898A2;
-      --accent: #F5F5F7;
-      --accent-ink: #0B0B0D;
+      --accent: #EB4D3D;
+      --btn-primary-bg: #F5F5F7;
+      --btn-primary-ink: #0B0B0D;
       --ok: #10B981;
       --warn: #F59E0B;
-      --danger: #F05247;
+      --danger: #EB4D3D;
       --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.80);
       --shadow-pill: 0 2px 6px rgba(0, 0, 0, 0.55);
       --backdrop: rgba(0, 0, 0, 0.78);
       --hover-circle: rgba(255, 255, 255, 0.09);
+      --prog-track: #1C1C22;
+      --prog-track-border: rgba(255, 255, 255, 0.07);
+      --prog-track-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+      --prog-fill: linear-gradient(90deg, #E2E2EA 0%, #FFFFFF 100%);
+      --prog-shimmer: linear-gradient(105deg, transparent 22%, rgba(255, 255, 255, 0.35) 48%, rgba(255, 255, 255, 0.65) 52%, transparent 78%);
+      --prog-edge-glow: 0 0 12px rgba(255, 255, 255, 0.45);
+      --prog-edge-tip: #FFFFFF;
+      --prog-indet: linear-gradient(90deg, transparent 0%, #E2E2EA 45%, #FFFFFF 55%, transparent 100%);
       --ease-fast: cubic-bezier(0.2, 0, 0, 1);
     }
 
@@ -118,12 +136,16 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
     .hidden {
       display: none !important;
     }
 
     /* ==========================================================================
-       Borderless Top Header
+       Borderless Flagship Header
        ========================================================================== */
     .site-header {
       width: 100%;
@@ -209,7 +231,7 @@
 
     /* Geometric Half-Circle Contrast SVG rotates 180deg on Dark Mode */
     .theme-contrast-svg {
-      transition: transform 150ms var(--ease-fast);
+      transition: transform 160ms var(--ease-fast);
     }
 
     [data-theme="dark"] .theme-contrast-svg {
@@ -339,7 +361,7 @@
       border-radius: 9px;
       box-shadow: var(--shadow-pill);
       transform: translate3d(0, 0, 0);
-      transition: transform 140ms cubic-bezier(0.2, 0.9, 0.3, 1), background-color 130ms var(--ease-fast);
+      transition: transform 120ms cubic-bezier(0.2, 0.9, 0.3, 1), background-color 120ms var(--ease-fast);
       pointer-events: none;
     }
 
@@ -369,7 +391,7 @@
       color: var(--ink);
     }
 
-    /* Inline Error Notice (shown only on errors) */
+    /* Inline Error Notice */
     .inline-notice {
       margin-top: 14px;
       padding: 10px 12px;
@@ -377,7 +399,7 @@
       font-size: 12.5px;
       line-height: 1.45;
       background-color: var(--surface-subtle);
-      border: 1px solid rgba(224, 71, 60, 0.45);
+      border: 1px solid rgba(217, 56, 41, 0.45);
       color: var(--danger);
     }
 
@@ -632,8 +654,8 @@
     }
 
     .btn-primary {
-      background-color: var(--accent);
-      color: var(--accent-ink);
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-ink);
     }
 
     .btn-secondary {
@@ -646,15 +668,17 @@
       background-color: transparent;
       border-color: var(--border-strong);
       color: var(--danger);
-      height: 36px;
+      height: 34px;
       padding: 0 12px;
-      font-size: 12.5px;
+      font-size: 12px;
+      border-radius: 8px;
     }
 
     .btn-sm {
-      height: 36px;
+      height: 34px;
       padding: 0 12px;
-      font-size: 12.5px;
+      font-size: 12px;
+      border-radius: 8px;
     }
 
     /* Receive Form */
@@ -678,7 +702,7 @@
       border: 1px solid var(--border-strong);
       background-color: var(--surface-subtle);
       color: var(--ink);
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -705,7 +729,7 @@
       flex-shrink: 0;
     }
 
-    /* Optional Save to Folder Bar (shown only if showDirectoryPicker is supported) */
+    /* Optional Save to Folder Bar */
     .disk-bar {
       display: flex;
       align-items: center;
@@ -765,89 +789,109 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Active Transfer Progress Box */
-    .progress-box {
-      padding: 14px;
-      border-radius: 13px;
+    /* ==========================================================================
+       FLAGSHIP REAL-TIME MONOCHROME PROGRESS & TELEMETRY CARD
+       ========================================================================== */
+    .pro-transfer-card {
+      padding: 16px;
+      border-radius: 14px;
       background-color: var(--surface-subtle);
       border: 1px solid var(--border-strong);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
+      transition: border-color 180ms var(--ease-fast);
     }
 
-    .progress-head {
+    .pro-transfer-card.is-complete {
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    /* Header Row: Live State Badge + Safety Pill (left) | Large Tabular % (right) */
+    .pro-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .progress-filename {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .pro-head-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      min-width: 0;
     }
 
-    .progress-pct {
-      font-size: 12.5px;
-      font-weight: 700;
+    .pro-state-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 600;
       color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .pro-pulse-ring {
+      position: relative;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--ink);
       flex-shrink: 0;
     }
 
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      border-radius: 999px;
-      background-color: var(--track);
-      overflow: hidden;
+    .pro-pulse-ring::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      opacity: 0.45;
+      animation: livePulse 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
-    .progress-fill {
-      width: 100%;
-      height: 100%;
-      border-radius: 999px;
-      background-color: var(--ink);
-      transform-origin: left center;
-      transform: scaleX(0);
-      transition: transform 110ms linear;
-      will-change: transform;
+    @keyframes livePulse {
+      0% { transform: scale(0.75); opacity: 0.65; }
+      100% { transform: scale(1.9); opacity: 0; }
     }
 
-    .progress-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11.5px;
-      color: var(--muted);
+    .pro-check-icon {
+      width: 13px;
+      height: 13px;
+      color: var(--ok);
+      flex-shrink: 0;
+      display: none;
     }
 
-    .progress-bottom-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 2px;
+    .pro-transfer-card.is-complete .pro-pulse-ring {
+      display: none;
     }
 
-    .session-meta-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      font-size: 11.5px;
-      color: var(--muted);
+    .pro-transfer-card.is-complete .pro-check-icon {
+      display: block;
+      animation: checkPop 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+
+    .pro-transfer-card.is-complete .pro-state-pill {
+      color: var(--ok);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    @keyframes checkPop {
+      0% { transform: scale(0.4); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
     }
 
     .safety-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       padding: 3px 7px;
       border-radius: 6px;
       background-color: var(--surface);
@@ -860,8 +904,238 @@
     }
 
     .safety-badge svg {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
+    }
+
+    .pro-pct-readout {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 1px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--ink);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pro-pct-unit {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .pro-transfer-card.is-complete .pro-pct-readout {
+      color: var(--ok);
+    }
+
+    /* File Info Row */
+    .pro-file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .pro-file-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .pro-file-icon {
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .pro-filename {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pro-batch-pill {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Precision 9px Monochrome Progress Track & Animated Fill */
+    .pro-bar-track {
+      position: relative;
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background-color: var(--prog-track);
+      border: 1px solid var(--prog-track-border);
+      box-shadow: var(--prog-track-shadow);
+      overflow: hidden;
+    }
+
+    .pro-bar-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--prog-fill);
+      box-shadow: var(--prog-edge-glow);
+      overflow: hidden;
+      will-change: width;
+      transition: background 240ms ease, box-shadow 240ms ease;
+    }
+
+    /* Leading-edge crisp highlight tip */
+    .pro-bar-fill::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--prog-edge-tip);
+      border-radius: 999px;
+      opacity: 0.9;
+    }
+
+    /* Continuous silky diagonal shimmer sweep while transferring */
+    .pro-bar-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--prog-shimmer);
+      transform: translate3d(-100%, 0, 0);
+      animation: barShimmer 1.35s linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes barShimmer {
+      0% { transform: translate3d(-100%, 0, 0); }
+      100% { transform: translate3d(200%, 0, 0); }
+    }
+
+    /* Indeterminate Monochrome Scanner Beam */
+    .pro-bar-indet {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 38%;
+      border-radius: 999px;
+      background: var(--prog-indet);
+      display: none;
+      will-change: transform;
+    }
+
+    .pro-transfer-card.is-indeterminate .pro-bar-fill {
+      opacity: 0;
+    }
+
+    .pro-transfer-card.is-indeterminate .pro-bar-indet {
+      display: block;
+      animation: indetScan 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes indetScan {
+      0% { transform: translate3d(-110%, 0, 0); }
+      100% { transform: translate3d(360%, 0, 0); }
+    }
+
+    /* Completed State */
+    .pro-transfer-card.is-complete .pro-bar-fill {
+      background: var(--ok);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.35);
+    }
+
+    .pro-transfer-card.is-complete .pro-bar-fill::before,
+    .pro-transfer-card.is-complete .pro-bar-fill::after {
+      display: none;
+    }
+
+    /* 3-Column Bottom Telemetry Grid */
+    .pro-telemetry-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .pro-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .pro-metric:nth-child(2) {
+      text-align: center;
+    }
+
+    .pro-metric:nth-child(3) {
+      text-align: right;
+    }
+
+    .pro-metric-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .pro-metric-value {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer Action Row */
+    .pro-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pro-footer-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .storage-tag {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
     }
 
     .peer-name-inline {
@@ -979,9 +1253,9 @@
     }
 
     .choice-btn.is-active {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
+      background-color: var(--btn-primary-bg);
+      border-color: var(--btn-primary-bg);
+      color: var(--btn-primary-ink);
     }
 
     .toggle-row {
@@ -1033,12 +1307,12 @@
     }
 
     .toggle-input:checked + .toggle-track {
-      background-color: var(--accent);
-      border-color: var(--accent);
+      background-color: var(--btn-primary-bg);
+      border-color: var(--btn-primary-bg);
     }
 
     .toggle-input:checked + .toggle-track .toggle-thumb {
-      background-color: var(--accent-ink);
+      background-color: var(--btn-primary-ink);
       transform: translate3d(18px, 0, 0);
     }
 
@@ -1100,8 +1374,8 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background-color: var(--accent);
-      color: var(--accent-ink);
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-ink);
       font-size: 11.5px;
       font-weight: 700;
       display: inline-flex;
@@ -1154,8 +1428,8 @@
       transform: translate3d(-50%, 14px, 0);
       padding: 9px 16px;
       border-radius: 999px;
-      background-color: var(--accent);
-      color: var(--accent-ink);
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-ink);
       font-size: 13px;
       font-weight: 600;
       white-space: nowrap;
@@ -1174,7 +1448,7 @@
       transform: translate3d(-50%, 0, 0);
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 600px) {
       .transfer-card {
         padding: 16px;
         border-radius: 16px;
@@ -1184,6 +1458,9 @@
       }
       .share-code-value {
         font-size: 24px;
+      }
+      .pro-pct-readout {
+        font-size: 20px;
       }
       .modal-backdrop {
         align-items: flex-end;
@@ -1215,11 +1492,21 @@
       .connect-btn {
         width: 100%;
       }
+      .pro-telemetry-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .pro-metric:nth-child(2) {
+        text-align: right;
+      }
+      .pro-metric:nth-child(3) {
+        grid-column: 1 / -1;
+        text-align: left;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- ==================== BORDERLESS TOP HEADER ==================== -->
+  <!-- ==================== BORDERLESS FLAGSHIP HEADER ==================== -->
   <header class="site-header">
     <a href="#" class="brand-lockup" aria-label="CandyShare" onclick="return false;">
       <svg class="brand-logo" viewBox="0 0 48 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1251,7 +1538,6 @@
     <div class="header-actions">
       <!-- 1. P2P Signal Status SVG Indicator -->
       <button id="signalStatusBtn" type="button" class="icon-btn signal-btn" data-state="connecting" aria-label="P2P Network Status">
-        <!-- Online: Emerald Radio Waves -->
         <svg id="iconSignalOnline" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
           <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
@@ -1259,16 +1545,13 @@
           <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
           <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" />
         </svg>
-        <!-- Connecting: Rotating Arc -->
         <svg id="iconSignalConnecting" class="spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
           <path d="M21 12a9 9 0 1 1-6.219-8.56" />
         </svg>
-        <!-- Connected: Shield Check -->
         <svg id="iconSignalConnected" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
           <polyline points="9 12 11 14 15 10" />
         </svg>
-        <!-- Offline / Error: Slashed Radio -->
         <svg id="iconSignalOffline" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
           <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
@@ -1374,21 +1657,17 @@
           </div>
         </div>
 
-        <!-- Active Send Transfer UI -->
-        <div id="sendProgressBox" class="progress-box hidden">
-          <div class="progress-head">
-            <span id="sendCurrentFile" class="progress-filename">Preparing...</span>
-            <span id="sendPercent" class="progress-pct mono">0%</span>
-          </div>
-          <div class="progress-track">
-            <div id="sendProgressBar" class="progress-fill"></div>
-          </div>
-          <div class="progress-foot">
-            <span id="sendBytes">0 B / 0 B</span>
-            <span id="sendSpeedEta">0 KB/s</span>
-          </div>
-          <div class="progress-bottom-row">
-            <div class="session-meta-inline">
+        <!-- Flagship Real-Time Send Transfer Card -->
+        <div id="sendProgressBox" class="pro-transfer-card hidden">
+          <div class="pro-head">
+            <div class="pro-head-left">
+              <span class="pro-state-pill">
+                <span class="pro-pulse-ring" aria-hidden="true"></span>
+                <svg class="pro-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span id="sendStateText">Securing</span>
+              </span>
               <span id="sendSafetyBadge" class="safety-badge mono hidden" title="Verify this 6-hex Safety Code matches on both devices">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
@@ -1396,6 +1675,45 @@
                 </svg>
                 <span id="sendSafetyHex">------</span>
               </span>
+            </div>
+            <div class="pro-pct-readout">
+              <span id="sendPercentNum">0.0</span><span class="pro-pct-unit">%</span>
+            </div>
+          </div>
+
+          <div class="pro-file-row">
+            <div class="pro-file-left">
+              <svg class="pro-file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+              <span id="sendCurrentFile" class="pro-filename">Preparing...</span>
+            </div>
+            <span id="sendBatchPill" class="pro-batch-pill hidden">File 1 of 1</span>
+          </div>
+
+          <div class="pro-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sendProgressTrack">
+            <div id="sendProgressBar" class="pro-bar-fill"></div>
+            <div class="pro-bar-indet" aria-hidden="true"></div>
+          </div>
+
+          <div class="pro-telemetry-grid">
+            <div class="pro-metric">
+              <span class="pro-metric-label">Transferred</span>
+              <span id="sendBytes" class="pro-metric-value">0 B / 0 B</span>
+            </div>
+            <div class="pro-metric">
+              <span class="pro-metric-label">Speed</span>
+              <span id="sendSpeed" class="pro-metric-value">0 B/s</span>
+            </div>
+            <div class="pro-metric">
+              <span class="pro-metric-label">Remaining</span>
+              <span id="sendEta" class="pro-metric-value">Calculating...</span>
+            </div>
+          </div>
+
+          <div class="pro-footer">
+            <div class="pro-footer-meta">
               <span id="sendPeerName" class="peer-name-inline hidden"></span>
             </div>
             <button id="cancelSendBtn" type="button" class="btn btn-danger-ghost">Cancel</button>
@@ -1417,7 +1735,7 @@
           </div>
         </form>
 
-        <!-- Optional Save to Folder Bar (only shown if showDirectoryPicker is supported) -->
+        <!-- Optional Save to Folder Bar (shown only if showDirectoryPicker is supported) -->
         <div id="diskTargetBar" class="disk-bar hidden">
           <div class="disk-bar-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1428,21 +1746,17 @@
           <button id="chooseFolderBtn" type="button" class="disk-folder-btn">Save to folder</button>
         </div>
 
-        <!-- Active Receive Transfer UI -->
-        <div id="receiveProgressBox" class="progress-box hidden">
-          <div class="progress-head">
-            <span id="receiveCurrentFile" class="progress-filename">Connecting...</span>
-            <span id="receivePercent" class="progress-pct mono">0%</span>
-          </div>
-          <div class="progress-track">
-            <div id="receiveProgressBar" class="progress-fill"></div>
-          </div>
-          <div class="progress-foot">
-            <span id="receiveBytes">0 B / 0 B</span>
-            <span id="receiveSpeedEta">0 KB/s</span>
-          </div>
-          <div class="progress-bottom-row">
-            <div class="session-meta-inline">
+        <!-- Flagship Real-Time Receive Transfer Card -->
+        <div id="receiveProgressBox" class="pro-transfer-card hidden">
+          <div class="pro-head">
+            <div class="pro-head-left">
+              <span class="pro-state-pill">
+                <span class="pro-pulse-ring" aria-hidden="true"></span>
+                <svg class="pro-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span id="receiveStateText">Connecting</span>
+              </span>
               <span id="receiveSafetyBadge" class="safety-badge mono hidden" title="Verify this 6-hex Safety Code matches on both devices">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
@@ -1450,6 +1764,46 @@
                 </svg>
                 <span id="receiveSafetyHex">------</span>
               </span>
+            </div>
+            <div class="pro-pct-readout">
+              <span id="receivePercentNum">0.0</span><span class="pro-pct-unit">%</span>
+            </div>
+          </div>
+
+          <div class="pro-file-row">
+            <div class="pro-file-left">
+              <svg class="pro-file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+              <span id="receiveCurrentFile" class="pro-filename">Establishing tunnel...</span>
+            </div>
+            <span id="receiveBatchPill" class="pro-batch-pill hidden">File 1 of 1</span>
+          </div>
+
+          <div class="pro-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="receiveProgressTrack">
+            <div id="receiveProgressBar" class="pro-bar-fill"></div>
+            <div class="pro-bar-indet" aria-hidden="true"></div>
+          </div>
+
+          <div class="pro-telemetry-grid">
+            <div class="pro-metric">
+              <span class="pro-metric-label">Received</span>
+              <span id="receiveBytes" class="pro-metric-value">0 B / 0 B</span>
+            </div>
+            <div class="pro-metric">
+              <span class="pro-metric-label">Speed</span>
+              <span id="receiveSpeed" class="pro-metric-value">0 B/s</span>
+            </div>
+            <div class="pro-metric">
+              <span class="pro-metric-label">Remaining</span>
+              <span id="receiveEta" class="pro-metric-value">Calculating...</span>
+            </div>
+          </div>
+
+          <div class="pro-footer">
+            <div class="pro-footer-meta">
+              <span id="receiveStorageTag" class="storage-tag hidden">OPFS stream</span>
               <span id="receivePeerName" class="peer-name-inline hidden"></span>
             </div>
             <button id="cancelReceiveBtn" type="button" class="btn btn-danger-ghost">Cancel</button>
@@ -1610,7 +1964,11 @@
       var FLOW_ACK_INTERVAL = 32; // Receiver sends chunk-ack every 32 written chunks
       var MAX_UNACKED_CHUNKS = 64; // Sender pauses if unacked chunks > 64
       var CONNECT_TIMEOUT_MS = 15000; // 15-second connection watchdog
-      var STORAGE_KEY = 'candyshare_prefs_v11';
+      var STORAGE_KEY = 'candyshare_prefs_v12';
+
+      // 1-Byte Tagged Binary Wire Protocol
+      var FRAME_JSON = 0x01;
+      var FRAME_CHUNK = 0x02;
 
       var PEER_CONFIG = {
         debug: 1,
@@ -1624,6 +1982,9 @@
           ]
         }
       };
+
+      var textEncoder = new TextEncoder();
+      var textDecoder = new TextDecoder();
 
       /* ========================================================================
          Preferences (localStorage)
@@ -1664,6 +2025,42 @@
       }
 
       var settings = loadSettings();
+
+      /* ========================================================================
+         1-Byte Tagged Binary Wire Helpers
+         ======================================================================== */
+      function sendJsonFrame(conn, obj) {
+        if (!conn || !conn.open) return;
+        var jsonBytes = textEncoder.encode(JSON.stringify(obj));
+        var frame = new Uint8Array(1 + jsonBytes.length);
+        frame[0] = FRAME_JSON;
+        frame.set(jsonBytes, 1);
+        conn.send(frame.buffer);
+      }
+
+      function sendChunkFrame(conn, fileIndex, seq, ivBytes, cipherBytes) {
+        if (!conn || !conn.open) return;
+        var frame = new Uint8Array(1 + 4 + 4 + 12 + cipherBytes.length);
+        var view = new DataView(frame.buffer);
+        frame[0] = FRAME_CHUNK;
+        view.setUint32(1, fileIndex >>> 0, false);
+        view.setUint32(5, seq >>> 0, false);
+        frame.set(ivBytes, 9);
+        frame.set(cipherBytes, 21);
+        conn.send(frame.buffer);
+      }
+
+      async function toUint8Array(payload) {
+        if (payload instanceof Uint8Array) return payload;
+        if (payload instanceof ArrayBuffer) return new Uint8Array(payload);
+        if (ArrayBuffer.isView(payload)) {
+          return new Uint8Array(payload.buffer, payload.byteOffset, payload.byteLength);
+        }
+        if (typeof Blob !== 'undefined' && payload instanceof Blob) {
+          return new Uint8Array(await payload.arrayBuffer());
+        }
+        return null;
+      }
 
       /* ========================================================================
          Hybrid Post-Quantum Crypto Engine (ML-KEM-768 + ECDH + HKDF + AES-256-GCM)
@@ -1713,26 +2110,13 @@
         return out;
       }
 
-      async function toUint8Array(payload) {
-        if (payload instanceof Uint8Array) return payload;
-        if (payload instanceof ArrayBuffer) return new Uint8Array(payload);
-        if (ArrayBuffer.isView(payload)) {
-          return new Uint8Array(payload.buffer, payload.byteOffset, payload.byteLength);
-        }
-        if (typeof Blob !== 'undefined' && payload instanceof Blob) {
-          return new Uint8Array(await payload.arrayBuffer());
-        }
-        throw new Error('Unsupported binary payload');
-      }
-
       async function deriveHybridSession(ssPq, ssEcdh, transcriptBytes) {
         var ikm = ssPq ? concatUint8(ssPq, ssEcdh) : ssEcdh;
         var baseKey = await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveKey']);
         var salt = await crypto.subtle.digest('SHA-256', transcriptBytes);
-        var enc = new TextEncoder();
 
         var aesKey = await crypto.subtle.deriveKey(
-          { name: 'HKDF', hash: 'SHA-256', salt: salt, info: enc.encode('CandyShare-PQ-AES256GCM-v1') },
+          { name: 'HKDF', hash: 'SHA-256', salt: salt, info: textEncoder.encode('CandyShare-PQ-AES256GCM-v1') },
           baseKey,
           { name: 'AES-GCM', length: 256 },
           false,
@@ -1778,10 +2162,52 @@
       }
 
       /* ========================================================================
+         60fps Smooth Progress Bar Animator (requestAnimationFrame)
+         ======================================================================== */
+      function createProgressAnimator(fillEl, pctNumEl, trackEl) {
+        var target = 0;
+        var displayed = 0;
+        var rafId = null;
+
+        function render(val) {
+          var clamped = Math.max(0, Math.min(100, val));
+          fillEl.style.width = clamped.toFixed(2) + '%';
+          pctNumEl.textContent = clamped >= 99.95 ? '100' : clamped.toFixed(1);
+          if (trackEl) trackEl.setAttribute('aria-valuenow', String(Math.round(clamped)));
+        }
+
+        function tick() {
+          var diff = target - displayed;
+          if (Math.abs(diff) < 0.08) {
+            displayed = target;
+            render(displayed);
+            rafId = null;
+            return;
+          }
+          displayed += diff * 0.22;
+          render(displayed);
+          rafId = requestAnimationFrame(tick);
+        }
+
+        return {
+          setTarget: function (pct) {
+            target = Math.max(0, Math.min(100, pct));
+            if (!rafId) rafId = requestAnimationFrame(tick);
+          },
+          reset: function (val) {
+            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+            target = val || 0;
+            displayed = target;
+            render(displayed);
+          }
+        };
+      }
+
+      /* ========================================================================
          Application State
          ======================================================================== */
       var mode = 'send';
-      var networkState = 'connecting'; // 'online' | 'connecting' | 'connected' | 'offline'
+      var networkState = 'connecting';
       var probePeer = null;
       var probeRetryCount = 0;
       var probeRetryTimer = null;
@@ -1799,6 +2225,7 @@
       var selectedFiles = [];
       var shareCode = '';
       var isSending = false;
+      var sendCompleted = false;
       var sendCancelled = false;
       var senderSentChunks = 0;
       var senderAckedChunks = 0;
@@ -1813,13 +2240,16 @@
       var receiverHandshakeDone = false;
       var totalIncomingBytes = 0;
       var receivedTotalBytes = 0;
+      var totalIncomingFiles = 1;
       var currentFileMeta = null;
       var receiveWriteChain = Promise.resolve();
       var receiveAckedChunks = 0;
       var activeDiskWriter = null;
       var receiveCancelled = false;
+      var receiveCompleted = false;
       var lastSpeedTime = 0;
       var lastSpeedBytes = 0;
+      var smoothRecvSpeed = 0;
       var createdObjectUrls = [];
       var toastTimer = null;
 
@@ -1876,14 +2306,19 @@
       var sendActions = document.getElementById('sendActions');
       var copyCodeBtn = document.getElementById('copyCodeBtn');
       var copyLinkBtn = document.getElementById('copyLinkBtn');
+
       var sendProgressBox = document.getElementById('sendProgressBox');
-      var sendCurrentFile = document.getElementById('sendCurrentFile');
-      var sendPercent = document.getElementById('sendPercent');
-      var sendProgressBar = document.getElementById('sendProgressBar');
-      var sendBytes = document.getElementById('sendBytes');
-      var sendSpeedEta = document.getElementById('sendSpeedEta');
+      var sendStateText = document.getElementById('sendStateText');
       var sendSafetyBadge = document.getElementById('sendSafetyBadge');
       var sendSafetyHex = document.getElementById('sendSafetyHex');
+      var sendPercentNum = document.getElementById('sendPercentNum');
+      var sendCurrentFile = document.getElementById('sendCurrentFile');
+      var sendBatchPill = document.getElementById('sendBatchPill');
+      var sendProgressTrack = document.getElementById('sendProgressTrack');
+      var sendProgressBar = document.getElementById('sendProgressBar');
+      var sendBytes = document.getElementById('sendBytes');
+      var sendSpeed = document.getElementById('sendSpeed');
+      var sendEta = document.getElementById('sendEta');
       var sendPeerName = document.getElementById('sendPeerName');
       var cancelSendBtn = document.getElementById('cancelSendBtn');
 
@@ -1895,20 +2330,29 @@
       var diskTargetBar = document.getElementById('diskTargetBar');
       var diskTargetLabel = document.getElementById('diskTargetLabel');
       var chooseFolderBtn = document.getElementById('chooseFolderBtn');
+
       var receiveProgressBox = document.getElementById('receiveProgressBox');
-      var receiveCurrentFile = document.getElementById('receiveCurrentFile');
-      var receivePercent = document.getElementById('receivePercent');
-      var receiveProgressBar = document.getElementById('receiveProgressBar');
-      var receiveBytes = document.getElementById('receiveBytes');
-      var receiveSpeedEta = document.getElementById('receiveSpeedEta');
+      var receiveStateText = document.getElementById('receiveStateText');
       var receiveSafetyBadge = document.getElementById('receiveSafetyBadge');
       var receiveSafetyHex = document.getElementById('receiveSafetyHex');
+      var receivePercentNum = document.getElementById('receivePercentNum');
+      var receiveCurrentFile = document.getElementById('receiveCurrentFile');
+      var receiveBatchPill = document.getElementById('receiveBatchPill');
+      var receiveProgressTrack = document.getElementById('receiveProgressTrack');
+      var receiveProgressBar = document.getElementById('receiveProgressBar');
+      var receiveBytes = document.getElementById('receiveBytes');
+      var receiveSpeed = document.getElementById('receiveSpeed');
+      var receiveEta = document.getElementById('receiveEta');
+      var receiveStorageTag = document.getElementById('receiveStorageTag');
       var receivePeerName = document.getElementById('receivePeerName');
       var cancelReceiveBtn = document.getElementById('cancelReceiveBtn');
       var receivedFileList = document.getElementById('receivedFileList');
 
+      var sendAnimator = createProgressAnimator(sendProgressBar, sendPercentNum, sendProgressTrack);
+      var receiveAnimator = createProgressAnimator(receiveProgressBar, receivePercentNum, receiveProgressTrack);
+
       /* ========================================================================
-         Theme, Favicon & Settings UI
+         Theme, Favicon (32x32 PNG + 180x180 Apple Touch Icon) & Settings UI
          ======================================================================== */
       function applyTheme(theme) {
         var resolved = theme === 'dark' ? 'dark' : 'light';
@@ -1922,23 +2366,29 @@
         });
       }
 
-      function initAppleTouchIcon() {
+      function initPngFavicons() {
         try {
           var svgLink = document.getElementById('faviconSvg');
           if (!svgLink || !svgLink.href) return;
           var img = new Image();
           img.onload = function () {
-            var canvas = document.createElement('canvas');
-            canvas.width = 180;
-            canvas.height = 180;
-            var ctx = canvas.getContext('2d');
-            if (!ctx) return;
-            ctx.drawImage(img, 0, 0, 180, 180);
-            var link = document.createElement('link');
-            link.rel = 'apple-touch-icon';
-            link.sizes = '180x180';
-            link.href = canvas.toDataURL('image/png');
-            document.head.appendChild(link);
+            [
+              { size: 32, rel: 'shortcut icon', type: 'image/png' },
+              { size: 180, rel: 'apple-touch-icon', sizes: '180x180' }
+            ].forEach(function (spec) {
+              var canvas = document.createElement('canvas');
+              canvas.width = spec.size;
+              canvas.height = spec.size;
+              var ctx = canvas.getContext('2d');
+              if (!ctx) return;
+              ctx.drawImage(img, 0, 0, spec.size, spec.size);
+              var link = document.createElement('link');
+              link.rel = spec.rel;
+              if (spec.type) link.type = spec.type;
+              if (spec.sizes) link.sizes = spec.sizes;
+              link.href = canvas.toDataURL('image/png');
+              document.head.appendChild(link);
+            });
           };
           img.src = svgLink.href;
         } catch (e) {}
@@ -2158,7 +2608,7 @@
       }
 
       function formatEta(seconds) {
-        if (!isFinite(seconds) || seconds < 1) return '';
+        if (!isFinite(seconds) || seconds < 0.5) return 'Calculating...';
         if (seconds < 60) return Math.ceil(seconds) + 's left';
         var m = Math.floor(seconds / 60);
         var s = Math.ceil(seconds % 60);
@@ -2311,6 +2761,7 @@
             var dirFileHandle = await getUniqueFileHandle(selectedDirHandle, safeName);
             var dirWritable = await dirFileHandle.createWritable();
             return {
+              modeLabel: 'Direct disk',
               finalName: dirFileHandle.name,
               write: async function (buf) { await dirWritable.write(buf); },
               close: async function () {
@@ -2333,6 +2784,7 @@
             var opfsHandle = await opfsRoot.getFileHandle(tempName, { create: true });
             var opfsWritable = await opfsHandle.createWritable();
             return {
+              modeLabel: 'OPFS stream',
               finalName: safeName,
               write: async function (buf) { await opfsWritable.write(buf); },
               close: async function () {
@@ -2358,6 +2810,7 @@
         // Tier 3: In-memory Blob fallback
         var memChunks = [];
         return {
+          modeLabel: 'Memory',
           finalName: safeName,
           write: async function (buf) { memChunks.push(buf); },
           close: async function () {
@@ -2386,7 +2839,7 @@
       tabReceive.addEventListener('click', function () { setMode('receive'); });
 
       /* ========================================================================
-         Sender Logic (Backpressure + Idempotent PQ-Init)
+         Sender Logic (Backpressure + 1-Byte Tagged Binary Frames)
          ======================================================================== */
       function waitForBufferDrain(dc) {
         if (!dc || dc.bufferedAmount < MAX_BUFFERED_AMOUNT) return Promise.resolve();
@@ -2439,6 +2892,7 @@
         senderUsePq = false;
         shareCode = '';
         isSending = false;
+        sendCompleted = false;
         sendCancelled = false;
         if (senderAckWakeup) senderAckWakeup();
         sendSafetyBadge.classList.add('hidden');
@@ -2560,10 +3014,15 @@
       });
 
       cancelSendBtn.addEventListener('click', function () {
+        if (sendCompleted) {
+          selectedFiles = [];
+          renderSelectedFiles();
+          return;
+        }
         sendCancelled = true;
         isSending = false;
         if (senderAckWakeup) senderAckWakeup();
-        try { if (senderConn && senderConn.open) senderConn.send({ t: 'cancel' }); } catch (e) {}
+        try { sendJsonFrame(senderConn, { t: 'cancel' }); } catch (e) {}
         sendProgressBox.classList.add('hidden');
         sendActions.classList.remove('hidden');
         setNetworkState('online');
@@ -2608,14 +3067,38 @@
           senderConn = conn;
           senderAesKey = null;
           senderHandshakeStarted = false;
+          sendCompleted = false;
           senderWaitingLabel.textContent = 'Securing...';
           setNetworkState('connecting');
 
-          conn.on('data', async function (msg) {
-            if (!msg || typeof msg !== 'object' || !msg.t) return;
+          // Show indeterminate progress card immediately while securing
+          sendProgressBox.classList.remove('hidden', 'is-complete');
+          sendProgressBox.classList.add('is-indeterminate');
+          sendStateText.textContent = 'Securing';
+          sendCurrentFile.textContent = selectedFiles[0] ? selectedFiles[0].name : 'Preparing...';
+          sendBatchPill.classList.toggle('hidden', selectedFiles.length <= 1);
+          if (selectedFiles.length > 1) sendBatchPill.textContent = 'File 1 of ' + selectedFiles.length;
+          sendAnimator.reset(0);
+          sendBytes.textContent = '0 B / ' + formatBytes(selectedFiles.reduce(function (s, f) { return s + f.size; }, 0));
+          sendSpeed.textContent = '0 B/s';
+          sendEta.textContent = 'Securing...';
+          cancelSendBtn.textContent = 'Cancel';
+          cancelSendBtn.className = 'btn btn-danger-ghost';
+          sendActions.classList.add('hidden');
+
+          conn.on('data', async function (rawPayload) {
+            var bytes = await toUint8Array(rawPayload);
+            if (!bytes || bytes.length < 2 || bytes[0] !== FRAME_JSON) return;
+
+            var msg;
+            try {
+              msg = JSON.parse(textDecoder.decode(bytes.subarray(1)));
+            } catch (e) {
+              return;
+            }
+            if (!msg || !msg.t) return;
 
             if (msg.t === 'pq-hello') {
-              // Idempotent response to Receiver's pq-hello retries
               if (senderHandshakeStarted) return;
               senderHandshakeStarted = true;
 
@@ -2630,8 +3113,10 @@
 
                 if (!senderUsePq && settings.requirePq) {
                   showNotice('ML-KEM-768 unavailable and Require Post-Quantum handshake is enabled.');
-                  try { conn.send({ t: 'cancel', reason: 'Sender requires ML-KEM-768 handshake.' }); } catch (e) {}
+                  sendJsonFrame(conn, { t: 'cancel', reason: 'Sender requires ML-KEM-768 handshake.' });
                   try { conn.close(); } catch (e) {}
+                  sendProgressBox.classList.add('hidden');
+                  sendActions.classList.remove('hidden');
                   setNetworkState('online');
                   return;
                 }
@@ -2659,10 +3144,12 @@
                   initPayload.mlkemPk = bufToB64(senderMlKemPk);
                 }
 
-                conn.send(initPayload);
+                sendJsonFrame(conn, initPayload);
               } catch (err) {
                 showNotice('Key initialization failed: ' + err.message);
                 try { conn.close(); } catch (e) {}
+                sendProgressBox.classList.add('hidden');
+                sendActions.classList.remove('hidden');
                 setNetworkState('online');
               }
             } else if (msg.t === 'pq-resp') {
@@ -2671,8 +3158,10 @@
 
                 if (!activePq && settings.requirePq) {
                   showNotice('Receiver downgraded from ML-KEM-768 and strict Post-Quantum mode is enabled.');
-                  try { conn.send({ t: 'cancel', reason: 'Sender requires ML-KEM-768 handshake.' }); } catch (e) {}
+                  sendJsonFrame(conn, { t: 'cancel', reason: 'Sender requires ML-KEM-768 handshake.' });
                   try { conn.close(); } catch (e) {}
+                  sendProgressBox.classList.add('hidden');
+                  sendActions.classList.remove('hidden');
                   setNetworkState('online');
                   return;
                 }
@@ -2713,6 +3202,8 @@
               } catch (err) {
                 showNotice('Key exchange failed: ' + err.message);
                 try { conn.close(); } catch (e) {}
+                sendProgressBox.classList.add('hidden');
+                sendActions.classList.remove('hidden');
                 setNetworkState('online');
               }
             } else if (msg.t === 'chunk-ack') {
@@ -2738,6 +3229,7 @@
             if (isSending && !sendCancelled) {
               isSending = false;
               showNotice('Receiver disconnected before transfer finished.');
+              sendProgressBox.classList.add('hidden');
               sendActions.classList.remove('hidden');
             }
             setNetworkState('online');
@@ -2758,6 +3250,7 @@
         if (isSending || selectedFiles.length === 0 || !senderAesKey) return;
         isSending = true;
         sendCancelled = false;
+        sendCompleted = false;
         senderSentChunks = 0;
         senderAckedChunks = 0;
         senderAckWakeup = null;
@@ -2767,23 +3260,28 @@
         var sentBytes = 0;
         var chunkSize = settings.chunkSize || 65536;
 
-        sendProgressBox.classList.remove('hidden');
-        sendActions.classList.add('hidden');
-        cancelSendBtn.classList.remove('hidden');
+        sendProgressBox.classList.remove('hidden', 'is-indeterminate', 'is-complete');
+        sendStateText.textContent = 'Sending';
+        sendEta.textContent = 'Calculating...';
 
         var lastTime = performance.now();
         var lastBytes = 0;
-        var currentSpeed = 0;
+        var smoothSpeed = 0;
 
         try {
           for (var i = 0; i < selectedFiles.length; i++) {
             if (sendCancelled || !conn.open) break;
             var file = selectedFiles[i];
             sendCurrentFile.textContent = file.name;
+            if (selectedFiles.length > 1) {
+              sendBatchPill.textContent = 'File ' + (i + 1) + ' of ' + selectedFiles.length;
+              sendBatchPill.classList.remove('hidden');
+            }
 
-            conn.send({
+            sendJsonFrame(conn, {
               t: 'meta',
               fileIndex: i,
+              totalFiles: selectedFiles.length,
               name: file.name,
               size: file.size,
               mime: file.type || 'application/octet-stream',
@@ -2803,13 +3301,7 @@
               await waitForReceiverWindow(conn);
               if (sendCancelled || !conn.open) break;
 
-              conn.send({
-                t: 'chunk',
-                fileIndex: i,
-                seq: seq,
-                iv: enc.iv,
-                data: enc.data
-              });
+              sendChunkFrame(conn, i, seq, enc.iv, enc.data);
 
               offset += plainBuffer.byteLength;
               sentBytes += plainBuffer.byteLength;
@@ -2817,32 +3309,37 @@
               senderSentChunks++;
 
               var now = performance.now();
-              if (now - lastTime >= 180 || sentBytes === totalBytes) {
+              if (now - lastTime >= 160 || sentBytes === totalBytes) {
                 var dt = (now - lastTime) / 1000;
-                if (dt > 0) currentSpeed = (sentBytes - lastBytes) / dt;
+                if (dt > 0) {
+                  var instSpeed = (sentBytes - lastBytes) / dt;
+                  smoothSpeed = smoothSpeed === 0 ? instSpeed : (smoothSpeed * 0.65 + instSpeed * 0.35);
+                }
                 lastTime = now;
                 lastBytes = sentBytes;
 
                 var pct = totalBytes > 0 ? Math.min(100, (sentBytes / totalBytes) * 100) : 100;
-                sendPercent.textContent = Math.round(pct) + '%';
-                sendProgressBar.style.transform = 'scaleX(' + (pct / 100) + ')';
+                sendAnimator.setTarget(pct);
                 sendBytes.textContent = formatBytes(sentBytes) + ' / ' + formatBytes(totalBytes);
-                var eta = currentSpeed > 0 ? formatEta((totalBytes - sentBytes) / currentSpeed) : '';
-                sendSpeedEta.textContent = formatBytes(currentSpeed) + '/s' + (eta ? ' \u2022 ' + eta : '');
+                sendSpeed.textContent = formatBytes(smoothSpeed) + '/s';
+                sendEta.textContent = smoothSpeed > 0 ? formatEta((totalBytes - sentBytes) / smoothSpeed) : 'Calculating...';
               }
             }
 
             if (sendCancelled || !conn.open) break;
-            conn.send({ t: 'file-done', fileIndex: i });
+            sendJsonFrame(conn, { t: 'file-done', fileIndex: i });
           }
 
           if (!sendCancelled && conn.open) {
-            conn.send({ t: 'all-done' });
-            sendPercent.textContent = '100%';
-            sendProgressBar.style.transform = 'scaleX(1)';
+            sendJsonFrame(conn, { t: 'all-done' });
+            sendCompleted = true;
+            sendAnimator.setTarget(100);
+            sendProgressBox.classList.add('is-complete');
+            sendStateText.textContent = 'Completed';
             sendBytes.textContent = formatBytes(totalBytes) + ' / ' + formatBytes(totalBytes);
-            sendSpeedEta.textContent = 'Completed';
-            cancelSendBtn.classList.add('hidden');
+            sendEta.textContent = 'Done';
+            cancelSendBtn.textContent = 'Send more';
+            cancelSendBtn.className = 'btn btn-secondary btn-sm';
             sendActions.classList.remove('hidden');
             playChime();
             showToast('Transfer complete');
@@ -2961,13 +3458,18 @@
       });
 
       cancelReceiveBtn.addEventListener('click', function () {
+        if (receiveCompleted) {
+          receiveProgressBox.classList.add('hidden');
+          codeInput.value = '';
+          return;
+        }
         receiveCancelled = true;
         if (activeDiskWriter) {
           var w = activeDiskWriter;
           activeDiskWriter = null;
           w.abort();
         }
-        try { if (receiverConn && receiverConn.open) receiverConn.send({ t: 'cancel' }); } catch (e) {}
+        try { sendJsonFrame(receiverConn, { t: 'cancel' }); } catch (e) {}
         receiveProgressBox.classList.add('hidden');
         setConnectLoading(false);
         destroyReceiverPeer();
@@ -2987,15 +3489,32 @@
         showNotice('');
         destroyReceiverPeer();
         receiveCancelled = false;
+        receiveCompleted = false;
         totalIncomingBytes = 0;
         receivedTotalBytes = 0;
+        totalIncomingFiles = 1;
         receiveWriteChain = Promise.resolve();
         receiveAckedChunks = 0;
         activeDiskWriter = null;
         currentFileMeta = null;
+        smoothRecvSpeed = 0;
 
         setConnectLoading(true);
         setNetworkState('connecting');
+
+        // Show indeterminate monochrome bar immediately
+        receiveProgressBox.classList.remove('hidden', 'is-complete');
+        receiveProgressBox.classList.add('is-indeterminate');
+        receiveStateText.textContent = 'Connecting';
+        receiveCurrentFile.textContent = 'Establishing tunnel...';
+        receiveBatchPill.classList.add('hidden');
+        receiveStorageTag.classList.add('hidden');
+        receiveAnimator.reset(0);
+        receiveBytes.textContent = '0 B / 0 B';
+        receiveSpeed.textContent = '0 B/s';
+        receiveEta.textContent = 'Connecting...';
+        cancelReceiveBtn.textContent = 'Cancel';
+        cancelReceiveBtn.className = 'btn btn-danger-ghost';
 
         // 15-second watchdog timer
         receiverWatchdog = setTimeout(function () {
@@ -3014,6 +3533,7 @@
         } catch (err) {
           clearReceiverTimers();
           setConnectLoading(false);
+          receiveProgressBox.classList.add('hidden');
           showNotice('Could not initialize P2P connection.');
           setNetworkState('offline');
           return;
@@ -3027,17 +3547,13 @@
 
           receiverConn.on('open', function () {
             setConnectLoading(false);
-            receiveProgressBox.classList.remove('hidden');
-            cancelReceiveBtn.classList.remove('hidden');
-            receiveCurrentFile.textContent = 'Securing connection...';
-            receivePercent.textContent = '0%';
-            receiveProgressBar.style.transform = 'scaleX(0)';
-            receiveBytes.textContent = '0 B / 0 B';
-            receiveSpeedEta.textContent = '0 KB/s';
+            receiveStateText.textContent = 'Securing';
+            receiveCurrentFile.textContent = 'Post-quantum handshake...';
+            receiveEta.textContent = 'Securing...';
             lastSpeedTime = performance.now();
             lastSpeedBytes = 0;
 
-            // Send pq-hello immediately and retry every 1200ms (up to 8 times) until pq-init arrives
+            // Send pq-hello immediately and retry every 1.5s until pq-init arrives
             receiverHelloAttempts = 0;
             function sendHello() {
               if (receiveCancelled || receiverHandshakeDone || !receiverConn || !receiverConn.open) {
@@ -3045,135 +3561,41 @@
                 return;
               }
               receiverHelloAttempts++;
-              receiverConn.send({ t: 'pq-hello', deviceLabel: settings.deviceLabel || '' });
+              sendJsonFrame(receiverConn, { t: 'pq-hello', deviceLabel: settings.deviceLabel || '' });
               if (receiverHelloAttempts >= 8) {
                 clearInterval(receiverHelloTimer);
               }
             }
             sendHello();
-            receiverHelloTimer = setInterval(sendHello, 1200);
+            receiverHelloTimer = setInterval(sendHello, 1500);
           });
 
-          receiverConn.on('data', function (msg) {
-            if (receiveCancelled || !msg || typeof msg !== 'object' || !msg.t) return;
+          receiverConn.on('data', async function (rawPayload) {
+            if (receiveCancelled) return;
+            var bytes = await toUint8Array(rawPayload);
+            if (!bytes || bytes.length < 2) return;
 
-            if (msg.t === 'pq-init') {
-              clearInterval(receiverHelloTimer);
-              if (receiverHandshakeDone) return;
+            var frameType = bytes[0];
 
-              (async function () {
-                try {
-                  if (msg.deviceLabel) {
-                    receivePeerName.textContent = msg.deviceLabel;
-                    receivePeerName.classList.remove('hidden');
-                  }
-
-                  var senderOfferedPq = msg.suite === 'ML-KEM-768+P-256' && Boolean(msg.mlkemPk);
-                  var MlKem768 = senderOfferedPq ? await loadMlKemWithTimeout() : null;
-                  var activePq = Boolean(senderOfferedPq && MlKem768);
-
-                  if (!activePq && settings.requirePq) {
-                    showNotice('Post-Quantum ML-KEM-768 unavailable and strict mode is enabled.');
-                    try { receiverConn.send({ t: 'cancel', reason: 'Receiver requires ML-KEM-768 handshake.' }); } catch (e) {}
-                    receiveProgressBox.classList.add('hidden');
-                    destroyReceiverPeer();
-                    setNetworkState('online');
-                    return;
-                  }
-
-                  var curveName = activePq ? 'P-256' : 'P-384';
-                  var senderEcdhBytes = b64ToBuf(msg.ecdhPub);
-                  var senderEcdhKey = await crypto.subtle.importKey(
-                    'raw',
-                    senderEcdhBytes,
-                    { name: 'ECDH', namedCurve: curveName },
-                    false,
-                    []
-                  );
-                  var myEcdhPair = await crypto.subtle.generateKey(
-                    { name: 'ECDH', namedCurve: curveName },
-                    false,
-                    ['deriveBits']
-                  );
-                  var myEcdhPubRaw = new Uint8Array(await crypto.subtle.exportKey('raw', myEcdhPair.publicKey));
-                  var ssEcdhBits = await crypto.subtle.deriveBits(
-                    { name: 'ECDH', public: senderEcdhKey },
-                    myEcdhPair.privateKey,
-                    activePq ? 256 : 384
-                  );
-                  var ssEcdh = new Uint8Array(ssEcdhBits);
-
-                  var ssPq = null;
-                  var transcript = concatUint8(senderEcdhBytes, myEcdhPubRaw);
-                  var respPayload = {
-                    t: 'pq-resp',
-                    suite: activePq ? 'ML-KEM-768+P-256' : 'ECDH-P-384',
-                    ecdhPub: bufToB64(myEcdhPubRaw)
-                  };
-
-                  if (activePq) {
-                    var senderMlKemPk = b64ToBuf(msg.mlkemPk);
-                    var kem = new MlKem768();
-                    var encapRes = await kem.encap(senderMlKemPk);
-                    var ctBytes = encapRes[0];
-                    ssPq = encapRes[1];
-                    respPayload.mlkemCt = bufToB64(ctBytes);
-                    transcript = concatUint8(transcript, concatUint8(senderMlKemPk, ctBytes));
-                  }
-
-                  var derived = await deriveHybridSession(ssPq, ssEcdh, transcript);
-                  receiverAesKey = derived.aesKey;
-                  receiverHandshakeDone = true;
-                  clearTimeout(receiverWatchdog);
-
-                  receiveSafetyHex.textContent = derived.safetyHex;
-                  receiveSafetyBadge.classList.remove('hidden');
-                  setNetworkState('connected');
-                  receiveCurrentFile.textContent = 'Waiting for files...';
-
-                  receiverConn.send(respPayload);
-                } catch (err) {
-                  showNotice('Key exchange failed: ' + err.message);
-                  receiveProgressBox.classList.add('hidden');
-                  destroyReceiverPeer();
-                  setNetworkState('online');
-                }
-              })();
-            } else if (msg.t === 'meta') {
-              totalIncomingBytes = msg.totalBytes || msg.size || 0;
-              var nextMeta = {
-                fileIndex: msg.fileIndex || 0,
-                name: msg.name || 'file',
-                size: msg.size || 0,
-                mime: msg.mime || 'application/octet-stream'
-              };
-              currentFileMeta = nextMeta;
-
-              receiveWriteChain = receiveWriteChain.then(async function () {
-                if (receiveCancelled) return;
-                activeDiskWriter = await createDiskStreamWriter(nextMeta);
-                receiveCurrentFile.textContent = activeDiskWriter.finalName;
-                receiveBytes.textContent = formatBytes(receivedTotalBytes) + ' / ' + formatBytes(totalIncomingBytes);
-              });
-            } else if (msg.t === 'chunk') {
+            if (frameType === FRAME_CHUNK) {
               if (!receiverAesKey) {
                 receiveCancelled = true;
                 showNotice('Rejected unencrypted payload before handshake completed.');
+                receiveProgressBox.classList.add('hidden');
                 destroyReceiverPeer();
                 setNetworkState('online');
                 return;
               }
 
-              var fIdx = msg.fileIndex >>> 0;
-              var seq = msg.seq >>> 0;
-              var rawIv = msg.iv;
-              var rawCipher = msg.data;
+              var view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+              var fIdx = view.getUint32(1, false);
+              var seq = view.getUint32(5, false);
+              var ivBytes = bytes.slice(9, 21);
+              var cipherBytes = bytes.slice(21);
 
               receiveWriteChain = receiveWriteChain.then(async function () {
                 if (receiveCancelled || !activeDiskWriter) return;
                 try {
-                  var ivBytes = await toUint8Array(rawIv);
-                  var cipherBytes = await toUint8Array(rawCipher);
                   var plainChunk = await decryptChunk(receiverAesKey, ivBytes, cipherBytes, fIdx, seq);
                   await activeDiskWriter.write(plainChunk);
 
@@ -3181,22 +3603,24 @@
                   receiveAckedChunks++;
 
                   if (receiveAckedChunks % FLOW_ACK_INTERVAL === 0 && receiverConn && receiverConn.open) {
-                    try { receiverConn.send({ t: 'chunk-ack', acked: receiveAckedChunks }); } catch (e) {}
+                    sendJsonFrame(receiverConn, { t: 'chunk-ack', acked: receiveAckedChunks });
                   }
 
                   var now = performance.now();
-                  if (now - lastSpeedTime >= 180 || receivedTotalBytes === totalIncomingBytes) {
+                  if (now - lastSpeedTime >= 160 || receivedTotalBytes === totalIncomingBytes) {
                     var dt = (now - lastSpeedTime) / 1000;
-                    var speed = dt > 0 ? (receivedTotalBytes - lastSpeedBytes) / dt : 0;
+                    if (dt > 0) {
+                      var instSpeed = (receivedTotalBytes - lastSpeedBytes) / dt;
+                      smoothRecvSpeed = smoothRecvSpeed === 0 ? instSpeed : (smoothRecvSpeed * 0.65 + instSpeed * 0.35);
+                    }
                     lastSpeedTime = now;
                     lastSpeedBytes = receivedTotalBytes;
 
                     var pct = totalIncomingBytes > 0 ? Math.min(100, (receivedTotalBytes / totalIncomingBytes) * 100) : 0;
-                    receivePercent.textContent = Math.round(pct) + '%';
-                    receiveProgressBar.style.transform = 'scaleX(' + (pct / 100) + ')';
+                    receiveAnimator.setTarget(pct);
                     receiveBytes.textContent = formatBytes(receivedTotalBytes) + ' / ' + formatBytes(totalIncomingBytes);
-                    var eta = speed > 0 ? formatEta((totalIncomingBytes - receivedTotalBytes) / speed) : '';
-                    receiveSpeedEta.textContent = formatBytes(speed) + '/s' + (eta ? ' \u2022 ' + eta : '');
+                    receiveSpeed.textContent = formatBytes(smoothRecvSpeed) + '/s';
+                    receiveEta.textContent = smoothRecvSpeed > 0 ? formatEta((totalIncomingBytes - receivedTotalBytes) / smoothRecvSpeed) : 'Calculating...';
                   }
                 } catch (err) {
                   if (!receiveCancelled) {
@@ -3212,6 +3636,126 @@
                     setNetworkState('online');
                   }
                 }
+              });
+              return;
+            }
+
+            if (frameType !== FRAME_JSON) return;
+
+            var msg;
+            try {
+              msg = JSON.parse(textDecoder.decode(bytes.subarray(1)));
+            } catch (e) {
+              return;
+            }
+            if (!msg || !msg.t) return;
+
+            if (msg.t === 'pq-init') {
+              clearInterval(receiverHelloTimer);
+              if (receiverHandshakeDone) return;
+
+              try {
+                if (msg.deviceLabel) {
+                  receivePeerName.textContent = msg.deviceLabel;
+                  receivePeerName.classList.remove('hidden');
+                }
+
+                var senderOfferedPq = msg.suite === 'ML-KEM-768+P-256' && Boolean(msg.mlkemPk);
+                var MlKem768 = senderOfferedPq ? await loadMlKemWithTimeout() : null;
+                var activePq = Boolean(senderOfferedPq && MlKem768);
+
+                if (!activePq && settings.requirePq) {
+                  showNotice('Post-Quantum ML-KEM-768 unavailable and strict mode is enabled.');
+                  sendJsonFrame(receiverConn, { t: 'cancel', reason: 'Receiver requires ML-KEM-768 handshake.' });
+                  receiveProgressBox.classList.add('hidden');
+                  destroyReceiverPeer();
+                  setNetworkState('online');
+                  return;
+                }
+
+                var curveName = activePq ? 'P-256' : 'P-384';
+                var senderEcdhBytes = b64ToBuf(msg.ecdhPub);
+                var senderEcdhKey = await crypto.subtle.importKey(
+                  'raw',
+                  senderEcdhBytes,
+                  { name: 'ECDH', namedCurve: curveName },
+                  false,
+                  []
+                );
+                var myEcdhPair = await crypto.subtle.generateKey(
+                  { name: 'ECDH', namedCurve: curveName },
+                  false,
+                  ['deriveBits']
+                );
+                var myEcdhPubRaw = new Uint8Array(await crypto.subtle.exportKey('raw', myEcdhPair.publicKey));
+                var ssEcdhBits = await crypto.subtle.deriveBits(
+                  { name: 'ECDH', public: senderEcdhKey },
+                  myEcdhPair.privateKey,
+                  activePq ? 256 : 384
+                );
+                var ssEcdh = new Uint8Array(ssEcdhBits);
+
+                var ssPq = null;
+                var transcript = concatUint8(senderEcdhBytes, myEcdhPubRaw);
+                var respPayload = {
+                  t: 'pq-resp',
+                  suite: activePq ? 'ML-KEM-768+P-256' : 'ECDH-P-384',
+                  ecdhPub: bufToB64(myEcdhPubRaw)
+                };
+
+                if (activePq) {
+                  var senderMlKemPk = b64ToBuf(msg.mlkemPk);
+                  var kem = new MlKem768();
+                  var encapRes = await kem.encap(senderMlKemPk);
+                  var ctBytes = encapRes[0];
+                  ssPq = encapRes[1];
+                  respPayload.mlkemCt = bufToB64(ctBytes);
+                  transcript = concatUint8(transcript, concatUint8(senderMlKemPk, ctBytes));
+                }
+
+                var derived = await deriveHybridSession(ssPq, ssEcdh, transcript);
+                receiverAesKey = derived.aesKey;
+                receiverHandshakeDone = true;
+                clearTimeout(receiverWatchdog);
+
+                receiveSafetyHex.textContent = derived.safetyHex;
+                receiveSafetyBadge.classList.remove('hidden');
+                setNetworkState('connected');
+                receiveStateText.textContent = 'Receiving';
+                receiveCurrentFile.textContent = 'Waiting for files...';
+
+                sendJsonFrame(receiverConn, respPayload);
+              } catch (err) {
+                showNotice('Key exchange failed: ' + err.message);
+                receiveProgressBox.classList.add('hidden');
+                destroyReceiverPeer();
+                setNetworkState('online');
+              }
+            } else if (msg.t === 'meta') {
+              totalIncomingBytes = msg.totalBytes || msg.size || 0;
+              totalIncomingFiles = msg.totalFiles || 1;
+              var nextMeta = {
+                fileIndex: msg.fileIndex || 0,
+                name: msg.name || 'file',
+                size: msg.size || 0,
+                mime: msg.mime || 'application/octet-stream'
+              };
+              currentFileMeta = nextMeta;
+
+              receiveWriteChain = receiveWriteChain.then(async function () {
+                if (receiveCancelled) return;
+                activeDiskWriter = await createDiskStreamWriter(nextMeta);
+                receiveProgressBox.classList.remove('is-indeterminate');
+                receiveStateText.textContent = 'Receiving';
+                receiveCurrentFile.textContent = activeDiskWriter.finalName;
+                receiveStorageTag.textContent = activeDiskWriter.modeLabel;
+                receiveStorageTag.classList.remove('hidden');
+                if (totalIncomingFiles > 1) {
+                  receiveBatchPill.textContent = 'File ' + (nextMeta.fileIndex + 1) + ' of ' + totalIncomingFiles;
+                  receiveBatchPill.classList.remove('hidden');
+                }
+                receiveBytes.textContent = formatBytes(receivedTotalBytes) + ' / ' + formatBytes(totalIncomingBytes);
+                receiveEta.textContent = 'Calculating...';
               });
             } else if (msg.t === 'file-done') {
               var finishedMeta = currentFileMeta;
@@ -3234,11 +3778,15 @@
             } else if (msg.t === 'all-done') {
               receiveWriteChain = receiveWriteChain.then(function () {
                 if (receiveCancelled) return;
-                receivePercent.textContent = '100%';
-                receiveProgressBar.style.transform = 'scaleX(1)';
+                receiveCompleted = true;
+                receiveAnimator.setTarget(100);
+                receiveProgressBox.classList.remove('is-indeterminate');
+                receiveProgressBox.classList.add('is-complete');
+                receiveStateText.textContent = 'Completed';
                 receiveBytes.textContent = formatBytes(totalIncomingBytes) + ' / ' + formatBytes(totalIncomingBytes);
-                receiveSpeedEta.textContent = 'Completed';
-                cancelReceiveBtn.classList.add('hidden');
+                receiveEta.textContent = 'Done';
+                cancelReceiveBtn.textContent = 'Done';
+                cancelReceiveBtn.className = 'btn btn-secondary btn-sm';
                 playChime();
                 showToast('Files received');
               });
@@ -3267,6 +3815,7 @@
         receiverPeer.on('error', function (err) {
           clearReceiverTimers();
           setConnectLoading(false);
+          receiveProgressBox.classList.add('hidden');
           var msg = err && err.type === 'peer-unavailable'
             ? 'No active sender found for code ' + cleanCode + '.'
             : 'Connection failed. Check the code and try again.';
@@ -3282,11 +3831,11 @@
       });
 
       /* ========================================================================
-         Boot: Settings, Favicon, Preload ML-KEM, Network Probe & ?code= Auto-Connect
+         Boot: Settings, Favicons, Preload ML-KEM, Network Probe & ?code= Auto-Connect
          ======================================================================== */
       syncSettingsUI();
       updateDiskTargetUI();
-      initAppleTouchIcon();
+      initPngFavicons();
       loadMlKemWithTimeout();
 
       window.addEventListener('load', function () {
