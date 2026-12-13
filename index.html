@@ -22,10 +22,10 @@
       --bg: #E9E9E4;
       --surface: #FFFFFF;
       --surface-subtle: #F3F3EE;
-      --track: #E6E6E0;
+      --track: #E4E4DE;
       --pill: #FFFFFF;
       --border: #D8D8D2;
-      --border-strong: #D0D0C8;
+      --border-strong: #C6C6BE;
       --ink: #141413;
       --muted: #5C5C57;
       --accent: #D93829;
@@ -51,12 +51,12 @@
 
     [data-theme="dark"] {
       --bg: #000000;
-      --surface: #0E0E11;
+      --surface: #0D0D10;
       --surface-subtle: #15151A;
-      --track: #18181D;
-      --pill: #26262E;
-      --border: #222229;
-      --border-strong: #262630;
+      --track: #18181E;
+      --pill: #26262F;
+      --border: #202027;
+      --border-strong: #2E2E38;
       --ink: #F5F5F7;
       --muted: #9898A2;
       --accent: #EB4D3D;
@@ -384,7 +384,7 @@
       color: var(--ink);
     }
 
-    /* Inline Error Notice */
+    /* Inline Error / Info Notice */
     .inline-notice {
       margin-top: 14px;
       padding: 10px 12px;
@@ -836,7 +836,7 @@
     }
 
     /* ==========================================================================
-       FLAGSHIP REAL-TIME MONOCHROME PROGRESS & TELEMETRY CARD
+       FLAGSHIP 60FPS MONOCHROME PROGRESS & TELEMETRY CARD
        ========================================================================== */
     .pro-transfer-card {
       padding: 16px;
@@ -1185,7 +1185,7 @@
     }
 
     /* ==========================================================================
-       Modals (Centered on Desktop, Smooth Bottom Sheet on Mobile)
+       Modals (Centered on Desktop, Smooth Bottom Sheet on Mobile <= 560px)
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -1264,10 +1264,6 @@
     .segmented-row {
       display: grid;
       gap: 6px;
-    }
-
-    .segmented-2 {
-      grid-template-columns: 1fr 1fr;
     }
 
     .segmented-3 {
@@ -1596,7 +1592,7 @@
     </a>
 
     <div class="header-actions">
-      <!-- 1. P2P Signal Status SVG Indicator -->
+      <!-- 1. P2P Signal SVG Indicator -->
       <button id="signalStatusBtn" type="button" class="icon-btn signal-btn" data-state="connecting" aria-label="P2P Network Status">
         <svg id="iconSignalOnline" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
@@ -1631,7 +1627,7 @@
         <span id="headerThemeTooltip" class="icon-tooltip">AMOLED Dark</span>
       </button>
 
-      <!-- 3. About Info Button -->
+      <!-- 3. About CandyShare Button -->
       <button id="headerAboutBtn" type="button" class="icon-btn" aria-label="About CandyShare">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
@@ -1641,7 +1637,7 @@
         <span class="icon-tooltip">About</span>
       </button>
 
-      <!-- 4. Settings Gear Button -->
+      <!-- 4. Settings Button -->
       <button id="headerSettingsBtn" type="button" class="icon-btn" aria-label="Settings">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="3" />
@@ -1922,12 +1918,12 @@
         </li>
         <li>
           <svg class="about-bullet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
-          <span><strong>Keep tabs active:</strong> Because transfers are direct P2P, keep both browser tabs open until the bar reaches 100%.</span>
+          <span><strong>Background Tab Resilience:</strong> Dedicated Web Worker keepalives, Web Locks, and silent audio keep your Share Code and active transfers alive even when you switch tabs.</span>
         </li>
       </ul>
 
       <div class="modal-footer">
-        <span class="mono">candyshare.github.io &bull; WebRTC P2P</span>
+        <span class="mono">candyshare.github.io &bull; PQ-Hybrid E2EE</span>
         <button id="aboutFooterCloseBtn" type="button" class="btn btn-secondary btn-sm">Close</button>
       </div>
     </div>
@@ -1974,15 +1970,15 @@
       </div>
 
       <div class="modal-section modal-divider">
-        <div class="section-kicker">Connection &amp; Storage Info</div>
+        <div class="section-kicker">System Status</div>
         <div class="info-readout-list">
           <div class="info-readout-row">
             <span class="info-readout-label">Storage Engine</span>
             <span id="settingsStorageEngine" class="info-readout-val mono">OPFS Zero-RAM Disk</span>
           </div>
           <div class="info-readout-row">
-            <span class="info-readout-label">Signaling Status</span>
-            <span id="settingsSignalStatus" class="info-readout-val mono">Connecting...</span>
+            <span class="info-readout-label">Background Keepalive</span>
+            <span id="settingsBgKeepalive" class="info-readout-val mono">Standby</span>
           </div>
           <div class="info-readout-row">
             <span class="info-readout-label">Peer Code</span>
@@ -1990,13 +1986,9 @@
           </div>
           <div class="info-readout-row">
             <span class="info-readout-label">Active Cipher</span>
-            <span id="settingsCipherSuite" class="info-readout-val mono">Ready</span>
+            <span id="settingsCipherSuite" class="info-readout-val mono">Hybrid PQ</span>
           </div>
         </div>
-      </div>
-
-      <div class="modal-section modal-divider">
-        <button id="resetPeerSessionBtn" type="button" class="btn btn-secondary" style="width: 100%;">Reset Peer Session</button>
       </div>
     </div>
   </div>
@@ -2014,28 +2006,177 @@
          ======================================================================== */
       var PEER_PREFIX = 'cs2p-';
       var CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      var MAX_BUFFERED_AMOUNT = 1024 * 1024; // 1 MB DataChannel backpressure
-      var FLOW_ACK_INTERVAL = 24;            // Receiver sends ACK every 24 chunks
-      var MAX_UNACKED_CHUNKS = 64;           // Sender caps in-flight unacked chunks at 64
-      var CONNECT_WATCHDOG_MS = 18000;       // 18-second connection watchdog
-      var PEER_OPEN_TIMEOUT_MS = 10000;      // 10-second ensurePeerOpen timeout
-      var STORAGE_KEY = 'candyshare_prefs_v14';
+      var MAX_BUFFERED_AMOUNT = 1024 * 1024; // 1 MB max DataChannel buffer
+      var BUFFER_LOW_THRESHOLD = 262144;     // 256 KB low threshold
+      var FLOW_ACK_INTERVAL = 32;            // Receiver sends chunk-ack every 32 chunks
+      var MAX_IN_FLIGHT_CHUNKS = 64;         // Sender caps in-flight unacked chunks at 64
+      var DEAD_PEER_TIMEOUT_MS = 35000;      // 35s forgiving keepalive timeout
+      var HANDSHAKE_WATCHDOG_MS = 15000;     // 15s handshake watchdog
+      var CONNECT_WATCHDOG_MS = 16000;       // 16s initial connect watchdog
+      var PEER_OPEN_TIMEOUT_MS = 9000;       // 9s ensurePeerOpen timeout
+      var STORAGE_KEY = 'candyshare_prefs_v16';
+
+      // 5-Tag Binary Wire Protocol
+      var TAG_HS_JSON = 0x01;   // Plaintext handshake-only JSON (hello, pq-init, pq-resp, pq-abort)
+      var TAG_ENC_CTRL = 0x02;  // AES-256-GCM encrypted control JSON (pq-ready, manifest, manifest-ack, chunk-ack, file-done, transfer-done, cancel)
+      var TAG_ENC_CHUNK = 0x03; // AES-256-GCM encrypted file chunk
+      var TAG_PING = 0x04;      // Keepalive PING [0x04][8B timestamp]
+      var TAG_PONG = 0x05;      // Keepalive PONG [0x05][8B timestamp]
+
+      var textEncoder = new TextEncoder();
+      var textDecoder = new TextDecoder();
+      var CTRL_AAD = textEncoder.encode('cs-ctrl-v3');
 
       var PEER_CONFIG = {
         debug: 0,
+        secure: true,
         config: {
           iceCandidatePoolSize: 10,
           iceServers: [
             { urls: 'stun:stun.l.google.com:19302' },
             { urls: 'stun:stun1.l.google.com:19302' },
             { urls: 'stun:stun2.l.google.com:19302' },
-            { urls: 'stun:stun.cloudflare.com:3478' },
-            { urls: 'stun:global.stun.twilio.com:3478' }
+            { urls: 'stun:stun3.l.google.com:19302' },
+            { urls: 'stun:stun4.l.google.com:19302' }
           ]
         }
       };
 
-      var textEncoder = new TextEncoder();
+      /* ========================================================================
+         1. Bulletproof Background Keepalive Engine
+            (Dedicated Blob Web Worker + Silent Web Audio + Web Locks + Wake Lock)
+         ======================================================================== */
+      var keepaliveWorker = null;
+      var keepaliveWorkerUrl = null;
+      var audioCtx = null;
+      var audioOsc = null;
+      var audioGain = null;
+      var audioKeepaliveActive = false;
+      var webLockReleaseFn = null;
+      var wakeLockSentinel = null;
+
+      function startKeepaliveWorker() {
+        try {
+          var workerSrc = [
+            'var pumpActive = false;',
+            'setInterval(function(){ postMessage({ type: "signaling-tick" }); }, 12000);',
+            'setInterval(function(){ postMessage({ type: "channel-ping" }); }, 4000);',
+            'setInterval(function(){ if (pumpActive) postMessage({ type: "pump-tick" }); }, 80);',
+            'onmessage = function(e){ if (e.data && e.data.type === "setPump") pumpActive = !!e.data.active; };'
+          ].join('\n');
+          var blob = new Blob([workerSrc], { type: 'application/javascript' });
+          keepaliveWorkerUrl = URL.createObjectURL(blob);
+          keepaliveWorker = new Worker(keepaliveWorkerUrl);
+          keepaliveWorker.onmessage = function (e) {
+            if (!e.data) return;
+            if (e.data.type === 'signaling-tick') {
+              handleSignalingTick();
+            } else if (e.data.type === 'channel-ping') {
+              handleChannelPingTick();
+            } else if (e.data.type === 'pump-tick') {
+              handleSenderPumpTick();
+            }
+          };
+        } catch (err) {
+          setInterval(handleSignalingTick, 12000);
+          setInterval(handleChannelPingTick, 4000);
+          setInterval(handleSenderPumpTick, 80);
+        }
+      }
+
+      function setWorkerPumpActive(active) {
+        try {
+          if (keepaliveWorker) {
+            keepaliveWorker.postMessage({ type: 'setPump', active: Boolean(active) });
+          }
+        } catch (e) {}
+      }
+
+      function startSilentAudioKeepalive() {
+        try {
+          var AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) return;
+          if (!audioCtx) {
+            audioCtx = new AudioCtor();
+            audioOsc = audioCtx.createOscillator();
+            audioGain = audioCtx.createGain();
+            audioOsc.type = 'sine';
+            audioOsc.frequency.value = 180;
+            audioGain.gain.value = 0.00001; // Imperceptibly silent anti-freeze keepalive
+            audioOsc.connect(audioGain);
+            audioGain.connect(audioCtx.destination);
+            audioOsc.start();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+          audioKeepaliveActive = true;
+        } catch (e) {}
+      }
+
+      function stopSilentAudioKeepalive() {
+        try {
+          if (audioCtx && audioCtx.state === 'running') {
+            audioCtx.suspend().catch(function () {});
+          }
+        } catch (e) {}
+        audioKeepaliveActive = false;
+      }
+
+      function acquireWebLock() {
+        if (!navigator.locks || !navigator.locks.request || webLockReleaseFn) return;
+        try {
+          navigator.locks.request('candyshare-bg-alive', { mode: 'shared' }, function () {
+            return new Promise(function (resolve) {
+              webLockReleaseFn = resolve;
+            });
+          }).catch(function () {});
+        } catch (e) {}
+      }
+
+      function releaseWebLock() {
+        if (webLockReleaseFn) {
+          var fn = webLockReleaseFn;
+          webLockReleaseFn = null;
+          try { fn(); } catch (e) {}
+        }
+      }
+
+      async function acquireWakeLock() {
+        if (!('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+        if (wakeLockSentinel) return;
+        try {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          wakeLockSentinel.addEventListener('release', function () {
+            wakeLockSentinel = null;
+          });
+        } catch (e) {}
+      }
+
+      async function releaseWakeLock() {
+        if (!wakeLockSentinel) return;
+        try { await wakeLockSentinel.release(); } catch (e) {}
+        wakeLockSentinel = null;
+      }
+
+      function syncBackgroundKeepalive() {
+        var shouldStayAlive = Boolean(
+          selectedFiles.length > 0 ||
+          senderSession ||
+          receiverSession ||
+          isConnectingReceive
+        );
+        if (shouldStayAlive) {
+          startSilentAudioKeepalive();
+          acquireWebLock();
+          acquireWakeLock();
+        } else {
+          stopSilentAudioKeepalive();
+          releaseWebLock();
+          releaseWakeLock();
+        }
+        updateSettingsReadouts();
+      }
 
       /* ========================================================================
          Dual-CDN PeerJS 1.5.4 Loader (jsDelivr -> unpkg fallback)
@@ -2050,7 +2191,7 @@
             if (!done) {
               done = true;
               script.remove();
-              reject(new Error('Script load timeout: ' + src));
+              reject(new Error('Timeout: ' + src));
             }
           }, timeoutMs);
 
@@ -2068,7 +2209,7 @@
               done = true;
               clearTimeout(timer);
               script.remove();
-              reject(new Error('Script load error: ' + src));
+              reject(new Error('Load error: ' + src));
             }
           };
           document.head.appendChild(script);
@@ -2095,27 +2236,107 @@
 
       /* ========================================================================
          Hybrid Post-Quantum Crypto Engine (ML-KEM-768 + ECDH + HKDF + AES-256-GCM)
+         Strict Zero-Offset Buffer Utilities (Fixes "offset is out of bounds")
          ======================================================================== */
       var mlkemModulePromise = null;
       var mlkemLoadedClass = null;
 
+      function toUint8Array(input) {
+        if (input instanceof Uint8Array) {
+          return input;
+        }
+        if (input instanceof ArrayBuffer) {
+          return new Uint8Array(input);
+        }
+        if (ArrayBuffer.isView(input)) {
+          return new Uint8Array(input.buffer, input.byteOffset, input.byteLength);
+        }
+        if (Array.isArray(input)) {
+          return Uint8Array.from(input);
+        }
+        throw new TypeError('Expected binary buffer');
+      }
+
+      function cloneBytes(input) {
+        var view = toUint8Array(input);
+        var copy = new Uint8Array(view.byteLength);
+        copy.set(view, 0);
+        return copy;
+      }
+
+      function concatBytes() {
+        var views = [];
+        var total = 0;
+        for (var i = 0; i < arguments.length; i++) {
+          if (arguments[i] === null || arguments[i] === undefined) continue;
+          var v = toUint8Array(arguments[i]);
+          views.push(v);
+          total += v.byteLength;
+        }
+        var out = new Uint8Array(total);
+        var offset = 0;
+        for (var j = 0; j < views.length; j++) {
+          out.set(views[j], offset);
+          offset += views[j].byteLength;
+        }
+        return out;
+      }
+
+      function bytesToBase64(input) {
+        var bytes = toUint8Array(input);
+        var bin = '';
+        for (var i = 0; i < bytes.byteLength; i += 8192) {
+          var slice = bytes.subarray(i, Math.min(i + 8192, bytes.byteLength));
+          bin += String.fromCharCode.apply(null, slice);
+        }
+        return btoa(bin);
+      }
+
+      function base64ToBytes(b64) {
+        if (typeof b64 !== 'string') {
+          throw new TypeError('Invalid base64 string');
+        }
+        var cleaned = b64.replace(/\s+/g, '');
+        var bin = atob(cleaned);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      async function verifyMlKemClass(MlKemClass) {
+        if (typeof MlKemClass !== 'function') return null;
+        try {
+          var kem = new MlKemClass();
+          var kp = await kem.generateKeyPair();
+          var pk = cloneBytes(kp[0]);
+          var sk = cloneBytes(kp[1]);
+          if (pk.byteLength !== 1184 || sk.byteLength !== 2400) return null;
+          var enc = await kem.encap(pk);
+          var ct = cloneBytes(enc[0]);
+          var ss1 = cloneBytes(enc[1]);
+          if (ct.byteLength !== 1088 || ss1.byteLength !== 32) return null;
+          var ss2 = cloneBytes(await kem.decap(ct, sk));
+          if (ss2.byteLength !== 32) return null;
+          for (var i = 0; i < 32; i++) {
+            if (ss1[i] !== ss2[i]) return null;
+          }
+          return MlKemClass;
+        } catch (e) {
+          return null;
+        }
+      }
+
       function loadMlKemWithTimeout() {
         if (mlkemLoadedClass) return Promise.resolve(mlkemLoadedClass);
         if (!mlkemModulePromise) {
-          var fetchPrimary = function () {
-            return import('https://cdn.jsdelivr.net/npm/mlkem@2.0.1/+esm').then(function (mod) {
-              return mod.MlKem768 || (mod.default && mod.default.MlKem768) || null;
-            });
-          };
-          var fetchFallback = function () {
-            return import('https://esm.sh/mlkem@2.0.1').then(function (mod) {
-              return mod.MlKem768 || (mod.default && mod.default.MlKem768) || null;
-            });
-          };
           mlkemModulePromise = Promise.race([
-            fetchPrimary().catch(fetchFallback).then(function (cls) {
-              if (cls) mlkemLoadedClass = cls;
-              return cls;
+            import('https://esm.sh/mlkem@2.0.1').then(async function (mod) {
+              var cls = mod.MlKem768 || (mod.default && mod.default.MlKem768) || null;
+              var verified = await verifyMlKemClass(cls);
+              if (verified) mlkemLoadedClass = verified;
+              return verified;
             }),
             new Promise(function (resolve) {
               setTimeout(function () { resolve(null); }, 3500);
@@ -2127,46 +2348,27 @@
         return mlkemModulePromise;
       }
 
-      function bufToB64(buf) {
-        var bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
-        var bin = '';
-        for (var i = 0; i < bytes.length; i += 8192) {
-          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
-        }
-        return btoa(bin);
-      }
+      async function deriveHybridSession(ssPq, ssEcdh, saltBytes, transcriptBytes) {
+        var ecdhBytes = cloneBytes(ssEcdh);
+        var pqBytes = ssPq ? cloneBytes(ssPq) : null;
+        var salt = cloneBytes(saltBytes);
+        var transcript = cloneBytes(transcriptBytes);
 
-      function b64ToBuf(b64) {
-        var bin = atob(b64);
-        var bytes = new Uint8Array(bin.length);
-        for (var i = 0; i < bin.length; i++) {
-          bytes[i] = bin.charCodeAt(i);
-        }
-        return bytes;
-      }
-
-      function concatUint8(a, b) {
-        var out = new Uint8Array(a.length + b.length);
-        out.set(a, 0);
-        out.set(b, a.length);
-        return out;
-      }
-
-      async function deriveHybridSession(ssPq, ssEcdh, transcriptBytes) {
-        var ikm = ssPq ? concatUint8(ssPq, ssEcdh) : ssEcdh;
+        var ikm = pqBytes ? concatBytes(pqBytes, ecdhBytes) : ecdhBytes;
         var baseKey = await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveKey']);
-        var salt = await crypto.subtle.digest('SHA-256', transcriptBytes);
+        var hkdfSaltBuf = await crypto.subtle.digest('SHA-256', concatBytes(salt, transcript));
+        var hkdfSalt = toUint8Array(hkdfSaltBuf);
 
         var aesKey = await crypto.subtle.deriveKey(
-          { name: 'HKDF', hash: 'SHA-256', salt: salt, info: textEncoder.encode('CandyShare-PQ-AES256GCM-v2') },
+          { name: 'HKDF', hash: 'SHA-256', salt: hkdfSalt, info: textEncoder.encode('CandyShare-PQ-AES256GCM-v3') },
           baseKey,
           { name: 'AES-GCM', length: 256 },
           false,
           ['encrypt', 'decrypt']
         );
 
-        var sasHash = await crypto.subtle.digest('SHA-256', concatUint8(ikm, transcriptBytes));
-        var sasBytes = new Uint8Array(sasHash);
+        var sasHashBuf = await crypto.subtle.digest('SHA-256', concatBytes(ikm, hkdfSalt));
+        var sasBytes = toUint8Array(sasHashBuf);
         var safetyHex = '';
         for (var i = 0; i < 3; i++) {
           safetyHex += sasBytes[i].toString(16).toUpperCase().padStart(2, '0');
@@ -2174,51 +2376,140 @@
         return { aesKey: aesKey, safetyHex: safetyHex };
       }
 
-      async function encryptChunk(aesKey, plainBuffer, fileIndex, seq) {
+      /* ========================================================================
+         5-Tag Binary Framing & Universal Binary Normalization
+         ======================================================================== */
+      function configureDataChannelBinary(conn) {
+        try {
+          if (conn && conn.dataChannel) {
+            conn.dataChannel.binaryType = 'arraybuffer';
+          }
+        } catch (e) {}
+      }
+
+      async function normalizeRawToUint8(raw) {
+        if (raw === null || raw === undefined) return null;
+        if (typeof Blob !== 'undefined' && raw instanceof Blob) {
+          var ab = await raw.arrayBuffer();
+          return new Uint8Array(ab);
+        }
+        try {
+          return cloneBytes(raw);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function sendRawFrame(conn, u8) {
+        if (!conn || !conn.open) return false;
+        try {
+          var clean = cloneBytes(u8);
+          conn.send(clean.buffer);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // Tag 0x01: Handshake-only plaintext JSON
+      function sendHandshakeJson(conn, obj) {
+        var jsonBytes = textEncoder.encode(JSON.stringify(obj));
+        var frame = new Uint8Array(1 + jsonBytes.length);
+        frame[0] = TAG_HS_JSON;
+        frame.set(jsonBytes, 1);
+        return sendRawFrame(conn, frame);
+      }
+
+      // Tag 0x02: Encrypted session control JSON (AAD = 'cs-ctrl-v3')
+      async function sendEncryptedControl(session, obj) {
+        if (!session || !session.conn || !session.conn.open || !session.aesKey) return false;
+        var plain = textEncoder.encode(JSON.stringify(obj));
+        var iv = crypto.getRandomValues(new Uint8Array(12));
+        var ct = await crypto.subtle.encrypt(
+          { name: 'AES-GCM', iv: iv, additionalData: CTRL_AAD },
+          session.aesKey,
+          plain
+        );
+        var ctBytes = new Uint8Array(ct);
+        var frame = new Uint8Array(1 + 12 + ctBytes.length);
+        frame[0] = TAG_ENC_CTRL;
+        frame.set(iv, 1);
+        frame.set(ctBytes, 13);
+        return sendRawFrame(session.conn, frame);
+      }
+
+      async function decryptControlFrame(aesKey, frameU8) {
+        if (frameU8.byteLength < 1 + 12 + 16) {
+          throw new Error('Malformed encrypted control frame');
+        }
+        var iv = frameU8.subarray(1, 13);
+        var ct = frameU8.subarray(13);
+        var plain = await crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: iv, additionalData: CTRL_AAD },
+          aesKey,
+          ct
+        );
+        return JSON.parse(textDecoder.decode(new Uint8Array(plain)));
+      }
+
+      // Tag 0x03: Encrypted file chunk [0x03][fileIndex:u16 BE][chunkSeq:u32 BE][12B IV][ciphertext+tag]
+      // AAD = 8 bytes [0x03, 0x00, fileIndex(2B), chunkSeq(4B)]
+      async function encryptChunkFrame(aesKey, plainBuffer, fileIndex, chunkSeq) {
         var aad = new Uint8Array(8);
-        var view = new DataView(aad.buffer);
-        view.setUint32(0, fileIndex >>> 0, false);
-        view.setUint32(4, seq >>> 0, false);
+        aad[0] = TAG_ENC_CHUNK;
+        aad[1] = 0x00;
+        var aadView = new DataView(aad.buffer);
+        aadView.setUint16(2, fileIndex & 0xFFFF, false);
+        aadView.setUint32(4, chunkSeq >>> 0, false);
 
         var iv = crypto.getRandomValues(new Uint8Array(12));
-        var cipherBuffer = await crypto.subtle.encrypt(
+        var ct = await crypto.subtle.encrypt(
           { name: 'AES-GCM', iv: iv, additionalData: aad },
           aesKey,
           plainBuffer
         );
-
-        // 20-byte binary header: [0..3 fileIndex][4..7 chunkSeq][8..19 IV][20..end ciphertext]
-        var cipherBytes = new Uint8Array(cipherBuffer);
-        var frame = new Uint8Array(20 + cipherBytes.length);
-        var frameView = new DataView(frame.buffer);
-        frameView.setUint32(0, fileIndex >>> 0, false);
-        frameView.setUint32(4, seq >>> 0, false);
-        frame.set(iv, 8);
-        frame.set(cipherBytes, 20);
-        return frame.buffer;
+        var ctBytes = new Uint8Array(ct);
+        var frame = new Uint8Array(1 + 2 + 4 + 12 + ctBytes.length);
+        frame[0] = TAG_ENC_CHUNK;
+        var fv = new DataView(frame.buffer);
+        fv.setUint16(1, fileIndex & 0xFFFF, false);
+        fv.setUint32(3, chunkSeq >>> 0, false);
+        frame.set(iv, 7);
+        frame.set(ctBytes, 19);
+        return frame;
       }
 
-      async function decryptChunk(aesKey, frameBuffer) {
-        if (frameBuffer.byteLength < 36) {
-          throw new Error('Malformed encrypted chunk');
+      async function decryptChunkFrame(aesKey, frameU8) {
+        if (frameU8.byteLength < 1 + 2 + 4 + 12 + 16) {
+          throw new Error('Malformed encrypted chunk frame');
         }
-        var view = new DataView(frameBuffer);
-        var fileIndex = view.getUint32(0, false);
-        var seq = view.getUint32(4, false);
-        var iv = new Uint8Array(frameBuffer, 8, 12);
-        var cipherBytes = new Uint8Array(frameBuffer, 20);
+        var fv = new DataView(frameU8.buffer, frameU8.byteOffset, frameU8.byteLength);
+        var fileIndex = fv.getUint16(1, false);
+        var chunkSeq = fv.getUint32(3, false);
+        var iv = frameU8.subarray(7, 19);
+        var ct = frameU8.subarray(19);
 
         var aad = new Uint8Array(8);
+        aad[0] = TAG_ENC_CHUNK;
+        aad[1] = 0x00;
         var aadView = new DataView(aad.buffer);
-        aadView.setUint32(0, fileIndex >>> 0, false);
-        aadView.setUint32(4, seq >>> 0, false);
+        aadView.setUint16(2, fileIndex, false);
+        aadView.setUint32(4, chunkSeq, false);
 
         var plainBuffer = await crypto.subtle.decrypt(
           { name: 'AES-GCM', iv: iv, additionalData: aad },
           aesKey,
-          cipherBytes
+          ct
         );
-        return { fileIndex: fileIndex, seq: seq, plainBuffer: plainBuffer };
+        return { fileIndex: fileIndex, chunkSeq: chunkSeq, plainBuffer: plainBuffer };
+      }
+
+      // Tag 0x04 / 0x05: Keepalive PING / PONG [tag][8B float64 timestamp]
+      function sendPingPong(conn, tag, ts) {
+        var frame = new Uint8Array(9);
+        frame[0] = tag;
+        new DataView(frame.buffer).setFloat64(1, ts || Date.now(), false);
+        return sendRawFrame(conn, frame);
       }
 
       /* ========================================================================
@@ -2258,7 +2549,7 @@
       var settings = loadSettings();
 
       /* ========================================================================
-         60fps Smooth Progress Bar Animator
+         60fps Smooth Progress Bar Animator (Visual Only — Decoupled from Transfer)
          ======================================================================== */
       function createProgressAnimator(fillEl, pctNumEl, trackEl) {
         var target = 0;
@@ -2288,6 +2579,11 @@
         return {
           setTarget: function (pct) {
             target = Math.max(0, Math.min(100, pct));
+            if (document.visibilityState !== 'visible') {
+              displayed = target;
+              render(displayed);
+              return;
+            }
             if (!rafId) rafId = requestAnimationFrame(tick);
           },
           reset: function (val) {
@@ -2300,59 +2596,24 @@
       }
 
       /* ========================================================================
-         Application State (Single Persistent Peer Architecture)
+         Application State
          ======================================================================== */
       var mode = 'send';
       var networkState = 'connecting';
       var myPeer = null;
       var myCode = '';
-      var reconnectAttempts = 0;
-      var reconnectTimer = null;
+      var isRecoveringSignaling = false;
+      var signalingWatchdog = null;
       var peerOpenWaiters = [];
-      var activeCipherLabel = 'Ready';
+      var activeCipherLabel = 'Hybrid PQ';
 
-      // Sender State
-      var senderConn = null;
-      var senderAesKey = null;
-      var senderSuiteShort = '';
-      var senderHandshakeStarted = false;
-      var senderHandshakeDone = false;
-      var senderEcdhPair = null;
-      var senderEcdhPubRaw = null;
-      var senderMlKemInstance = null;
-      var senderMlKemPk = null;
-      var senderMlKemSk = null;
-      var senderUsePq = false;
+      // Active Per-Connection Session Objects
+      var senderSession = null;
+      var receiverSession = null;
+
+      // Sender UI/File State
       var selectedFiles = [];
-      var isSending = false;
-      var sendCompleted = false;
-      var sendCancelled = false;
-      var senderSentChunks = 0;
-      var senderAckedChunks = 0;
-      var senderAckWakeup = null;
-
-      // Receiver State
-      var receiverConn = null;
-      var receiverAesKey = null;
-      var receiverSuiteShort = '';
-      var receiverWatchdog = null;
-      var receiverIceDisconnectTimer = null;
-      var receiverHelloTimer = null;
-      var receiverHelloAttempts = 0;
-      var receiverHandshakeDone = false;
       var isConnectingReceive = false;
-      var manifestFiles = [];
-      var totalIncomingBytes = 0;
-      var receivedTotalBytes = 0;
-      var currentFileIndex = -1;
-      var receiveWriteChain = Promise.resolve();
-      var receiveChunksForFile = 0;
-      var activeDiskWriter = null;
-      var receiveCancelled = false;
-      var receiveCompleted = false;
-      var lastSpeedTime = 0;
-      var lastSpeedBytes = 0;
-      var smoothRecvSpeed = 0;
       var createdObjectUrls = [];
       var toastTimer = null;
 
@@ -2389,10 +2650,9 @@
       var deviceLabelInput = document.getElementById('deviceLabelInput');
       var requirePqToggle = document.getElementById('requirePqToggle');
       var settingsStorageEngine = document.getElementById('settingsStorageEngine');
-      var settingsSignalStatus = document.getElementById('settingsSignalStatus');
+      var settingsBgKeepalive = document.getElementById('settingsBgKeepalive');
       var settingsPeerCode = document.getElementById('settingsPeerCode');
       var settingsCipherSuite = document.getElementById('settingsCipherSuite');
-      var resetPeerSessionBtn = document.getElementById('resetPeerSessionBtn');
 
       var tabTrack = document.getElementById('tabTrack');
       var tabSend = document.getElementById('tabSend');
@@ -2461,8 +2721,12 @@
       var receiveAnimator = createProgressAnimator(receiveProgressBar, receivePercentNum, receiveProgressTrack);
 
       /* ========================================================================
-         UI Helpers & Theme
+         UI Helpers, Tab Title & Theme
          ======================================================================== */
+      function setTabTitle(prefix) {
+        document.title = prefix ? (prefix + ' \u2022 CandyShare') : 'CandyShare';
+      }
+
       function applyTheme(theme) {
         var resolved = theme === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', resolved);
@@ -2518,7 +2782,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
           toastPill.classList.remove('is-visible');
-        }, 2400);
+        }, 2600);
       }
 
       function formatBytes(bytes) {
@@ -2584,29 +2848,25 @@
       }
 
       function updateSettingsReadouts() {
-        if (settingsSignalStatus) {
-          var map = {
-            online: 'Online',
-            connecting: 'Connecting...',
-            connected: 'Peer Connected',
-            offline: 'Offline'
-          };
-          settingsSignalStatus.textContent = map[networkState] || networkState;
-        }
-        if (settingsPeerCode) {
-          settingsPeerCode.textContent = myCode || '------';
-        }
-        if (settingsCipherSuite) {
-          settingsCipherSuite.textContent = activeCipherLabel;
-        }
+        if (settingsPeerCode) settingsPeerCode.textContent = myCode || '------';
+        if (settingsCipherSuite) settingsCipherSuite.textContent = activeCipherLabel;
         if (settingsStorageEngine) {
-          if (selectedDirHandle || supportsDirPicker) {
+          if (selectedDirHandle) {
+            settingsStorageEngine.textContent = 'Direct Folder (' + selectedDirHandle.name + ')';
+          } else if (supportsDirPicker) {
             settingsStorageEngine.textContent = 'Direct Folder API';
           } else if (supportsOpfs) {
             settingsStorageEngine.textContent = 'OPFS Zero-RAM Disk';
           } else {
             settingsStorageEngine.textContent = 'Memory Fallback';
           }
+        }
+        if (settingsBgKeepalive) {
+          var activeParts = [];
+          if (keepaliveWorker) activeParts.push('Worker');
+          if (audioKeepaliveActive) activeParts.push('Audio');
+          if (webLockReleaseFn) activeParts.push('Lock');
+          settingsBgKeepalive.textContent = activeParts.length ? ('Active (' + activeParts.join('+') + ')') : 'Standby';
         }
       }
 
@@ -2628,7 +2888,7 @@
         } else if (state === 'connected') {
           signalTooltip.textContent = 'Peer Connected';
         } else {
-          signalTooltip.textContent = 'Offline — click to retry';
+          signalTooltip.textContent = 'Offline — click to reconnect';
         }
         updateSettingsReadouts();
       }
@@ -2745,12 +3005,11 @@
             }
           } catch (err) {
             if (err && err.name !== 'AbortError') {
-              showNotice('Browser restricted direct folder picker — automatic OPFS zero-RAM disk streaming is active.', true);
+              showToast('Auto OPFS zero-RAM disk streaming is active');
             }
           }
         } else {
-          showNotice('Browser restricted direct folder picker — automatic OPFS zero-RAM disk streaming is active.', true);
-          showToast('Auto OPFS zero-RAM streaming active');
+          showToast('Auto OPFS zero-RAM disk streaming is active');
         }
       });
 
@@ -2790,7 +3049,7 @@
       async function createDiskStreamWriter(meta) {
         var safeName = sanitizeFilename(meta.name);
 
-        // Tier 1: User-selected Direct Folder
+        // Tier 1: Direct Folder (File System Access API)
         if (selectedDirHandle) {
           try {
             var dirFileHandle = await getUniqueFileHandle(selectedDirHandle, safeName);
@@ -2811,7 +3070,7 @@
           } catch (fsaErr) {}
         }
 
-        // Tier 2: Automatic OPFS Zero-RAM Disk Stream
+        // Tier 2: Origin Private File System (OPFS Zero-RAM Disk Stream)
         if (supportsOpfs) {
           try {
             var opfsRoot = await navigator.storage.getDirectory();
@@ -2858,8 +3117,53 @@
       }
 
       /* ========================================================================
-         Core PeerJS Session Manager (Single Persistent Peer + Backoff + Promise)
+         2. Signaling Health & Keepalive Ticks (Preserves Active DataConnections!)
          ======================================================================== */
+      function isSignalingSocketHealthy() {
+        if (!myPeer || myPeer.destroyed || myPeer.disconnected) return false;
+        try {
+          if (myPeer.socket && myPeer.socket._ws && myPeer.socket._ws.readyState !== 1) {
+            return false;
+          }
+        } catch (e) {}
+        return Boolean(myPeer.open);
+      }
+
+      function handleSignalingTick() {
+        if (!myPeer || myPeer.destroyed || navigator.onLine === false) return;
+        var ws = myPeer.socket && myPeer.socket._ws ? myPeer.socket._ws : null;
+        if (ws && ws.readyState === 1 && !myPeer.disconnected) {
+          try { myPeer.socket.send({ type: 'HEARTBEAT' }); } catch (e) {}
+        } else if (myPeer.disconnected && !myPeer.destroyed) {
+          // Gentle reconnect WITHOUT destroying active WebRTC DataConnections!
+          try { myPeer.reconnect(); } catch (e) {}
+        }
+      }
+
+      function handleChannelPingTick() {
+        var now = Date.now();
+        [senderSession, receiverSession].forEach(function (sess) {
+          if (!sess || !sess.conn || !sess.conn.open) return;
+          sendPingPong(sess.conn, TAG_PING, now);
+          if (sess.lastActivityAt && (now - sess.lastActivityAt > DEAD_PEER_TIMEOUT_MS)) {
+            // Peer unresponsive for > 35s
+            if (sess.role === 'sender' && !sess.completed) {
+              teardownSenderSession('Peer connection timed out.');
+            } else if (sess.role === 'receiver' && !sess.completed) {
+              abortReceiveAttempt('Peer connection timed out.');
+            }
+          }
+        });
+      }
+
+      function handleSenderPumpTick() {
+        if (!senderSession || !senderSession.isSending) return;
+        if (senderSession.bufferWakeup) senderSession.bufferWakeup();
+        if (senderSession.ackWakeup && (senderSession.sentChunks - senderSession.ackedChunks < MAX_IN_FLIGHT_CHUNKS)) {
+          senderSession.ackWakeup();
+        }
+      }
+
       function resolvePeerOpenWaiters(ok) {
         var list = peerOpenWaiters.slice();
         peerOpenWaiters = [];
@@ -2867,48 +3171,54 @@
       }
 
       function ensurePeerOpen() {
-        if (myPeer && myPeer.open && !myPeer.destroyed) {
-          return Promise.resolve(true);
-        }
+        if (isSignalingSocketHealthy()) return Promise.resolve(true);
         return new Promise(function (resolve) {
           var settled = false;
           var timer = setTimeout(function () {
-            if (!settled) {
-              settled = true;
-              resolve(false);
-            }
+            if (!settled) { settled = true; resolve(false); }
           }, PEER_OPEN_TIMEOUT_MS);
 
           peerOpenWaiters.push(function (ok) {
-            if (!settled) {
-              settled = true;
-              clearTimeout(timer);
-              resolve(ok);
-            }
+            if (!settled) { settled = true; clearTimeout(timer); resolve(ok); }
           });
 
-          if (!myPeer || myPeer.destroyed) {
-            initPeerSession();
-          } else if (myPeer.disconnected) {
-            try { myPeer.reconnect(); } catch (e) {}
-          }
+          recoverSignaling(true);
         });
       }
 
-      function destroyPeerSession() {
-        clearTimeout(reconnectTimer);
-        closeSenderConnection();
-        closeReceiverConnection();
-        try { if (myPeer) myPeer.destroy(); } catch (e) {}
-        myPeer = null;
+      function recoverSignaling(preserveCode) {
+        if (isRecoveringSignaling) return;
+        isRecoveringSignaling = true;
+        clearTimeout(signalingWatchdog);
+        if (!senderSession && !receiverSession) setNetworkState('connecting');
+
+        // Gentle reconnect first (never tears down active DataConnections)
+        if (myPeer && !myPeer.destroyed && myPeer.disconnected) {
+          try { myPeer.reconnect(); } catch (e) {}
+          signalingWatchdog = setTimeout(function () {
+            isRecoveringSignaling = false;
+            if (!isSignalingSocketHealthy() && !senderSession && !receiverSession) {
+              initPeerSession(!preserveCode);
+            }
+          }, 4000);
+          return;
+        }
+
+        // Only recreate Peer if no active DataConnection is running
+        isRecoveringSignaling = false;
+        if (!senderSession && !receiverSession) {
+          initPeerSession(!preserveCode);
+        }
       }
 
       async function initPeerSession(forceNewCode) {
-        clearTimeout(reconnectTimer);
-        setNetworkState('connecting');
+        clearTimeout(signalingWatchdog);
+        isRecoveringSignaling = true;
+        if (!senderSession && !receiverSession) setNetworkState('connecting');
 
         var loaded = await ensurePeerJsLoaded();
         if (!loaded) {
+          isRecoveringSignaling = false;
           setNetworkState('offline');
           showNotice('Could not load PeerJS signaling library. Check your internet connection.');
           resolvePeerOpenWaiters(false);
@@ -2929,18 +3239,28 @@
         try {
           myPeer = new window.Peer(PEER_PREFIX + myCode, PEER_CONFIG);
         } catch (err) {
+          isRecoveringSignaling = false;
           setNetworkState('offline');
           resolvePeerOpenWaiters(false);
           return;
         }
 
+        signalingWatchdog = setTimeout(function () {
+          if (!isSignalingSocketHealthy()) {
+            isRecoveringSignaling = false;
+            setNetworkState('offline');
+            resolvePeerOpenWaiters(false);
+          }
+        }, 7000);
+
         myPeer.on('open', function () {
-          reconnectAttempts = 0;
+          clearTimeout(signalingWatchdog);
+          isRecoveringSignaling = false;
           shareCodeDisplay.textContent = myCode;
-          if (!senderConn && !receiverConn) {
+          if (!senderSession && !receiverSession) {
             setNetworkState('online');
           }
-          if (selectedFiles.length > 0 && !senderConn) {
+          if (selectedFiles.length > 0 && !senderSession) {
             senderWaitingLabel.textContent = 'Waiting for peer';
           }
           resolvePeerOpenWaiters(true);
@@ -2952,168 +3272,145 @@
 
         myPeer.on('disconnected', function () {
           if (!myPeer || myPeer.destroyed) return;
-          setNetworkState('connecting');
-          var delay = Math.min(10000, 1000 * Math.pow(2, reconnectAttempts));
-          reconnectAttempts = Math.min(reconnectAttempts + 1, 4);
-          clearTimeout(reconnectTimer);
-          reconnectTimer = setTimeout(function () {
-            if (myPeer && !myPeer.destroyed && myPeer.disconnected) {
-              try { myPeer.reconnect(); } catch (e) {}
-            }
-          }, delay);
+          // Gentle reconnect without touching active DataConnections
+          try { myPeer.reconnect(); } catch (e) {}
         });
 
         myPeer.on('error', function (err) {
           var type = err && err.type ? err.type : '';
           if (type === 'unavailable-id') {
+            clearTimeout(signalingWatchdog);
+            isRecoveringSignaling = false;
             myCode = generateCode();
             initPeerSession(false);
             return;
           }
           if (type === 'peer-unavailable') {
-            if (isConnectingReceive || receiverConn) {
+            if (isConnectingReceive || receiverSession) {
               abortReceiveAttempt('Code not found. Check the 6-character code and keep the sender\'s tab open.');
               showToast('Code not found');
             }
             return;
           }
           if (type === 'network' || type === 'server-error' || type === 'socket-error' || type === 'socket-closed') {
-            setNetworkState('offline');
+            clearTimeout(signalingWatchdog);
+            isRecoveringSignaling = false;
+            if (!senderSession && !receiverSession) setNetworkState('offline');
             resolvePeerOpenWaiters(false);
           }
         });
       }
 
+      /* ========================================================================
+         Graceful Visibility Return (Preserves Share Code & Active Transfers)
+         ======================================================================== */
+      function handleReturnToForeground() {
+        if (document.visibilityState === 'hidden') return;
+
+        // Clear "Done • CandyShare" title when user returns
+        if (document.title.indexOf('Done') === 0) {
+          setTabTitle('');
+        }
+
+        // Re-acquire Wake Lock & Audio if active
+        syncBackgroundKeepalive();
+
+        // Silently reconnect signaling with exact same code if dropped while idle
+        if (!isSignalingSocketHealthy() && navigator.onLine !== false) {
+          recoverSignaling(true);
+        }
+      }
+
+      document.addEventListener('visibilitychange', handleReturnToForeground);
+      window.addEventListener('focus', handleReturnToForeground);
+      window.addEventListener('pageshow', handleReturnToForeground);
+      window.addEventListener('online', function () {
+        showToast('Back online — reconnecting...');
+        recoverSignaling(true);
+      });
+
       signalStatusBtn.addEventListener('click', function () {
-        if (networkState === 'offline') {
-          reconnectAttempts = 0;
+        if (networkState === 'offline' || networkState === 'connecting') {
           showNotice('');
+          isRecoveringSignaling = false;
           initPeerSession(false);
           showToast('Reconnecting...');
         } else if (networkState === 'connected') {
-          showToast('Peer Connected • ' + activeCipherLabel);
-        } else if (networkState === 'connecting') {
-          showToast('Connecting to P2P network...');
+          showToast('Peer Connected \u2022 ' + activeCipherLabel);
         } else {
-          showToast('P2P Online • Code: ' + (myCode || '---'));
+          showToast('P2P Online \u2022 Code: ' + (myCode || '---'));
         }
       });
 
-      resetPeerSessionBtn.addEventListener('click', function () {
-        closeModal(settingsBackdrop);
-        destroyPeerSession();
-        activeCipherLabel = 'Ready';
-        initPeerSession(true);
-        showToast('Peer session reset');
-      });
-
       /* ========================================================================
-         Raw Wire Protocol Helpers (JSON strings + 20-byte header ArrayBuffer)
+         3. Sender Logic (Lockstep 5-Step Handshake + Sequential rxQueue)
          ======================================================================== */
-      function configureDataChannelBinary(conn) {
-        try {
-          if (conn && conn.dataChannel) {
-            conn.dataChannel.binaryType = 'arraybuffer';
-          }
-        } catch (e) {}
-      }
+      function teardownSenderSession(noticeMsg) {
+        var sess = senderSession;
+        senderSession = null;
+        setWorkerPumpActive(false);
+        setTabTitle('');
 
-      function sendControl(conn, obj) {
-        if (!conn || !conn.open) return;
-        try {
-          conn.send(JSON.stringify(obj));
-        } catch (e) {}
-      }
+        if (sess) {
+          sess.cancelled = true;
+          sess.isSending = false;
+          clearTimeout(sess.handshakeWatchdog);
+          if (sess.ackWakeup) sess.ackWakeup();
+          if (sess.bufferWakeup) sess.bufferWakeup();
+          try { if (sess.conn) sess.conn.close(); } catch (e) {}
+        }
 
-      async function normalizeIncomingData(data) {
-        if (typeof data === 'string') {
-          try {
-            return { kind: 'json', msg: JSON.parse(data) };
-          } catch (e) {
-            return null;
-          }
-        }
-        if (data instanceof ArrayBuffer) {
-          return { kind: 'binary', buffer: data };
-        }
-        if (ArrayBuffer.isView(data)) {
-          var sliced = data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
-          return { kind: 'binary', buffer: sliced };
-        }
-        if (typeof Blob !== 'undefined' && data instanceof Blob) {
-          var buf = await data.arrayBuffer();
-          return { kind: 'binary', buffer: buf };
-        }
-        return null;
-      }
-
-      /* ========================================================================
-         Sender Logic (File Selection, Deterministic Handshake, Dual Backpressure)
-         ======================================================================== */
-      function closeSenderConnection() {
-        try { if (senderConn) senderConn.close(); } catch (e) {}
-        senderConn = null;
-        senderAesKey = null;
-        senderSuiteShort = '';
-        senderHandshakeStarted = false;
-        senderHandshakeDone = false;
-        senderEcdhPair = null;
-        senderEcdhPubRaw = null;
-        senderMlKemInstance = null;
-        senderMlKemPk = null;
-        senderMlKemSk = null;
-        senderUsePq = false;
-        isSending = false;
-        sendCompleted = false;
-        sendCancelled = false;
-        if (senderAckWakeup) senderAckWakeup();
         sendSafetyBadge.classList.add('hidden');
         sendPeerName.classList.add('hidden');
+        sendProgressBox.classList.add('hidden');
+        sendActions.classList.remove('hidden');
+        senderWaitingLabel.textContent = 'Waiting for peer';
+        setNetworkState(isSignalingSocketHealthy() ? 'online' : 'connecting');
+        syncBackgroundKeepalive();
+        if (noticeMsg) showNotice(noticeMsg);
       }
 
-      function waitForBufferDrain(dc) {
+      function waitForBufferDrain(sess) {
+        var dc = sess.conn && sess.conn.dataChannel;
         if (!dc || dc.bufferedAmount < MAX_BUFFERED_AMOUNT) return Promise.resolve();
         return new Promise(function (resolve) {
           var done = false;
           function finish() {
             if (done) return;
             done = true;
+            sess.bufferWakeup = null;
             if (dc) dc.onbufferedamountlow = null;
             resolve();
           }
           try {
-            dc.bufferedAmountLowThreshold = MAX_BUFFERED_AMOUNT / 2;
+            dc.bufferedAmountLowThreshold = BUFFER_LOW_THRESHOLD;
             dc.onbufferedamountlow = finish;
           } catch (e) {}
-          function poll() {
-            if (done) return;
-            if (!dc || dc.readyState !== 'open' || dc.bufferedAmount < MAX_BUFFERED_AMOUNT / 2) {
+          sess.bufferWakeup = function () {
+            if (!dc || dc.readyState !== 'open' || dc.bufferedAmount < MAX_BUFFERED_AMOUNT || sess.cancelled) {
               finish();
-            } else {
-              setTimeout(poll, 20);
             }
-          }
-          setTimeout(poll, 20);
+          };
         });
       }
 
-      function waitForReceiverWindow(conn) {
-        if (senderSentChunks - senderAckedChunks < MAX_UNACKED_CHUNKS) {
+      function waitForReceiverWindow(sess) {
+        if (sess.sentChunks - sess.ackedChunks < MAX_IN_FLIGHT_CHUNKS) {
           return Promise.resolve();
         }
         return new Promise(function (resolve) {
           var timer = setTimeout(function () {
-            senderAckWakeup = null;
+            sess.ackWakeup = null;
             resolve();
           }, 1500);
-          senderAckWakeup = function () {
+          sess.ackWakeup = function () {
             clearTimeout(timer);
-            senderAckWakeup = null;
+            sess.ackWakeup = null;
             resolve();
           };
-          if (sendCancelled || !conn || !conn.open) {
+          if (sess.cancelled || !sess.conn || !sess.conn.open) {
             clearTimeout(timer);
-            senderAckWakeup = null;
+            sess.ackWakeup = null;
             resolve();
           }
         });
@@ -3124,7 +3421,8 @@
         if (selectedFiles.length === 0) {
           selectedFileWrap.classList.add('hidden');
           shareCodeBox.classList.add('hidden');
-          if (!isSending) sendProgressBox.classList.add('hidden');
+          if (!senderSession || !senderSession.isSending) sendProgressBox.classList.add('hidden');
+          syncBackgroundKeepalive();
           return;
         }
 
@@ -3134,7 +3432,9 @@
         selectedFileWrap.classList.remove('hidden');
         shareCodeBox.classList.remove('hidden');
         shareCodeDisplay.textContent = myCode || '------';
-        senderWaitingLabel.textContent = senderHandshakeDone ? 'Connected' : (myPeer && myPeer.open ? 'Waiting for peer' : 'Connecting...');
+        senderWaitingLabel.textContent = (senderSession && senderSession.handshakeDone)
+          ? 'Connected'
+          : (isSignalingSocketHealthy() ? 'Waiting for peer' : 'Connecting...');
 
         selectedFiles.forEach(function (file, idx) {
           var item = document.createElement('div');
@@ -3166,7 +3466,7 @@
           removeBtn.innerHTML =
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
           removeBtn.addEventListener('click', function () {
-            if (isSending) return;
+            if (senderSession && senderSession.isSending) return;
             selectedFiles.splice(idx, 1);
             renderSelectedFiles();
           });
@@ -3176,14 +3476,16 @@
           selectedFileList.appendChild(item);
         });
 
-        // If peer already completed handshake while waiting for files, start sending immediately
-        if (senderConn && senderConn.open && senderHandshakeDone && !isSending) {
-          startSendingFiles(senderConn);
+        syncBackgroundKeepalive();
+
+        // If peer is already connected and secured, send manifest now
+        if (senderSession && senderSession.handshakeDone && !senderSession.manifestSent && !senderSession.isSending) {
+          sendManifestToPeer(senderSession);
         }
       }
 
       function addFiles(fileList) {
-        if (isSending) return;
+        if (senderSession && senderSession.isSending) return;
         var added = Array.prototype.slice.call(fileList || []);
         if (!added.length) return;
         selectedFiles = selectedFiles.concat(added);
@@ -3191,11 +3493,18 @@
         renderSelectedFiles();
       }
 
-      dropzone.addEventListener('click', function () { fileInput.click(); });
-      addMoreFilesBtn.addEventListener('click', function () { if (!isSending) fileInput.click(); });
+      dropzone.addEventListener('click', function () {
+        startSilentAudioKeepalive();
+        fileInput.click();
+      });
+      addMoreFilesBtn.addEventListener('click', function () {
+        if (senderSession && senderSession.isSending) return;
+        fileInput.click();
+      });
       dropzone.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
+          startSilentAudioKeepalive();
           fileInput.click();
         }
       });
@@ -3217,6 +3526,7 @@
         });
       });
       dropzone.addEventListener('drop', function (e) {
+        startSilentAudioKeepalive();
         if (e.dataTransfer && e.dataTransfer.files) {
           addFiles(e.dataTransfer.files);
         }
@@ -3233,35 +3543,77 @@
         copyText(link, copyLinkBtn, 'Link');
       });
 
-      cancelSendBtn.addEventListener('click', function () {
-        if (sendCompleted) {
+      cancelSendBtn.addEventListener('click', async function () {
+        if (senderSession && senderSession.completed) {
           selectedFiles = [];
-          closeSenderConnection();
+          teardownSenderSession('');
           renderSelectedFiles();
-          setNetworkState(myPeer && myPeer.open ? 'online' : 'connecting');
           return;
         }
-        sendCancelled = true;
-        isSending = false;
-        if (senderAckWakeup) senderAckWakeup();
-        sendControl(senderConn, { type: 'cancel', reason: 'Transfer cancelled by sender.' });
-        closeSenderConnection();
-        sendProgressBox.classList.add('hidden');
-        sendActions.classList.remove('hidden');
-        senderWaitingLabel.textContent = 'Waiting for peer';
-        setNetworkState(myPeer && myPeer.open ? 'online' : 'connecting');
+        if (senderSession && senderSession.aesKey) {
+          await sendEncryptedControl(senderSession, { type: 'cancel', reason: 'Transfer cancelled by sender.' });
+        } else if (senderSession && senderSession.conn) {
+          sendHandshakeJson(senderSession.conn, { type: 'pq-abort', reason: 'Transfer cancelled by sender.' });
+        }
+        teardownSenderSession('');
         showToast('Transfer cancelled');
       });
 
+      async function sendManifestToPeer(sess) {
+        if (!sess || !sess.handshakeDone || !sess.aesKey || selectedFiles.length === 0) return;
+        sess.manifestSent = true;
+        var totalBytes = selectedFiles.reduce(function (s, f) { return s + f.size; }, 0);
+        await sendEncryptedControl(sess, {
+          type: 'manifest',
+          totalBytes: totalBytes,
+          files: selectedFiles.map(function (f, i) {
+            return {
+              fileIndex: i,
+              name: f.name,
+              size: f.size,
+              mime: f.type || 'application/octet-stream'
+            };
+          })
+        });
+      }
+
       function handleIncomingPeerConnection(conn) {
-        if (senderConn && senderConn.open && isSending) {
+        if (senderSession && senderSession.conn && senderSession.conn.open && senderSession.isSending) {
           try { conn.close(); } catch (e) {}
           return;
         }
 
-        closeSenderConnection();
-        senderConn = conn;
+        if (senderSession) teardownSenderSession('');
+
+        var sess = {
+          role: 'sender',
+          conn: conn,
+          rxQueue: Promise.resolve(),
+          lastActivityAt: Date.now(),
+          handshakeStarted: false,
+          handshakeDone: false,
+          handshakeWatchdog: null,
+          usePq: false,
+          saltBytes: null,
+          ecdhPair: null,
+          ecdhPubRaw: null,
+          mlkemInstance: null,
+          mlkemPk: null,
+          mlkemSk: null,
+          aesKey: null,
+          safetyHex: '',
+          manifestSent: false,
+          isSending: false,
+          completed: false,
+          cancelled: false,
+          sentChunks: 0,
+          ackedChunks: 0,
+          ackWakeup: null,
+          bufferWakeup: null
+        };
+        senderSession = sess;
         configureDataChannelBinary(conn);
+        syncBackgroundKeepalive();
 
         if (mode !== 'send') setMode('send');
         shareCodeBox.classList.remove('hidden');
@@ -3283,85 +3635,142 @@
         cancelSendBtn.className = 'btn btn-danger-ghost';
         sendActions.classList.add('hidden');
 
+        sess.handshakeWatchdog = setTimeout(function () {
+          if (senderSession === sess && !sess.handshakeDone) {
+            teardownSenderSession('');
+            showToast('Handshake timed out — ready for next peer');
+          }
+        }, HANDSHAKE_WATCHDOG_MS);
+
         conn.on('open', function () {
           configureDataChannelBinary(conn);
+          sess.lastActivityAt = Date.now();
         });
 
-        conn.on('data', async function (raw) {
-          var parsed = await normalizeIncomingData(raw);
-          if (!parsed || parsed.kind !== 'json' || !parsed.msg || !parsed.msg.type) return;
-          var msg = parsed.msg;
+        // Strict sequential async queue per connection
+        conn.on('data', function (raw) {
+          sess.rxQueue = sess.rxQueue.then(async function () {
+            if (senderSession !== sess || sess.cancelled) return;
+            var frameU8 = await normalizeRawToUint8(raw);
+            if (!frameU8 || frameU8.byteLength === 0) return;
+            await handleSenderFrame(sess, frameU8);
+          }).catch(function () {});
+        });
 
+        conn.on('close', function () {
+          if (senderSession !== sess) return;
+          if (!sess.completed && !sess.cancelled) {
+            teardownSenderSession(sess.isSending ? 'Receiver disconnected before transfer finished.' : '');
+          } else {
+            senderSession = null;
+            setWorkerPumpActive(false);
+            setNetworkState(isSignalingSocketHealthy() ? 'online' : 'connecting');
+            syncBackgroundKeepalive();
+          }
+        });
+
+        conn.on('error', function () {
+          if (senderSession !== sess) return;
+          if (!sess.completed && !sess.cancelled) {
+            teardownSenderSession('Peer connection error.');
+          }
+        });
+      }
+
+      async function handleSenderFrame(sess, frameU8) {
+        sess.lastActivityAt = Date.now();
+        var tag = frameU8[0];
+
+        // Keepalives ALWAYS permitted in any state
+        if (tag === TAG_PING) {
+          sendPingPong(sess.conn, TAG_PONG, Date.now());
+          return;
+        }
+        if (tag === TAG_PONG) {
+          return;
+        }
+
+        // Tag 0x01: Handshake-only JSON
+        if (tag === TAG_HS_JSON) {
+          var msg;
+          try {
+            msg = JSON.parse(textDecoder.decode(frameU8.subarray(1)));
+          } catch (e) { return; }
+          if (!msg || !msg.type) return;
+
+          if (msg.type === 'pq-abort') {
+            teardownSenderSession(msg.reason || 'Transfer aborted by receiver.');
+            return;
+          }
+
+          // Safely ignore duplicate hello retries after handshake started/completed
           if (msg.type === 'hello') {
-            if (senderHandshakeStarted) return;
-            senderHandshakeStarted = true;
+            if (sess.handshakeDone || sess.handshakeStarted) return;
+            sess.handshakeStarted = true;
+
+            if (msg.deviceName) {
+              sendPeerName.textContent = msg.deviceName;
+              sendPeerName.classList.remove('hidden');
+            }
 
             try {
-              if (msg.name) {
-                sendPeerName.textContent = msg.name;
-                sendPeerName.classList.remove('hidden');
-              }
+              var MlKem768 = msg.pqCapable ? await loadMlKemWithTimeout() : null;
+              sess.usePq = Boolean(MlKem768 && msg.pqCapable);
 
-              var MlKem768 = msg.pqAvailable ? await loadMlKemWithTimeout() : null;
-              senderUsePq = Boolean(MlKem768 && msg.pqAvailable);
-
-              if (!senderUsePq && settings.requirePq) {
-                showNotice('ML-KEM-768 unavailable and Require Post-Quantum handshake is enabled.');
-                sendControl(conn, { type: 'cancel', reason: 'Sender requires ML-KEM-768 Post-Quantum handshake.' });
-                closeSenderConnection();
-                sendProgressBox.classList.add('hidden');
-                sendActions.classList.remove('hidden');
-                setNetworkState('online');
+              if (!sess.usePq && settings.requirePq) {
+                sendHandshakeJson(sess.conn, { type: 'pq-abort', reason: 'Sender requires ML-KEM-768 Post-Quantum handshake.' });
+                teardownSenderSession('ML-KEM-768 unavailable and Require Post-Quantum handshake is enabled.');
                 return;
               }
 
-              var curveName = senderUsePq ? 'P-256' : 'P-384';
-              senderEcdhPair = await crypto.subtle.generateKey(
-                { name: 'ECDH', namedCurve: curveName },
+              var curve = sess.usePq ? 'P-256' : 'P-384';
+              sess.ecdhPair = await crypto.subtle.generateKey(
+                { name: 'ECDH', namedCurve: curve },
                 false,
                 ['deriveBits']
               );
-              senderEcdhPubRaw = new Uint8Array(await crypto.subtle.exportKey('raw', senderEcdhPair.publicKey));
+              sess.ecdhPubRaw = cloneBytes(await crypto.subtle.exportKey('raw', sess.ecdhPair.publicKey));
+              sess.saltBytes = crypto.getRandomValues(new Uint8Array(16));
 
               var initPayload = {
                 type: 'pq-init',
-                name: settings.deviceLabel || '',
-                suite: senderUsePq ? 'ML-KEM-768+P-256' : 'ECDH-P-384',
-                ecdhPub: bufToB64(senderEcdhPubRaw)
+                mode: sess.usePq ? 'pq-hybrid' : 'ecdh-p384',
+                ecdhPub: bytesToBase64(sess.ecdhPubRaw),
+                salt: bytesToBase64(sess.saltBytes),
+                deviceName: settings.deviceLabel || ''
               };
 
-              if (senderUsePq) {
-                senderMlKemInstance = new MlKem768();
-                var kp = await senderMlKemInstance.generateKeyPair();
-                senderMlKemPk = kp[0];
-                senderMlKemSk = kp[1];
-                initPayload.mlkemPub = bufToB64(senderMlKemPk);
+              if (sess.usePq) {
+                sess.mlkemInstance = new MlKem768();
+                var kp = await sess.mlkemInstance.generateKeyPair();
+                sess.mlkemPk = cloneBytes(kp[0]);
+                sess.mlkemSk = cloneBytes(kp[1]);
+                if (sess.mlkemPk.byteLength !== 1184 || sess.mlkemSk.byteLength !== 2400) {
+                  throw new Error('Invalid ML-KEM-768 keypair length');
+                }
+                initPayload.mlkemPub = bytesToBase64(sess.mlkemPk);
               }
 
-              sendControl(conn, initPayload);
+              sendHandshakeJson(sess.conn, initPayload);
             } catch (err) {
-              showNotice('Key initialization failed: ' + err.message);
-              closeSenderConnection();
-              sendProgressBox.classList.add('hidden');
-              sendActions.classList.remove('hidden');
-              setNetworkState('online');
+              teardownSenderSession('Key initialization failed: ' + err.message);
             }
-          } else if (msg.type === 'pq-resp') {
-            if (senderHandshakeDone) return;
+            return;
+          }
+
+          // Step 4: Sender receives pq-resp, derives & installs aesKey FIRST, then sends encrypted pq-ready + manifest
+          if (msg.type === 'pq-resp') {
+            if (sess.handshakeDone) return;
             try {
-              var activePq = senderUsePq && Boolean(msg.mlkemCt);
+              var activePq = sess.usePq && msg.mode === 'pq-hybrid' && Boolean(msg.mlkemCt);
               if (!activePq && settings.requirePq) {
-                showNotice('Receiver downgraded from ML-KEM-768 and strict Post-Quantum mode is enabled.');
-                sendControl(conn, { type: 'cancel', reason: 'Sender requires ML-KEM-768 Post-Quantum handshake.' });
-                closeSenderConnection();
-                sendProgressBox.classList.add('hidden');
-                sendActions.classList.remove('hidden');
-                setNetworkState('online');
+                sendHandshakeJson(sess.conn, { type: 'pq-abort', reason: 'Sender requires ML-KEM-768 Post-Quantum handshake.' });
+                teardownSenderSession('Receiver downgraded from ML-KEM-768 and strict mode is enabled.');
                 return;
               }
 
               var curveName = activePq ? 'P-256' : 'P-384';
-              var peerEcdhBytes = b64ToBuf(msg.ecdhPub);
+              var peerEcdhBytes = cloneBytes(base64ToBytes(msg.ecdhPub));
               var peerEcdhKey = await crypto.subtle.importKey(
                 'raw',
                 peerEcdhBytes,
@@ -3371,101 +3780,90 @@
               );
               var ssEcdhBits = await crypto.subtle.deriveBits(
                 { name: 'ECDH', public: peerEcdhKey },
-                senderEcdhPair.privateKey,
+                sess.ecdhPair.privateKey,
                 activePq ? 256 : 384
               );
-              var ssEcdh = new Uint8Array(ssEcdhBits);
+              var ssEcdh = cloneBytes(ssEcdhBits);
 
               var ssPq = null;
-              var transcript = concatUint8(senderEcdhPubRaw, peerEcdhBytes);
+              var transcript = concatBytes(sess.ecdhPubRaw, peerEcdhBytes);
               if (activePq) {
-                var ctBytes = b64ToBuf(msg.mlkemCt);
-                ssPq = await senderMlKemInstance.decap(ctBytes, senderMlKemSk);
-                transcript = concatUint8(transcript, concatUint8(senderMlKemPk, ctBytes));
+                var ctBytes = cloneBytes(base64ToBytes(msg.mlkemCt));
+                if (ctBytes.byteLength !== 1088) {
+                  throw new Error('Invalid ML-KEM-768 ciphertext length');
+                }
+                ssPq = cloneBytes(await sess.mlkemInstance.decap(ctBytes, cloneBytes(sess.mlkemSk)));
+                transcript = concatBytes(transcript, sess.mlkemPk, ctBytes);
               }
 
-              var derived = await deriveHybridSession(ssPq, ssEcdh, transcript);
-              senderAesKey = derived.aesKey;
-              senderSuiteShort = activePq ? 'PQ-Hybrid' : 'ECDH-P384';
-              activeCipherLabel = senderSuiteShort + ' • ' + derived.safetyHex;
-              senderHandshakeDone = true;
+              var derived = await deriveHybridSession(ssPq, ssEcdh, sess.saltBytes, transcript);
+              // Install aesKey and mark handshakeDone BEFORE sending any encrypted frames
+              sess.aesKey = derived.aesKey;
+              sess.safetyHex = derived.safetyHex;
+              sess.handshakeDone = true;
+              clearTimeout(sess.handshakeWatchdog);
 
-              sendSuiteTag.textContent = senderSuiteShort;
+              var suiteShort = activePq ? 'PQ-Hybrid' : 'ECDH-P384';
+              activeCipherLabel = suiteShort + ' \u2022 ' + derived.safetyHex;
+
+              sendSuiteTag.textContent = suiteShort;
               sendSafetyHex.textContent = derived.safetyHex;
               sendSafetyBadge.classList.remove('hidden');
               senderWaitingLabel.textContent = 'Connected';
               setNetworkState('connected');
 
-              sendControl(conn, { type: 'pq-ready' });
+              await sendEncryptedControl(sess, { type: 'pq-ready' });
 
               if (selectedFiles.length > 0) {
-                startSendingFiles(conn);
+                await sendManifestToPeer(sess);
               } else {
                 sendStateText.textContent = 'Connected';
                 sendCurrentFile.textContent = 'Select files above to start sending';
                 sendEta.textContent = 'Waiting...';
               }
             } catch (err) {
-              showNotice('Key exchange failed: ' + err.message);
-              closeSenderConnection();
-              sendProgressBox.classList.add('hidden');
-              sendActions.classList.remove('hidden');
-              setNetworkState('online');
+              teardownSenderSession('Key exchange failed: ' + err.message);
             }
-          } else if (msg.type === 'ack') {
-            if (typeof msg.totalAcked === 'number' && msg.totalAcked > senderAckedChunks) {
-              senderAckedChunks = msg.totalAcked;
-              if (senderAckWakeup && (senderSentChunks - senderAckedChunks < MAX_UNACKED_CHUNKS / 2)) {
-                senderAckWakeup();
+          }
+          return;
+        }
+
+        // Tag 0x02: Encrypted session control messages
+        if (tag === TAG_ENC_CTRL) {
+          if (!sess.handshakeDone || !sess.aesKey) return;
+          var ctrl;
+          try {
+            ctrl = await decryptControlFrame(sess.aesKey, frameU8);
+          } catch (e) {
+            teardownSenderSession('Encrypted control verification failed.');
+            return;
+          }
+          if (!ctrl || !ctrl.type) return;
+
+          // Step 6: Sender ONLY starts streaming 0x03 chunks AFTER receiving 0x02 manifest-ack
+          if (ctrl.type === 'manifest-ack') {
+            if (!sess.isSending && selectedFiles.length > 0) {
+              startStreamingFileChunks(sess);
+            }
+          } else if (ctrl.type === 'chunk-ack') {
+            if (typeof ctrl.totalAcked === 'number' && ctrl.totalAcked > sess.ackedChunks) {
+              sess.ackedChunks = ctrl.totalAcked;
+              if (sess.ackWakeup && (sess.sentChunks - sess.ackedChunks < MAX_IN_FLIGHT_CHUNKS / 2)) {
+                sess.ackWakeup();
               }
             }
-          } else if (msg.type === 'cancel') {
-            sendCancelled = true;
-            isSending = false;
-            if (senderAckWakeup) senderAckWakeup();
-            showNotice(msg.reason || 'Transfer cancelled by receiver.');
-            closeSenderConnection();
-            sendProgressBox.classList.add('hidden');
-            sendActions.classList.remove('hidden');
-            senderWaitingLabel.textContent = 'Waiting for peer';
-            setNetworkState('online');
+          } else if (ctrl.type === 'cancel') {
+            teardownSenderSession(ctrl.reason || 'Transfer cancelled by receiver.');
           }
-        });
-
-        conn.on('close', function () {
-          if (senderAckWakeup) senderAckWakeup();
-          if (isSending && !sendCancelled && !sendCompleted) {
-            isSending = false;
-            showNotice('Receiver disconnected before transfer finished.');
-            sendProgressBox.classList.add('hidden');
-            sendActions.classList.remove('hidden');
-          }
-          senderConn = null;
-          senderHandshakeStarted = false;
-          senderHandshakeDone = false;
-          senderWaitingLabel.textContent = 'Waiting for peer';
-          setNetworkState(myPeer && myPeer.open ? 'online' : 'connecting');
-        });
-
-        conn.on('error', function () {
-          if (isSending && !sendCancelled) {
-            isSending = false;
-            showNotice('Peer connection error.');
-            sendProgressBox.classList.add('hidden');
-            sendActions.classList.remove('hidden');
-          }
-          setNetworkState(myPeer && myPeer.open ? 'online' : 'offline');
-        });
+        }
       }
 
-      async function startSendingFiles(conn) {
-        if (isSending || selectedFiles.length === 0 || !senderAesKey) return;
-        isSending = true;
-        sendCancelled = false;
-        sendCompleted = false;
-        senderSentChunks = 0;
-        senderAckedChunks = 0;
-        senderAckWakeup = null;
+      async function startStreamingFileChunks(sess) {
+        if (!sess || sess.isSending || sess.cancelled || !sess.aesKey) return;
+        sess.isSending = true;
+        sess.sentChunks = 0;
+        sess.ackedChunks = 0;
+        setWorkerPumpActive(true);
         showNotice('');
 
         var totalBytes = selectedFiles.reduce(function (s, f) { return s + f.size; }, 0);
@@ -3476,27 +3874,13 @@
         sendStateText.textContent = 'Sending';
         sendEta.textContent = 'Calculating...';
 
-        // Send manifest first
-        sendControl(conn, {
-          type: 'manifest',
-          totalBytes: totalBytes,
-          files: selectedFiles.map(function (f, i) {
-            return {
-              fileIndex: i,
-              name: f.name,
-              size: f.size,
-              mime: f.type || 'application/octet-stream'
-            };
-          })
-        });
-
         var lastTime = performance.now();
         var lastBytes = 0;
         var smoothSpeed = 0;
 
         try {
           for (var i = 0; i < selectedFiles.length; i++) {
-            if (sendCancelled || !conn.open) break;
+            if (sess.cancelled || !sess.conn.open) break;
             var file = selectedFiles[i];
             sendCurrentFile.textContent = file.name;
             if (selectedFiles.length > 1) {
@@ -3504,27 +3888,25 @@
               sendBatchPill.classList.remove('hidden');
             }
 
-            sendControl(conn, { type: 'file-start', fileIndex: i });
-
             var offset = 0;
             var seq = 0;
             while (offset < file.size) {
-              if (sendCancelled || !conn.open) break;
+              if (sess.cancelled || !sess.conn.open) break;
               var slice = file.slice(offset, offset + chunkSize);
               var plainBuffer = await slice.arrayBuffer();
-              var frameBuf = await encryptChunk(senderAesKey, plainBuffer, i, seq);
+              var frameU8 = await encryptChunkFrame(sess.aesKey, plainBuffer, i, seq);
 
-              if (sendCancelled || !conn.open) break;
-              await waitForBufferDrain(conn.dataChannel);
-              await waitForReceiverWindow(conn);
-              if (sendCancelled || !conn.open) break;
+              if (sess.cancelled || !sess.conn.open) break;
+              await waitForBufferDrain(sess);
+              await waitForReceiverWindow(sess);
+              if (sess.cancelled || !sess.conn.open) break;
 
-              conn.send(frameBuf);
+              sendRawFrame(sess.conn, frameU8);
 
               offset += plainBuffer.byteLength;
               sentBytes += plainBuffer.byteLength;
               seq++;
-              senderSentChunks++;
+              sess.sentChunks++;
 
               var now = performance.now();
               if (now - lastTime >= 150 || sentBytes === totalBytes) {
@@ -3541,16 +3923,17 @@
                 sendBytes.textContent = formatBytes(sentBytes) + ' / ' + formatBytes(totalBytes);
                 sendSpeed.textContent = formatBytes(smoothSpeed) + '/s';
                 sendEta.textContent = smoothSpeed > 0 ? formatEta((totalBytes - sentBytes) / smoothSpeed) : 'Calculating...';
+                setTabTitle(Math.round(pct) + '%');
               }
             }
 
-            if (sendCancelled || !conn.open) break;
-            sendControl(conn, { type: 'file-done', fileIndex: i });
+            if (sess.cancelled || !sess.conn.open) break;
+            await sendEncryptedControl(sess, { type: 'file-done', fileIndex: i });
           }
 
-          if (!sendCancelled && conn.open) {
-            sendControl(conn, { type: 'all-done' });
-            sendCompleted = true;
+          if (!sess.cancelled && sess.conn.open) {
+            await sendEncryptedControl(sess, { type: 'transfer-done' });
+            sess.completed = true;
             sendAnimator.setTarget(100);
             sendProgressBox.classList.add('is-complete');
             sendStateText.textContent = 'Completed';
@@ -3559,42 +3942,23 @@
             cancelSendBtn.textContent = 'Send More';
             cancelSendBtn.className = 'btn btn-secondary btn-sm';
             sendActions.classList.remove('hidden');
+            setTabTitle(document.visibilityState === 'hidden' ? 'Done' : '');
             showToast('Transfer complete');
           }
         } catch (err) {
-          if (!sendCancelled) {
+          if (!sess.cancelled) {
             showNotice('Transfer interrupted: ' + err.message);
             sendActions.classList.remove('hidden');
           }
         } finally {
-          isSending = false;
+          sess.isSending = false;
+          setWorkerPumpActive(false);
         }
       }
 
       /* ========================================================================
-         Receiver Logic (18s Watchdog + ICE Monitor + Deterministic Handshake)
+         4. Receiver Logic (Lockstep 5-Step Handshake + Sequential rxQueue + Zero-RAM Disk)
          ======================================================================== */
-      function clearReceiverTimers() {
-        clearTimeout(receiverWatchdog);
-        clearTimeout(receiverIceDisconnectTimer);
-        clearInterval(receiverHelloTimer);
-        receiverWatchdog = null;
-        receiverIceDisconnectTimer = null;
-        receiverHelloTimer = null;
-      }
-
-      function closeReceiverConnection() {
-        clearReceiverTimers();
-        isConnectingReceive = false;
-        try { if (receiverConn) receiverConn.close(); } catch (e) {}
-        receiverConn = null;
-        receiverAesKey = null;
-        receiverSuiteShort = '';
-        receiverHandshakeDone = false;
-        receiveSafetyBadge.classList.add('hidden');
-        receivePeerName.classList.add('hidden');
-      }
-
       function setConnectLoading(loading) {
         connectBtn.disabled = loading;
         connectSpinner.classList.toggle('hidden', !loading);
@@ -3602,17 +3966,30 @@
       }
 
       function abortReceiveAttempt(errorMsg) {
-        clearReceiverTimers();
+        var sess = receiverSession;
+        receiverSession = null;
         isConnectingReceive = false;
         setConnectLoading(false);
-        receiveProgressBox.classList.add('hidden');
-        if (activeDiskWriter) {
-          var w = activeDiskWriter;
-          activeDiskWriter = null;
-          w.abort();
+        setTabTitle('');
+
+        if (sess) {
+          sess.cancelled = true;
+          clearTimeout(sess.connectWatchdog);
+          clearTimeout(sess.handshakeWatchdog);
+          clearInterval(sess.helloTimer);
+          if (sess.writers) {
+            sess.writers.forEach(function (w) {
+              if (w && !w.closed) { try { w.abort(); } catch (e) {} }
+            });
+          }
+          try { if (sess.conn) sess.conn.close(); } catch (e) {}
         }
-        closeReceiverConnection();
-        setNetworkState(myPeer && myPeer.open ? 'online' : 'connecting');
+
+        receiveSafetyBadge.classList.add('hidden');
+        receivePeerName.classList.add('hidden');
+        receiveProgressBox.classList.add('hidden');
+        setNetworkState(isSignalingSocketHealthy() ? 'online' : 'connecting');
+        syncBackgroundKeepalive();
         if (errorMsg) showNotice(errorMsg);
       }
 
@@ -3689,16 +4066,17 @@
         }
       });
 
-      cancelReceiveBtn.addEventListener('click', function () {
-        if (receiveCompleted) {
-          receiveProgressBox.classList.add('hidden');
+      cancelReceiveBtn.addEventListener('click', async function () {
+        if (receiverSession && receiverSession.completed) {
           codeInput.value = '';
-          closeReceiverConnection();
-          setNetworkState(myPeer && myPeer.open ? 'online' : 'connecting');
+          abortReceiveAttempt('');
           return;
         }
-        receiveCancelled = true;
-        sendControl(receiverConn, { type: 'cancel', reason: 'Transfer cancelled by receiver.' });
+        if (receiverSession && receiverSession.aesKey) {
+          await sendEncryptedControl(receiverSession, { type: 'cancel', reason: 'Transfer cancelled by receiver.' });
+        } else if (receiverSession && receiverSession.conn) {
+          sendHandshakeJson(receiverSession.conn, { type: 'pq-abort', reason: 'Transfer cancelled by receiver.' });
+        }
         abortReceiveAttempt('');
         showToast('Transfer cancelled');
       });
@@ -3711,20 +4089,11 @@
         }
         codeInput.value = cleanCode;
         showNotice('');
+        startSilentAudioKeepalive();
 
-        closeReceiverConnection();
-        receiveCancelled = false;
-        receiveCompleted = false;
+        if (receiverSession) abortReceiveAttempt('');
+
         isConnectingReceive = true;
-        manifestFiles = [];
-        totalIncomingBytes = 0;
-        receivedTotalBytes = 0;
-        currentFileIndex = -1;
-        receiveWriteChain = Promise.resolve();
-        receiveChunksForFile = 0;
-        activeDiskWriter = null;
-        smoothRecvSpeed = 0;
-
         setConnectLoading(true);
         setNetworkState('connecting');
 
@@ -3741,22 +4110,13 @@
         cancelReceiveBtn.textContent = 'Cancel';
         cancelReceiveBtn.className = 'btn btn-danger-ghost';
 
-        // Wait for our own Peer to be open before calling connect()
         var peerReady = await ensurePeerOpen();
-        if (!peerReady || receiveCancelled) {
-          if (!receiveCancelled) {
+        if (!peerReady || !isConnectingReceive) {
+          if (isConnectingReceive) {
             abortReceiveAttempt('Could not reach signaling server. Check your internet connection and try again.');
           }
           return;
         }
-
-        // 18-second connection watchdog
-        receiverWatchdog = setTimeout(function () {
-          if (!receiverHandshakeDone && !receiveCancelled) {
-            abortReceiveAttempt('Direct P2P timed out — both devices may be behind a strict corporate/mobile firewall. Try switching one device to Wi-Fi or hotspot.');
-            showToast('Connection timed out');
-          }
-        }, CONNECT_WATCHDOG_MS);
 
         var conn;
         try {
@@ -3769,151 +4129,161 @@
           return;
         }
 
-        receiverConn = conn;
+        var sess = {
+          role: 'receiver',
+          conn: conn,
+          rxQueue: Promise.resolve(),
+          lastActivityAt: Date.now(),
+          connectWatchdog: null,
+          handshakeWatchdog: null,
+          helloTimer: null,
+          handshakeDone: false,
+          aesKey: null,
+          safetyHex: '',
+          manifestFiles: [],
+          writers: [],
+          totalBytes: 0,
+          receivedBytes: 0,
+          totalChunks: 0,
+          lastSpeedTime: performance.now(),
+          lastSpeedBytes: 0,
+          smoothSpeed: 0,
+          completed: false,
+          cancelled: false
+        };
+        receiverSession = sess;
         configureDataChannelBinary(conn);
+        syncBackgroundKeepalive();
 
-        // Monitor ICE connection state so strict firewall failures don't hang
-        function attachIceMonitor() {
-          var pc = conn.peerConnection;
-          if (!pc) return;
-          pc.addEventListener('iceconnectionstatechange', function () {
-            if (receiveCancelled || receiveCompleted) return;
-            var st = pc.iceConnectionState;
-            if (st === 'failed') {
-              abortReceiveAttempt('Direct P2P connection failed (ICE blocked). Try switching one device to Wi-Fi or mobile hotspot.');
-            } else if (st === 'disconnected') {
-              clearTimeout(receiverIceDisconnectTimer);
-              receiverIceDisconnectTimer = setTimeout(function () {
-                if (pc.iceConnectionState === 'disconnected' && !receiveCompleted && !receiveCancelled) {
-                  abortReceiveAttempt('Peer connection dropped. Please try reconnecting.');
-                }
-              }, 5000);
-            } else if (st === 'connected' || st === 'completed') {
-              clearTimeout(receiverIceDisconnectTimer);
-            }
-          });
-        }
-        attachIceMonitor();
-
-        var totalReceivedChunks = 0;
+        sess.connectWatchdog = setTimeout(function () {
+          if (receiverSession === sess && !conn.open) {
+            abortReceiveAttempt('Direct P2P timed out — both devices may be behind a strict firewall. Try switching one device to Wi-Fi or hotspot.');
+            showToast('Connection timed out');
+          }
+        }, CONNECT_WATCHDOG_MS);
 
         conn.on('open', function () {
+          if (receiverSession !== sess) return;
+          clearTimeout(sess.connectWatchdog);
           configureDataChannelBinary(conn);
-          attachIceMonitor();
+          sess.lastActivityAt = Date.now();
           setConnectLoading(false);
+
           receiveStateText.textContent = 'Securing';
           receiveCurrentFile.textContent = 'Post-quantum handshake...';
           receiveEta.textContent = 'Securing...';
-          lastSpeedTime = performance.now();
-          lastSpeedBytes = 0;
+          sess.lastSpeedTime = performance.now();
+          sess.lastSpeedBytes = 0;
 
-          receiverHelloAttempts = 0;
-          function sendHello() {
-            if (receiveCancelled || receiverHandshakeDone || !conn.open) {
-              clearInterval(receiverHelloTimer);
-              return;
+          sess.handshakeWatchdog = setTimeout(function () {
+            if (receiverSession === sess && !sess.handshakeDone) {
+              abortReceiveAttempt('Handshake timed out. Please try connecting again.');
+              showToast('Handshake timed out');
             }
-            receiverHelloAttempts++;
-            sendControl(conn, {
-              type: 'hello',
-              name: settings.deviceLabel || '',
-              pqAvailable: Boolean(mlkemLoadedClass)
-            });
-            if (receiverHelloAttempts >= 6) {
-              clearInterval(receiverHelloTimer);
-            }
-          }
-          // Give background ML-KEM a brief tick if already resolving, then start hello
+          }, HANDSHAKE_WATCHDOG_MS);
+
+          // Step 1: Send 0x01 hello on open & retry every 1.2s until pq-init arrives
           loadMlKemWithTimeout().then(function () {
-            if (!receiveCancelled && !receiverHandshakeDone && conn.open) {
-              sendHello();
-              receiverHelloTimer = setInterval(sendHello, 1000);
-            }
+            if (receiverSession !== sess || sess.cancelled || sess.handshakeDone || !conn.open) return;
+            var sendHello = function () {
+              if (receiverSession !== sess || sess.cancelled || sess.handshakeDone || !conn.open) {
+                clearInterval(sess.helloTimer);
+                return;
+              }
+              sendHandshakeJson(conn, {
+                type: 'hello',
+                v: 3,
+                deviceName: settings.deviceLabel || '',
+                pqCapable: Boolean(mlkemLoadedClass)
+              });
+            };
+            sendHello();
+            sess.helloTimer = setInterval(sendHello, 1200);
           });
         });
 
-        conn.on('data', async function (raw) {
-          if (receiveCancelled) return;
-          var parsed = await normalizeIncomingData(raw);
-          if (!parsed) return;
+        // Strict sequential async queue per connection (eliminates all race conditions!)
+        conn.on('data', function (raw) {
+          sess.rxQueue = sess.rxQueue.then(async function () {
+            if (receiverSession !== sess || sess.cancelled) return;
+            var frameU8 = await normalizeRawToUint8(raw);
+            if (!frameU8 || frameU8.byteLength === 0) return;
+            await handleReceiverFrame(sess, frameU8);
+          }).catch(function () {});
+        });
 
-          if (parsed.kind === 'binary') {
-            if (!receiverAesKey) {
-              receiveCancelled = true;
-              abortReceiveAttempt('Rejected unencrypted data before handshake completed.');
-              return;
-            }
-            var frameBuf = parsed.buffer;
-            receiveWriteChain = receiveWriteChain.then(async function () {
-              if (receiveCancelled || !activeDiskWriter) return;
-              try {
-                var dec = await decryptChunk(receiverAesKey, frameBuf);
-                await activeDiskWriter.write(dec.plainBuffer);
+        conn.on('close', function () {
+          if (receiverSession !== sess) return;
+          if (!sess.completed && !sess.cancelled) {
+            abortReceiveAttempt(sess.handshakeDone ? 'Sender disconnected before transfer finished.' : 'Connection closed.');
+          } else {
+            receiverSession = null;
+            isConnectingReceive = false;
+            setConnectLoading(false);
+            setNetworkState(isSignalingSocketHealthy() ? 'online' : 'connecting');
+            syncBackgroundKeepalive();
+          }
+        });
 
-                receivedTotalBytes += dec.plainBuffer.byteLength;
-                receiveChunksForFile++;
-                totalReceivedChunks++;
+        conn.on('error', function () {
+          if (receiverSession !== sess) return;
+          if (!sess.completed && !sess.cancelled) {
+            abortReceiveAttempt('Connection error. Check the code and try again.');
+          }
+        });
+      }
 
-                if (totalReceivedChunks % FLOW_ACK_INTERVAL === 0 && conn.open) {
-                  sendControl(conn, {
-                    type: 'ack',
-                    fileIndex: dec.fileIndex,
-                    seq: dec.seq,
-                    totalAcked: totalReceivedChunks
-                  });
-                }
+      async function handleReceiverFrame(sess, frameU8) {
+        sess.lastActivityAt = Date.now();
+        var tag = frameU8[0];
 
-                var now = performance.now();
-                if (now - lastSpeedTime >= 150 || receivedTotalBytes === totalIncomingBytes) {
-                  var dt = (now - lastSpeedTime) / 1000;
-                  if (dt > 0) {
-                    var instSpeed = (receivedTotalBytes - lastSpeedBytes) / dt;
-                    smoothRecvSpeed = smoothRecvSpeed === 0 ? instSpeed : (smoothRecvSpeed * 0.65 + instSpeed * 0.35);
-                  }
-                  lastSpeedTime = now;
-                  lastSpeedBytes = receivedTotalBytes;
+        // Keepalives ALWAYS permitted in any state
+        if (tag === TAG_PING) {
+          sendPingPong(sess.conn, TAG_PONG, Date.now());
+          return;
+        }
+        if (tag === TAG_PONG) {
+          return;
+        }
 
-                  var pct = totalIncomingBytes > 0 ? Math.min(100, (receivedTotalBytes / totalIncomingBytes) * 100) : 0;
-                  receiveAnimator.setTarget(pct);
-                  receiveBytes.textContent = formatBytes(receivedTotalBytes) + ' / ' + formatBytes(totalIncomingBytes);
-                  receiveSpeed.textContent = formatBytes(smoothRecvSpeed) + '/s';
-                  receiveEta.textContent = smoothRecvSpeed > 0 ? formatEta((totalIncomingBytes - receivedTotalBytes) / smoothRecvSpeed) : 'Calculating...';
-                }
-              } catch (err) {
-                if (!receiveCancelled) {
-                  receiveCancelled = true;
-                  abortReceiveAttempt('Decryption or disk write failed: ' + err.message);
-                }
-              }
-            });
+        // Tag 0x01: Handshake-only JSON
+        if (tag === TAG_HS_JSON) {
+          var msg;
+          try {
+            msg = JSON.parse(textDecoder.decode(frameU8.subarray(1)));
+          } catch (e) { return; }
+          if (!msg || !msg.type) return;
+
+          if (msg.type === 'pq-abort') {
+            abortReceiveAttempt(msg.reason || 'Transfer aborted by sender.');
             return;
           }
 
-          var msg = parsed.msg;
-          if (!msg || !msg.type) return;
-
+          // Step 3: Receiver receives pq-init, derives & installs aesKey FIRST, then sends pq-resp
           if (msg.type === 'pq-init') {
-            clearInterval(receiverHelloTimer);
-            if (receiverHandshakeDone) return;
+            clearInterval(sess.helloTimer);
+            // Safely ignore duplicate pq-init if handshake already completed
+            if (sess.handshakeDone) return;
 
             try {
-              if (msg.name) {
-                receivePeerName.textContent = msg.name;
+              if (msg.deviceName) {
+                receivePeerName.textContent = msg.deviceName;
                 receivePeerName.classList.remove('hidden');
               }
 
-              var senderOfferedPq = msg.suite === 'ML-KEM-768+P-256' && Boolean(msg.mlkemPub);
+              var senderOfferedPq = msg.mode === 'pq-hybrid' && Boolean(msg.mlkemPub);
               var MlKem768 = senderOfferedPq ? await loadMlKemWithTimeout() : null;
               var activePq = Boolean(senderOfferedPq && MlKem768);
 
               if (!activePq && settings.requirePq) {
-                sendControl(conn, { type: 'cancel', reason: 'Receiver requires ML-KEM-768 Post-Quantum handshake.' });
+                sendHandshakeJson(sess.conn, { type: 'pq-abort', reason: 'Receiver requires ML-KEM-768 Post-Quantum handshake.' });
                 abortReceiveAttempt('Post-Quantum ML-KEM-768 unavailable and strict mode is enabled.');
                 return;
               }
 
               var curveName = activePq ? 'P-256' : 'P-384';
-              var senderEcdhBytes = b64ToBuf(msg.ecdhPub);
+              var senderEcdhBytes = cloneBytes(base64ToBytes(msg.ecdhPub));
+              var saltBytes = cloneBytes(base64ToBytes(msg.salt));
               var senderEcdhKey = await crypto.subtle.importKey(
                 'raw',
                 senderEcdhBytes,
@@ -3926,88 +4296,111 @@
                 false,
                 ['deriveBits']
               );
-              var myEcdhPubRaw = new Uint8Array(await crypto.subtle.exportKey('raw', myEcdhPair.publicKey));
+              var myEcdhPubRaw = cloneBytes(await crypto.subtle.exportKey('raw', myEcdhPair.publicKey));
               var ssEcdhBits = await crypto.subtle.deriveBits(
                 { name: 'ECDH', public: senderEcdhKey },
                 myEcdhPair.privateKey,
                 activePq ? 256 : 384
               );
-              var ssEcdh = new Uint8Array(ssEcdhBits);
+              var ssEcdh = cloneBytes(ssEcdhBits);
 
               var ssPq = null;
-              var transcript = concatUint8(senderEcdhBytes, myEcdhPubRaw);
+              var transcript = concatBytes(senderEcdhBytes, myEcdhPubRaw);
               var respPayload = {
                 type: 'pq-resp',
-                ecdhPub: bufToB64(myEcdhPubRaw)
+                mode: activePq ? 'pq-hybrid' : 'ecdh-p384',
+                ecdhPub: bytesToBase64(myEcdhPubRaw),
+                deviceName: settings.deviceLabel || ''
               };
 
               if (activePq) {
-                var senderMlKemPk = b64ToBuf(msg.mlkemPub);
+                var senderMlKemPk = cloneBytes(base64ToBytes(msg.mlkemPub));
+                if (senderMlKemPk.byteLength !== 1184) {
+                  throw new Error('Invalid ML-KEM-768 public key length');
+                }
                 var kem = new MlKem768();
                 var encapRes = await kem.encap(senderMlKemPk);
-                var ctBytes = encapRes[0];
-                ssPq = encapRes[1];
-                respPayload.mlkemCt = bufToB64(ctBytes);
-                transcript = concatUint8(transcript, concatUint8(senderMlKemPk, ctBytes));
+                var ctBytes = cloneBytes(encapRes[0]);
+                ssPq = cloneBytes(encapRes[1]);
+                if (ctBytes.byteLength !== 1088) {
+                  throw new Error('Invalid ML-KEM-768 ciphertext length');
+                }
+                respPayload.mlkemCt = bytesToBase64(ctBytes);
+                transcript = concatBytes(transcript, senderMlKemPk, ctBytes);
               }
 
-              var derived = await deriveHybridSession(ssPq, ssEcdh, transcript);
-              receiverAesKey = derived.aesKey;
-              receiverSuiteShort = activePq ? 'PQ-Hybrid' : 'ECDH-P384';
-              activeCipherLabel = receiverSuiteShort + ' • ' + derived.safetyHex;
-              receiverHandshakeDone = true;
+              var derived = await deriveHybridSession(ssPq, ssEcdh, saltBytes, transcript);
+              // Install aesKey and set handshakeDone BEFORE sending pq-resp!
+              sess.aesKey = derived.aesKey;
+              sess.safetyHex = derived.safetyHex;
+              sess.handshakeDone = true;
               isConnectingReceive = false;
-              clearTimeout(receiverWatchdog);
+              clearTimeout(sess.handshakeWatchdog);
 
-              receiveSuiteTag.textContent = receiverSuiteShort;
+              var suiteShort = activePq ? 'PQ-Hybrid' : 'ECDH-P384';
+              activeCipherLabel = suiteShort + ' \u2022 ' + derived.safetyHex;
+
+              receiveSuiteTag.textContent = suiteShort;
               receiveSafetyHex.textContent = derived.safetyHex;
               receiveSafetyBadge.classList.remove('hidden');
               setNetworkState('connected');
               receiveStateText.textContent = 'Receiving';
-              receiveCurrentFile.textContent = 'Waiting for files...';
+              receiveCurrentFile.textContent = 'Waiting for manifest...';
 
-              sendControl(conn, respPayload);
+              sendHandshakeJson(sess.conn, respPayload);
             } catch (err) {
               abortReceiveAttempt('Key exchange failed: ' + err.message);
             }
-          } else if (msg.type === 'manifest') {
-            manifestFiles = Array.isArray(msg.files) ? msg.files : [];
-            totalIncomingBytes = msg.totalBytes || 0;
-            receiveBytes.textContent = '0 B / ' + formatBytes(totalIncomingBytes);
-          } else if (msg.type === 'file-start') {
-            var idx = msg.fileIndex || 0;
-            var meta = manifestFiles[idx] || { fileIndex: idx, name: 'file-' + idx, size: 0, mime: 'application/octet-stream' };
-            currentFileIndex = idx;
-            receiveWriteChain = receiveWriteChain.then(async function () {
-              if (receiveCancelled) return;
-              receiveChunksForFile = 0;
-              activeDiskWriter = await createDiskStreamWriter(meta);
+          }
+          return;
+        }
+
+        // Tag 0x02: Encrypted session control messages
+        if (tag === TAG_ENC_CTRL) {
+          if (!sess.handshakeDone || !sess.aesKey) return;
+          var ctrl;
+          try {
+            ctrl = await decryptControlFrame(sess.aesKey, frameU8);
+          } catch (e) {
+            abortReceiveAttempt('Encrypted control verification failed.');
+            return;
+          }
+          if (!ctrl || !ctrl.type) return;
+
+          if (ctrl.type === 'pq-ready') {
+            return;
+          }
+
+          // Step 5: Receiver decrypts manifest, prepares disk writers, and sends 0x02 manifest-ack
+          if (ctrl.type === 'manifest') {
+            sess.manifestFiles = Array.isArray(ctrl.files) ? ctrl.files : [];
+            sess.totalBytes = ctrl.totalBytes || 0;
+            sess.writers = new Array(sess.manifestFiles.length);
+            receiveBytes.textContent = '0 B / ' + formatBytes(sess.totalBytes);
+
+            if (sess.manifestFiles.length > 0) {
+              sess.writers[0] = await createDiskStreamWriter(sess.manifestFiles[0]);
               receiveProgressBox.classList.remove('is-indeterminate');
-              receiveStateText.textContent = 'Receiving';
-              receiveCurrentFile.textContent = activeDiskWriter.finalName;
-              receiveStorageTag.textContent = activeDiskWriter.modeLabel;
+              receiveCurrentFile.textContent = sess.writers[0].finalName;
+              receiveStorageTag.textContent = sess.writers[0].modeLabel;
               receiveStorageTag.classList.remove('hidden');
-              if (manifestFiles.length > 1) {
-                receiveBatchPill.textContent = 'File ' + (idx + 1) + ' of ' + manifestFiles.length;
+              if (sess.manifestFiles.length > 1) {
+                receiveBatchPill.textContent = 'File 1 of ' + sess.manifestFiles.length;
                 receiveBatchPill.classList.remove('hidden');
               }
-              receiveEta.textContent = 'Calculating...';
-            });
-          } else if (msg.type === 'file-done') {
-            var doneIdx = msg.fileIndex || 0;
-            var doneMeta = manifestFiles[doneIdx] || { name: 'file-' + doneIdx, size: 0 };
-            receiveWriteChain = receiveWriteChain.then(async function () {
-              if (receiveCancelled || !activeDiskWriter) return;
-              if (conn.open) {
-                sendControl(conn, {
-                  type: 'ack',
-                  fileIndex: doneIdx,
-                  seq: receiveChunksForFile,
-                  totalAcked: totalReceivedChunks
-                });
-              }
-              var writer = activeDiskWriter;
-              activeDiskWriter = null;
+            }
+
+            await sendEncryptedControl(sess, { type: 'manifest-ack' });
+            return;
+          }
+
+          if (ctrl.type === 'file-done') {
+            var doneIdx = ctrl.fileIndex || 0;
+            var doneMeta = sess.manifestFiles[doneIdx] || { name: 'file-' + doneIdx, size: 0 };
+            var writer = sess.writers[doneIdx];
+            if (writer && !writer.closed) {
+              writer.closed = true;
+              await sendEncryptedControl(sess, { type: 'chunk-ack', totalAcked: sess.totalChunks });
               var result = await writer.close();
               if (result.savedDirectly) {
                 appendReceivedFileItem(result.name, doneMeta.size, null, true);
@@ -4018,43 +4411,80 @@
                   setTimeout(function () { result.cleanup(); }, 15000);
                 }
               }
-            });
-          } else if (msg.type === 'all-done') {
-            receiveWriteChain = receiveWriteChain.then(function () {
-              if (receiveCancelled) return;
-              receiveCompleted = true;
-              receiveAnimator.setTarget(100);
-              receiveProgressBox.classList.remove('is-indeterminate');
-              receiveProgressBox.classList.add('is-complete');
-              receiveStateText.textContent = 'Completed';
-              receiveBytes.textContent = formatBytes(totalIncomingBytes) + ' / ' + formatBytes(totalIncomingBytes);
-              receiveEta.textContent = 'Done';
-              cancelReceiveBtn.textContent = 'New Transfer';
-              cancelReceiveBtn.className = 'btn btn-secondary btn-sm';
-              showToast('Files received');
-            });
-          } else if (msg.type === 'cancel') {
-            receiveCancelled = true;
-            abortReceiveAttempt(msg.reason || 'Transfer cancelled by sender.');
+            }
+            return;
           }
-        });
 
-        conn.on('close', function () {
-          clearReceiverTimers();
-          setConnectLoading(false);
-          if (!receiveCompleted && !receiveCancelled && receiverHandshakeDone) {
-            abortReceiveAttempt('Sender disconnected before transfer finished.');
-          } else {
-            isConnectingReceive = false;
-            setNetworkState(myPeer && myPeer.open ? 'online' : 'connecting');
+          if (ctrl.type === 'transfer-done') {
+            sess.completed = true;
+            receiveAnimator.setTarget(100);
+            receiveProgressBox.classList.remove('is-indeterminate');
+            receiveProgressBox.classList.add('is-complete');
+            receiveStateText.textContent = 'Completed';
+            receiveBytes.textContent = formatBytes(sess.totalBytes) + ' / ' + formatBytes(sess.totalBytes);
+            receiveEta.textContent = 'Done';
+            cancelReceiveBtn.textContent = 'New Transfer';
+            cancelReceiveBtn.className = 'btn btn-secondary btn-sm';
+            setTabTitle(document.visibilityState === 'hidden' ? 'Done' : '');
+            showToast('Files received');
+            return;
           }
-        });
 
-        conn.on('error', function () {
-          if (!receiveCompleted && !receiveCancelled) {
-            abortReceiveAttempt('Connection error. Check the code and try again.');
+          if (ctrl.type === 'cancel') {
+            abortReceiveAttempt(ctrl.reason || 'Transfer cancelled by sender.');
           }
-        });
+          return;
+        }
+
+        // Tag 0x03: Encrypted file chunk
+        if (tag === TAG_ENC_CHUNK) {
+          if (!sess.handshakeDone || !sess.aesKey) return;
+          try {
+            var dec = await decryptChunkFrame(sess.aesKey, frameU8);
+            var fIdx = dec.fileIndex;
+            if (!sess.writers[fIdx]) {
+              var fMeta = sess.manifestFiles[fIdx] || { name: 'file-' + fIdx, size: 0, mime: 'application/octet-stream' };
+              sess.writers[fIdx] = await createDiskStreamWriter(fMeta);
+              receiveCurrentFile.textContent = sess.writers[fIdx].finalName;
+              receiveStorageTag.textContent = sess.writers[fIdx].modeLabel;
+              receiveStorageTag.classList.remove('hidden');
+              if (sess.manifestFiles.length > 1) {
+                receiveBatchPill.textContent = 'File ' + (fIdx + 1) + ' of ' + sess.manifestFiles.length;
+                receiveBatchPill.classList.remove('hidden');
+              }
+            }
+
+            await sess.writers[fIdx].write(dec.plainBuffer);
+            sess.receivedBytes += dec.plainBuffer.byteLength;
+            sess.totalChunks++;
+
+            if (sess.totalChunks % FLOW_ACK_INTERVAL === 0 && sess.conn.open) {
+              await sendEncryptedControl(sess, { type: 'chunk-ack', totalAcked: sess.totalChunks });
+            }
+
+            var now = performance.now();
+            if (now - sess.lastSpeedTime >= 150 || sess.receivedBytes === sess.totalBytes) {
+              var dt = (now - sess.lastSpeedTime) / 1000;
+              if (dt > 0) {
+                var instSpeed = (sess.receivedBytes - sess.lastSpeedBytes) / dt;
+                sess.smoothSpeed = sess.smoothSpeed === 0 ? instSpeed : (sess.smoothSpeed * 0.65 + instSpeed * 0.35);
+              }
+              sess.lastSpeedTime = now;
+              sess.lastSpeedBytes = sess.receivedBytes;
+
+              var pct = sess.totalBytes > 0 ? Math.min(100, (sess.receivedBytes / sess.totalBytes) * 100) : 0;
+              receiveAnimator.setTarget(pct);
+              receiveBytes.textContent = formatBytes(sess.receivedBytes) + ' / ' + formatBytes(sess.totalBytes);
+              receiveSpeed.textContent = formatBytes(sess.smoothSpeed) + '/s';
+              receiveEta.textContent = sess.smoothSpeed > 0 ? formatEta((sess.totalBytes - sess.receivedBytes) / sess.smoothSpeed) : 'Calculating...';
+              setTabTitle(Math.round(pct) + '%');
+            }
+          } catch (err) {
+            if (!sess.cancelled) {
+              abortReceiveAttempt('Decryption or disk write failed: ' + err.message);
+            }
+          }
+        }
       }
 
       receiveForm.addEventListener('submit', function (e) {
@@ -4063,11 +4493,12 @@
       });
 
       /* ========================================================================
-         Boot: Settings, Favicons, Preload ML-KEM, Persistent Peer & Deep-Link
+         Boot: Settings, Favicons, Worker, Preload ML-KEM, Peer & Deep-Link
          ======================================================================== */
       syncSettingsUI();
       updateDiskTargetUI();
       initPngFavicons();
+      startKeepaliveWorker();
       loadMlKemWithTimeout();
 
       window.addEventListener('load', function () {
@@ -4089,7 +4520,14 @@
       });
 
       window.addEventListener('beforeunload', function () {
-        destroyPeerSession();
+        try { if (keepaliveWorker) keepaliveWorker.terminate(); } catch (e) {}
+        try { if (keepaliveWorkerUrl) URL.revokeObjectURL(keepaliveWorkerUrl); } catch (e) {}
+        stopSilentAudioKeepalive();
+        releaseWebLock();
+        releaseWakeLock();
+        if (senderSession) teardownSenderSession('');
+        if (receiverSession) abortReceiveAttempt('');
+        try { if (myPeer) myPeer.destroy(); } catch (e) {}
         createdObjectUrls.forEach(function (u) {
           try { URL.revokeObjectURL(u); } catch (e) {}
         });
