@@ -1,74 +1,81 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#E9E9E4" id="metaThemeColor" />
   <title>CandyShare</title>
-  <meta name="theme-color" content="#000000" id="theme-color-meta" />
-  <link id="faviconSvg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='12' y1='5' x2='36' y2='29' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23E85D4A'/%3E%3Cstop offset='55%25' stop-color='%23D9453A'/%3E%3Cstop offset='100%25' stop-color='%23B9322B'/%3E%3C/linearGradient%3E%3ClinearGradient id='l' x1='2' y1='8' x2='14' y2='26' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23F17A67'/%3E%3Cstop offset='100%25' stop-color='%23C83E35'/%3E%3C/linearGradient%3E%3ClinearGradient id='r' x1='34' y1='8' x2='46' y2='26' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23C83E35'/%3E%3Cstop offset='100%25' stop-color='%23F17A67'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(32 32) rotate(-24) scale(1.22) translate(-24 -17)'%3E%3Cpath d='M13 14.5L4.5 8.5C3.4 7.7 2 8.5 2.3 9.8L3.8 17L2.3 24.2C2 25.5 3.4 26.3 4.5 25.5L13 19.5V14.5Z' fill='url(%23l)'/%3E%3Cpath d='M35 14.5L43.5 8.5C44.6 7.7 46 8.5 45.7 9.8L44.2 17L45.7 24.2C46 25.5 44.6 26.3 43.5 25.5L35 19.5V14.5Z' fill='url(%23r)'/%3E%3Crect x='11' y='5' width='26' height='24' rx='12' fill='url(%23b)'/%3E%3Cpath d='M18.5 5.4L13.2 21.8C14.1 23.8 15.5 25.4 17.3 26.6L23.5 5.1C21.8 5 20.1 5.1 18.5 5.4Z' fill='%23FFF4EC' fill-opacity='0.88'/%3E%3Cpath d='M27.8 5.2L21.5 28.7C23.1 29 24.8 29 26.5 28.7L32.8 7.5C31.4 6.2 29.7 5.5 27.8 5.2Z' fill='%23FFF4EC' fill-opacity='0.88'/%3E%3Cellipse cx='23.5' cy='10.2' rx='8.5' ry='2.6' fill='%23FFFFFF' fill-opacity='0.28'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Inline Wrapped Candy SVG Favicon -->
+  <link id="faviconSvg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='12' y1='5' x2='36' y2='29' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23E85D4A'/%3E%3Cstop offset='55%25' stop-color='%23D9453A'/%3E%3Cstop offset='100%25' stop-color='%23B9322B'/%3E%3C/linearGradient%3E%3ClinearGradient id='l' x1='2' y1='8' x2='14' y2='26' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23F17A67'/%3E%3Cstop offset='100%25' stop-color='%23C83E35'/%3E%3C/linearGradient%3E%3ClinearGradient id='r' x1='34' y1='8' x2='46' y2='26' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23C83E35'/%3E%3Cstop offset='100%25' stop-color='%23F17A67'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(32 32) rotate(-24) scale(1.22) translate(-24 -17)'%3E%3Cpath d='M13 14.5L4.5 8.5C3.4 7.7 2 8.5 2.3 9.8L3.8 17L2.3 24.2C2 25.5 3.4 26.3 4.5 25.5L13 19.5V14.5Z' fill='url(%23l)'/%3E%3Cpath d='M35 14.5L43.5 8.5C44.6 7.7 46 8.5 45.7 9.8L44.2 17L45.7 24.2C46 25.5 44.6 26.3 43.5 25.5L35 19.5V14.5Z' fill='url(%23r)'/%3E%3Crect x='11' y='5' width='26' height='24' rx='12' fill='url(%23b)'/%3E%3Cpath d='M18.5 5.4L13.2 21.8C14.1 23.8 15.5 25.4 17.3 26.6L23.5 5.1C21.8 5 20.1 5.1 18.5 5.4Z' fill='%23FFF4EC' fill-opacity='0.9'/%3E%3Cpath d='M27.8 5.2L21.5 28.7C23.1 29 24.8 29 26.5 28.7L32.8 7.5C31.4 6.2 29.7 5.5 27.8 5.2Z' fill='%23FFF4EC' fill-opacity='0.9'/%3E%3Cellipse cx='23.5' cy='10.2' rx='8.5' ry='2.6' fill='%23FFFFFF' fill-opacity='0.28'/%3E%3C/g%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- PeerJS WebRTC Signaling Client -->
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
   <style>
     /* ==========================================================================
-       Theme Tokens — Paper White & Pure Super AMOLED Dark
+       Theme Tokens: Paper White & Pure Super AMOLED Dark
        ========================================================================== */
     :root,
     [data-theme="light"] {
       --bg: #E9E9E4;
       --surface: #FFFFFF;
       --surface-subtle: #F3F3EE;
-      --track: #E6E6E0;
+      --track: #E4E4DE;
       --pill: #FFFFFF;
       --border: #D8D8D2;
-      --border-strong: #D0D0C8;
+      --border-strong: #C6C6BE;
       --ink: #141413;
-      --muted: #5F5F5A;
+      --muted: #5C5C57;
       --accent: #141413;
       --accent-ink: #FFFFFF;
       --ok: #10B981;
       --warn: #D97706;
-      --danger: #EF4444;
-      --shadow-card: 0 12px 32px rgba(20, 20, 19, 0.06), 0 1px 2px rgba(20, 20, 19, 0.04);
-      --shadow-pill: 0 1px 3px rgba(0, 0, 0, 0.08);
-      --backdrop: rgba(20, 20, 18, 0.42);
+      --danger: #E0473C;
+      --shadow-card: 0 12px 32px rgba(20, 20, 19, 0.06), 0 1px 3px rgba(20, 20, 19, 0.04);
+      --shadow-pill: 0 1px 4px rgba(20, 20, 19, 0.09);
+      --backdrop: rgba(20, 20, 19, 0.40);
       --hover-circle: rgba(20, 20, 19, 0.07);
       --ease-fast: cubic-bezier(0.2, 0, 0, 1);
     }
 
     [data-theme="dark"] {
       --bg: #000000;
-      --surface: #0E0E11;
+      --surface: #0D0D10;
       --surface-subtle: #15151A;
-      --track: #18181D;
-      --pill: #25252E;
-      --border: #1E1E24;
-      --border-strong: #26262F;
-      --ink: #F4F4F6;
-      --muted: #8E8E98;
-      --accent: #F4F4F6;
+      --track: #18181E;
+      --pill: #2A2A34;
+      --border: #202027;
+      --border-strong: #2E2E38;
+      --ink: #F5F5F7;
+      --muted: #9898A2;
+      --accent: #F5F5F7;
       --accent-ink: #0B0B0D;
       --ok: #10B981;
       --warn: #F59E0B;
-      --danger: #F87171;
-      --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.78);
-      --shadow-pill: 0 1px 4px rgba(0, 0, 0, 0.5);
+      --danger: #F05247;
+      --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.80);
+      --shadow-pill: 0 2px 6px rgba(0, 0, 0, 0.55);
       --backdrop: rgba(0, 0, 0, 0.78);
       --hover-circle: rgba(255, 255, 255, 0.09);
       --ease-fast: cubic-bezier(0.2, 0, 0, 1);
     }
 
     /* ==========================================================================
-       Base Reset & Typography
+       Reset & Mobile-First Touch Optimization
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
       min-height: 100%;
       background-color: var(--bg);
       color: var(--ink);
@@ -79,10 +86,10 @@
     }
 
     body {
-      display: flex;
-      flex-direction: column;
       min-height: 100vh;
       min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
       padding-left: env(safe-area-inset-left);
       padding-right: env(safe-area-inset-right);
       overflow-x: hidden;
@@ -91,11 +98,10 @@
     button, input, a, label {
       font-family: inherit;
       color: inherit;
-      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
     button, a, label, .dropzone {
-      touch-action: manipulation;
       user-select: none;
       -webkit-user-select: none;
     }
@@ -123,27 +129,25 @@
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: max(18px, env(safe-area-inset-top)) 24px 8px;
+      padding: max(16px, env(safe-area-inset-top)) clamp(14px, 4vw, 28px) 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand-lockup {
       display: inline-flex;
       align-items: center;
-      gap: clamp(8px, 2.2vw, 11px);
+      gap: clamp(9px, 2vw, 12px);
       text-decoration: none;
       color: var(--ink);
       white-space: nowrap;
       flex-shrink: 0;
-      user-select: none;
-      -webkit-user-select: none;
     }
 
     .brand-logo {
-      width: clamp(32px, 8vw, 48px);
+      width: clamp(38px, 8vw, 48px);
       height: auto;
       aspect-ratio: 48 / 34;
       flex-shrink: 0;
@@ -151,25 +155,24 @@
     }
 
     .brand-name {
-      font-size: clamp(20px, 5.5vw, 28px);
+      font-size: clamp(22px, 5vw, 28px);
       font-weight: 800;
       letter-spacing: -0.035em;
       line-height: 1;
       color: var(--ink);
-      white-space: nowrap;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
     .icon-btn {
       position: relative;
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border: none;
       border-radius: 50%;
       background: transparent;
@@ -178,7 +181,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background-color 90ms var(--ease-fast), color 90ms var(--ease-fast), transform 80ms var(--ease-fast);
+      transition: background-color 100ms var(--ease-fast), color 100ms var(--ease-fast), transform 90ms var(--ease-fast);
     }
 
     .icon-btn:active {
@@ -187,20 +190,18 @@
     }
 
     .icon-btn svg {
-      width: 19px;
-      height: 19px;
+      width: 20px;
+      height: 20px;
       display: block;
     }
 
-    /* P2P Signal Status Icon States */
-    .signal-btn[data-state="online"] {
+    /* P2P Signal Status States */
+    .signal-btn[data-state="online"],
+    .signal-btn[data-state="connected"] {
       color: var(--ok);
     }
     .signal-btn[data-state="connecting"] {
       color: var(--warn);
-    }
-    .signal-btn[data-state="connected"] {
-      color: var(--ok);
     }
     .signal-btn[data-state="offline"] {
       color: var(--danger);
@@ -208,13 +209,14 @@
 
     /* Geometric Half-Circle Contrast SVG rotates 180deg on Dark Mode */
     .theme-contrast-svg {
-      transition: transform 140ms var(--ease-fast);
+      transition: transform 150ms var(--ease-fast);
     }
 
     [data-theme="dark"] .theme-contrast-svg {
       transform: rotate(180deg);
     }
 
+    /* Desktop-only tooltips */
     .icon-tooltip {
       position: absolute;
       top: calc(100% + 6px);
@@ -236,7 +238,6 @@
       z-index: 30;
     }
 
-    /* Desktop hover-only interactions & tooltips (never stick on touch devices) */
     @media (hover: hover) and (pointer: fine) {
       .icon-btn:hover {
         background-color: var(--hover-circle);
@@ -260,14 +261,15 @@
       }
       .dropzone:hover {
         border-color: var(--ink);
-        transform: translate3d(0, -1px, 0) scale(1.005);
+        transform: translate3d(0, -1px, 0);
       }
       .dropzone:hover .dropzone-icon {
         color: var(--ink);
         transform: translate3d(0, -2px, 0);
       }
-      .add-more-btn:hover {
-        opacity: 0.72;
+      .add-more-btn:hover,
+      .disk-folder-btn:hover {
+        background-color: var(--hover-circle);
       }
       .file-remove-btn:hover {
         background-color: var(--hover-circle);
@@ -284,11 +286,8 @@
       }
     }
 
-    /* Explicitly kill tooltips on touch/coarse-pointer devices */
     @media (hover: none), (pointer: coarse) {
-      .icon-tooltip,
-      [data-tooltip]::after,
-      [data-tooltip]::before {
+      .icon-tooltip {
         display: none !important;
         opacity: 0 !important;
         visibility: hidden !important;
@@ -305,16 +304,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px 16px max(40px, calc(env(safe-area-inset-bottom) + 24px));
+      padding: 16px 14px max(36px, calc(env(safe-area-inset-bottom) + 22px));
     }
 
     .transfer-card {
       width: 100%;
-      max-width: 450px;
+      max-width: 460px;
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 22px;
+      padding: 20px;
       box-shadow: var(--shadow-card);
       transition: background-color 140ms var(--ease-fast), border-color 140ms var(--ease-fast);
     }
@@ -340,7 +339,7 @@
       border-radius: 9px;
       box-shadow: var(--shadow-pill);
       transform: translate3d(0, 0, 0);
-      transition: transform 130ms cubic-bezier(0.2, 0.9, 0.3, 1), background-color 130ms var(--ease-fast);
+      transition: transform 140ms cubic-bezier(0.2, 0.9, 0.3, 1), background-color 130ms var(--ease-fast);
       pointer-events: none;
     }
 
@@ -359,7 +358,7 @@
       color: var(--muted);
       cursor: pointer;
       border-radius: 9px;
-      transition: color 100ms var(--ease-fast), transform 80ms var(--ease-fast);
+      transition: color 100ms var(--ease-fast), transform 90ms var(--ease-fast);
     }
 
     .tab-btn:active {
@@ -370,20 +369,15 @@
       color: var(--ink);
     }
 
-    /* Inline Notice */
+    /* Inline Error Notice (shown only on errors) */
     .inline-notice {
       margin-top: 14px;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       font-size: 12.5px;
       line-height: 1.45;
       background-color: var(--surface-subtle);
-      border: 1px solid var(--border-strong);
-      color: var(--ink);
-    }
-
-    .inline-notice.is-error {
-      border-color: rgba(239, 68, 68, 0.45);
+      border: 1px solid rgba(224, 71, 60, 0.45);
       color: var(--danger);
     }
 
@@ -397,43 +391,37 @@
 
     /* Dropzone */
     .dropzone {
-      position: relative;
       border: 1.5px dashed var(--border-strong);
       border-radius: 14px;
       background-color: var(--surface-subtle);
-      padding: 30px 18px;
+      padding: 32px 18px;
       text-align: center;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      transition: border-color 100ms var(--ease-fast), background-color 100ms var(--ease-fast), transform 85ms var(--ease-fast);
+      transition: border-color 110ms var(--ease-fast), background-color 110ms var(--ease-fast), transform 90ms var(--ease-fast);
     }
 
     .dropzone:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
 
     .dropzone.is-dragover {
       border-color: var(--ink);
-      transform: translate3d(0, -1px, 0) scale(1.005);
+      transform: translate3d(0, -1px, 0) scale(1.006);
     }
 
     .dropzone-icon {
       width: 28px;
       height: 28px;
       color: var(--muted);
-      transition: color 100ms var(--ease-fast), transform 100ms var(--ease-fast);
-    }
-
-    .dropzone.is-dragover .dropzone-icon {
-      color: var(--ink);
-      transform: translate3d(0, -2px, 0);
+      transition: color 110ms var(--ease-fast), transform 110ms var(--ease-fast);
     }
 
     .dropzone-title {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 600;
       color: var(--ink);
     }
@@ -454,7 +442,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--muted);
       padding: 0 2px;
@@ -472,15 +460,11 @@
       cursor: pointer;
       padding: 6px 8px;
       border-radius: 8px;
-      transition: opacity 90ms var(--ease-fast), transform 80ms var(--ease-fast);
+      transition: background-color 90ms var(--ease-fast), transform 80ms var(--ease-fast);
     }
 
     .add-more-btn:active {
       transform: scale(0.95);
-    }
-
-    .add-more-btn:hover {
-      opacity: 0.72;
     }
 
     .add-more-btn svg {
@@ -543,8 +527,8 @@
     }
 
     .file-remove-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       flex-shrink: 0;
       border: none;
       border-radius: 9px;
@@ -559,7 +543,6 @@
 
     .file-remove-btn:active {
       transform: scale(0.92);
-      background-color: var(--hover-circle);
       color: var(--danger);
     }
 
@@ -630,7 +613,7 @@
       gap: 7px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 90ms var(--ease-fast), border-color 90ms var(--ease-fast), transform 80ms var(--ease-fast), opacity 90ms var(--ease-fast);
+      transition: background-color 100ms var(--ease-fast), border-color 100ms var(--ease-fast), transform 90ms var(--ease-fast), opacity 100ms var(--ease-fast);
     }
 
     .btn:active:not(:disabled) {
@@ -695,7 +678,7 @@
       border: 1px solid var(--border-strong);
       background-color: var(--surface-subtle);
       color: var(--ink);
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -722,88 +705,56 @@
       flex-shrink: 0;
     }
 
-    .btn-primary {
-      background-color: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      opacity: 0.9;
-    }
-
-    .btn-secondary {
-      background-color: var(--surface);
-      border-color: var(--border-strong);
-      color: var(--ink);
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      border-color: var(--ink);
-    }
-
-    .btn-danger-ghost {
-      background-color: transparent;
-      border-color: var(--border-strong);
-      color: var(--danger);
-      height: 32px;
-      padding: 0 11px;
-      font-size: 12px;
-    }
-
-    .btn-danger-ghost:hover:not(:disabled) {
-      border-color: var(--danger);
-    }
-
-    .btn-sm {
-      height: 32px;
-      padding: 0 12px;
-      font-size: 12px;
-    }
-
-    /* Receive Form */
-    .receive-form {
+    /* Optional Save to Folder Bar (shown only if showDirectoryPicker is supported) */
+    .disk-bar {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .code-input-row {
-      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
-    }
-
-    .code-input {
-      flex: 1;
-      height: 44px;
-      padding: 0 14px;
-      border-radius: 11px;
-      border: 1px solid var(--border-strong);
+      padding: 8px 11px;
+      border-radius: 10px;
       background-color: var(--surface-subtle);
-      color: var(--ink);
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      outline: none;
-      transition: border-color 110ms var(--ease-fast), background-color 110ms var(--ease-fast);
-    }
-
-    .code-input::placeholder {
-      letter-spacing: 0.02em;
-      font-size: 13.5px;
-      font-weight: 500;
-      text-transform: none;
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
       color: var(--muted);
     }
 
-    .code-input:focus {
-      border-color: var(--ink);
-      background-color: var(--surface);
+    .disk-bar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
     }
 
-    .connect-btn {
-      height: 44px;
-      min-width: 112px;
+    .disk-bar-left svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--ink);
+    }
+
+    .disk-bar-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .disk-folder-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 5px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 90ms var(--ease-fast), transform 80ms var(--ease-fast);
+    }
+
+    .disk-folder-btn:active {
+      transform: scale(0.95);
     }
 
     .spinner {
@@ -814,7 +765,7 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Progress Box */
+    /* Active Transfer Progress Box */
     .progress-box {
       padding: 14px;
       border-radius: 13px;
@@ -864,6 +815,7 @@
       transform-origin: left center;
       transform: scaleX(0);
       transition: transform 110ms linear;
+      will-change: transform;
     }
 
     .progress-foot {
@@ -921,7 +873,7 @@
     }
 
     /* ==========================================================================
-       Modals (Settings & About)
+       Modals (Centered on Desktop, Smooth Bottom Sheet on Mobile)
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -986,9 +938,6 @@
     .modal-divider {
       padding-top: 12px;
       border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
     }
 
     .section-kicker {
@@ -1022,7 +971,7 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 90ms var(--ease-fast), color 90ms var(--ease-fast), border-color 90ms var(--ease-fast), transform 80ms var(--ease-fast);
+      transition: background-color 100ms var(--ease-fast), color 100ms var(--ease-fast), border-color 100ms var(--ease-fast), transform 90ms var(--ease-fast);
     }
 
     .choice-btn:active {
@@ -1041,7 +990,6 @@
       justify-content: space-between;
       gap: 12px;
       cursor: pointer;
-      user-select: none;
     }
 
     .toggle-title {
@@ -1227,15 +1175,6 @@
     }
 
     @media (max-width: 520px) {
-      .site-header {
-        padding: max(14px, env(safe-area-inset-top)) 14px 8px;
-      }
-      .header-actions {
-        gap: 4px;
-      }
-      .workspace {
-        padding: 12px 14px max(28px, calc(env(safe-area-inset-bottom) + 20px));
-      }
       .transfer-card {
         padding: 16px;
         border-radius: 16px;
@@ -1246,7 +1185,6 @@
       .share-code-value {
         font-size: 24px;
       }
-      /* Bottom-sheet modal presentation on mobile */
       .modal-backdrop {
         align-items: flex-end;
         padding: 0;
@@ -1283,8 +1221,7 @@
 <body>
   <!-- ==================== BORDERLESS TOP HEADER ==================== -->
   <header class="site-header">
-    <a href="#" class="brand-lockup" aria-label="CandyShare Home" onclick="return false;">
-      <!-- Realistic Wrapped Candy SVG Logo (48x34) -->
+    <a href="#" class="brand-lockup" aria-label="CandyShare" onclick="return false;">
       <svg class="brand-logo" viewBox="0 0 48 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <linearGradient id="candyBodyGrad" x1="12" y1="5" x2="36" y2="29" gradientUnits="userSpaceOnUse">
@@ -1304,15 +1241,15 @@
         <path d="M13 14.5L4.5 8.5C3.4 7.7 2 8.5 2.3 9.8L3.8 17L2.3 24.2C2 25.5 3.4 26.3 4.5 25.5L13 19.5V14.5Z" fill="url(#candyWrapLeft)" />
         <path d="M35 14.5L43.5 8.5C44.6 7.7 46 8.5 45.7 9.8L44.2 17L45.7 24.2C46 25.5 44.6 26.3 43.5 25.5L35 19.5V14.5Z" fill="url(#candyWrapRight)" />
         <rect x="11" y="5" width="26" height="24" rx="12" fill="url(#candyBodyGrad)" />
-        <path d="M18.5 5.4L13.2 21.8C14.1 23.8 15.5 25.4 17.3 26.6L23.5 5.1C21.8 5 20.1 5.1 18.5 5.4Z" fill="#FFF4EC" fill-opacity="0.88" />
-        <path d="M27.8 5.2L21.5 28.7C23.1 29 24.8 29 26.5 28.7L32.8 7.5C31.4 6.2 29.7 5.5 27.8 5.2Z" fill="#FFF4EC" fill-opacity="0.88" />
+        <path d="M18.5 5.4L13.2 21.8C14.1 23.8 15.5 25.4 17.3 26.6L23.5 5.1C21.8 5 20.1 5.1 18.5 5.4Z" fill="#FFF4EC" fill-opacity="0.9" />
+        <path d="M27.8 5.2L21.5 28.7C23.1 29 24.8 29 26.5 28.7L32.8 7.5C31.4 6.2 29.7 5.5 27.8 5.2Z" fill="#FFF4EC" fill-opacity="0.9" />
         <ellipse cx="23.5" cy="10.2" rx="8.5" ry="2.6" fill="#FFFFFF" fill-opacity="0.28" />
       </svg>
       <span class="brand-name">CandyShare</span>
     </a>
 
     <div class="header-actions">
-      <!-- 1. P2P Signal Status SVG Button (replaces status dot & text) -->
+      <!-- 1. P2P Signal Status SVG Indicator -->
       <button id="signalStatusBtn" type="button" class="icon-btn signal-btn" data-state="connecting" aria-label="P2P Network Status">
         <!-- Online: Emerald Radio Waves -->
         <svg id="iconSignalOnline" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1322,11 +1259,11 @@
           <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
           <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" />
         </svg>
-        <!-- Connecting: Subtle Rotating Arc -->
+        <!-- Connecting: Rotating Arc -->
         <svg id="iconSignalConnecting" class="spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
           <path d="M21 12a9 9 0 1 1-6.219-8.56" />
         </svg>
-        <!-- Connected to Peer: Shield Check -->
+        <!-- Connected: Shield Check -->
         <svg id="iconSignalConnected" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
           <polyline points="9 12 11 14 15 10" />
@@ -1348,10 +1285,10 @@
           <circle cx="12" cy="12" r="9" />
           <path d="M12 3a9 9 0 0 1 0 18V3z" fill="currentColor" stroke="none" />
         </svg>
-        <span id="headerThemeTooltip" class="icon-tooltip">Paper White</span>
+        <span id="headerThemeTooltip" class="icon-tooltip">AMOLED Dark</span>
       </button>
 
-      <!-- 3. About CandyShare Info Button -->
+      <!-- 3. About Info Button -->
       <button id="headerAboutBtn" type="button" class="icon-btn" aria-label="About CandyShare">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
@@ -1375,14 +1312,14 @@
   <!-- ==================== MAIN WORKSPACE ==================== -->
   <main class="workspace">
     <section class="transfer-card" aria-label="Peer-to-peer file transfer">
-      <!-- Sliding 2-Tab Segmented Switcher -->
+      <!-- Sliding Send / Receive Pill Switcher -->
       <div id="tabTrack" class="tab-track" data-active="send" role="tablist" aria-label="Transfer mode">
         <div class="tab-indicator" aria-hidden="true"></div>
         <button id="tabSend" type="button" class="tab-btn" role="tab" aria-selected="true">Send</button>
         <button id="tabReceive" type="button" class="tab-btn" role="tab" aria-selected="false">Receive</button>
       </div>
 
-      <!-- Inline Error / Notice (hidden when idle) -->
+      <!-- Inline Error Notice -->
       <div id="inlineNotice" class="inline-notice hidden" role="alert"></div>
 
       <!-- ==================== SEND PANEL ==================== -->
@@ -1394,7 +1331,7 @@
             <polyline points="17 8 12 3 7 8" />
             <line x1="12" y1="3" x2="12" y2="15" />
           </svg>
-          <div class="dropzone-title">Drop files here or tap to browse</div>
+          <div class="dropzone-title">Drop files here or click to browse</div>
           <div class="dropzone-sub">Direct browser-to-browser &bull; No server size limit</div>
         </div>
 
@@ -1437,7 +1374,7 @@
           </div>
         </div>
 
-        <!-- Send Progress Box -->
+        <!-- Active Send Transfer UI -->
         <div id="sendProgressBox" class="progress-box hidden">
           <div class="progress-head">
             <span id="sendCurrentFile" class="progress-filename">Preparing...</span>
@@ -1480,7 +1417,18 @@
           </div>
         </form>
 
-        <!-- Receive Progress Box -->
+        <!-- Optional Save to Folder Bar (only shown if showDirectoryPicker is supported) -->
+        <div id="diskTargetBar" class="disk-bar hidden">
+          <div class="disk-bar-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+            </svg>
+            <span id="diskTargetLabel" class="disk-bar-label">Direct disk streaming</span>
+          </div>
+          <button id="chooseFolderBtn" type="button" class="disk-folder-btn">Save to folder</button>
+        </div>
+
+        <!-- Active Receive Transfer UI -->
         <div id="receiveProgressBox" class="progress-box hidden">
           <div class="progress-head">
             <span id="receiveCurrentFile" class="progress-filename">Connecting...</span>
@@ -1578,8 +1526,8 @@
       <div class="modal-section modal-divider">
         <label class="toggle-row">
           <div>
-            <div class="toggle-title">Require ML-KEM-768 handshake</div>
-            <div class="toggle-desc">Strict post-quantum mode; off allows ECDH P-384 fallback</div>
+            <div class="toggle-title">Require Post-Quantum handshake</div>
+            <div class="toggle-desc">Abort transfer if ML-KEM-768 is unavailable</div>
           </div>
           <div>
             <input id="requirePqToggle" type="checkbox" class="toggle-input" />
@@ -1609,34 +1557,32 @@
 
       <div class="section-kicker">How to use</div>
       <div class="about-steps">
-        <div class="about-step"><span class="step-num">1</span><span>Drop or pick files in Send to generate a 6-character code.</span></div>
+        <div class="about-step"><span class="step-num">1</span><span>Drop or select files in Send to generate a 6-character code.</span></div>
         <div class="about-step"><span class="step-num">2</span><span>Share the code or direct link with the receiving device.</span></div>
-        <div class="about-step"><span class="step-num">3</span><span>Encrypted peer-to-peer transfer starts automatically.</span></div>
+        <div class="about-step"><span class="step-num">3</span><span>Encrypted peer-to-peer transfer begins automatically.</span></div>
       </div>
 
-      <div class="section-kicker">Best practices &amp; security</div>
+      <div class="section-kicker">Transfer tips &amp; security</div>
       <ul class="about-list">
         <li>
           <svg class="about-bullet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10" />
             <polyline points="12 6 12 12 16 14" />
           </svg>
-          <span>Keep both browser tabs open and active until the transfer finishes; same Wi-Fi achieves maximum local speed.</span>
+          <span>Keep both browser tabs open until the transfer finishes; same Wi-Fi delivers maximum local speed.</span>
         </li>
         <li>
           <svg class="about-bullet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-            <line x1="8" y1="21" x2="16" y2="21" />
-            <line x1="12" y1="17" x2="12" y2="21" />
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
           </svg>
-          <span>Tune chunk size in Settings: 128 KB for fast links, 16 KB for unstable mobile networks.</span>
+          <span>Zero-RAM disk streaming (File System Access API &amp; OPFS) handles multi-gigabyte files smoothly without filling browser memory.</span>
         </li>
         <li>
           <svg class="about-bullet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
             <path d="M7 11V7a5 5 0 0 1 10 0v4" />
           </svg>
-          <span>Protected by Hybrid Post-Quantum E2EE (ML-KEM-768 + ECDH P-256 + AES-256-GCM). Match the 6-hex Safety Code shown during active transfers to verify zero interception.</span>
+          <span>Protected by Hybrid Post-Quantum E2EE (ML-KEM-768 + ECDH P-256 + AES-256-GCM). Match the 6-hex Safety Code shown during transfer to verify zero interception.</span>
         </li>
       </ul>
 
@@ -1656,28 +1602,34 @@
       'use strict';
 
       /* ========================================================================
-         Constants & PeerJS WSS Configuration (Works on file:// & github.io)
+         Constants & PeerJS Cloud Configuration
          ======================================================================== */
-      var PEER_PREFIX = 'candyshare-';
+      var PEER_PREFIX = 'cs-p2p-';
       var CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-      var MAX_BUFFERED_AMOUNT = 4 * 1024 * 1024; // 4 MB backpressure threshold
-      var STORAGE_KEY = 'candyshare_prefs_v10';
+      var MAX_BUFFERED_AMOUNT = 2 * 1024 * 1024; // 2 MB WebRTC DataChannel backpressure
+      var FLOW_ACK_INTERVAL = 32; // Receiver sends chunk-ack every 32 written chunks
+      var MAX_UNACKED_CHUNKS = 64; // Sender pauses if unacked chunks > 64
+      var CONNECT_TIMEOUT_MS = 15000; // 15-second connection watchdog
+      var STORAGE_KEY = 'candyshare_prefs_v11';
 
       var PEER_CONFIG = {
-        host: '0.peerjs.com',
-        port: 443,
-        path: '/',
-        secure: true,
+        debug: 1,
         config: {
           iceServers: [
             { urls: 'stun:stun.l.google.com:19302' },
-            { urls: 'stun:stun1.l.google.com:19302' }
+            { urls: 'stun:stun1.l.google.com:19302' },
+            { urls: 'stun:stun2.l.google.com:19302' },
+            { urls: 'stun:stun3.l.google.com:19302' },
+            { urls: 'stun:global.stun.twilio.com:3478' }
           ]
         }
       };
 
+      /* ========================================================================
+         Preferences (localStorage)
+         ======================================================================== */
       var defaultSettings = {
-        theme: 'dark',
+        theme: 'light',
         chunkSize: 65536,
         autoDownload: true,
         chime: true,
@@ -1691,7 +1643,7 @@
           if (!raw) return Object.assign({}, defaultSettings);
           var p = JSON.parse(raw);
           return {
-            theme: p.theme === 'light' ? 'light' : 'dark',
+            theme: p.theme === 'dark' ? 'dark' : 'light',
             chunkSize: [16384, 65536, 131072].indexOf(Number(p.chunkSize)) !== -1 ? Number(p.chunkSize) : 65536,
             autoDownload: typeof p.autoDownload === 'boolean' ? p.autoDownload : true,
             chime: typeof p.chime === 'boolean' ? p.chime : true,
@@ -1718,17 +1670,20 @@
          ======================================================================== */
       var mlkemModulePromise = null;
 
-      function loadMlKem() {
+      function loadMlKemWithTimeout() {
         if (!mlkemModulePromise) {
-          mlkemModulePromise = import('https://esm.sh/mlkem@2.0.1')
-            .then(function (mod) {
+          mlkemModulePromise = Promise.race([
+            import('https://esm.sh/mlkem@2.0.1').then(function (mod) {
               var MlKem768 = mod.MlKem768 || (mod.default && mod.default.MlKem768);
               if (!MlKem768) throw new Error('MlKem768 export missing');
               return MlKem768;
+            }),
+            new Promise(function (resolve) {
+              setTimeout(function () { resolve(null); }, 4000);
             })
-            .catch(function () {
-              return null;
-            });
+          ]).catch(function () {
+            return null;
+          });
         }
         return mlkemModulePromise;
       }
@@ -1758,6 +1713,18 @@
         return out;
       }
 
+      async function toUint8Array(payload) {
+        if (payload instanceof Uint8Array) return payload;
+        if (payload instanceof ArrayBuffer) return new Uint8Array(payload);
+        if (ArrayBuffer.isView(payload)) {
+          return new Uint8Array(payload.buffer, payload.byteOffset, payload.byteLength);
+        }
+        if (typeof Blob !== 'undefined' && payload instanceof Blob) {
+          return new Uint8Array(await payload.arrayBuffer());
+        }
+        throw new Error('Unsupported binary payload');
+      }
+
       async function deriveHybridSession(ssPq, ssEcdh, transcriptBytes) {
         var ikm = ssPq ? concatUint8(ssPq, ssEcdh) : ssEcdh;
         var baseKey = await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveKey']);
@@ -1765,7 +1732,7 @@
         var enc = new TextEncoder();
 
         var aesKey = await crypto.subtle.deriveKey(
-          { name: 'HKDF', hash: 'SHA-256', salt: salt, info: enc.encode('CandyShare-AES256GCM-v1') },
+          { name: 'HKDF', hash: 'SHA-256', salt: salt, info: enc.encode('CandyShare-PQ-AES256GCM-v1') },
           baseKey,
           { name: 'AES-GCM', length: 256 },
           false,
@@ -1781,46 +1748,32 @@
         return { aesKey: aesKey, safetyHex: safetyHex };
       }
 
-      // Binary frame: [4-byte fileIndex][4-byte chunkSeq][12-byte IV][AES-256-GCM ciphertext]
-      async function encryptChunk(aesKey, plainBuffer, fileIndex, chunkSeq) {
-        var header = new Uint8Array(8);
-        var view = new DataView(header.buffer);
+      async function encryptChunk(aesKey, plainBuffer, fileIndex, seq) {
+        var aad = new Uint8Array(8);
+        var view = new DataView(aad.buffer);
         view.setUint32(0, fileIndex >>> 0, false);
-        view.setUint32(4, chunkSeq >>> 0, false);
+        view.setUint32(4, seq >>> 0, false);
 
         var iv = crypto.getRandomValues(new Uint8Array(12));
         var cipherBuffer = await crypto.subtle.encrypt(
-          { name: 'AES-GCM', iv: iv, additionalData: header },
+          { name: 'AES-GCM', iv: iv, additionalData: aad },
           aesKey,
           plainBuffer
         );
 
-        var framed = new Uint8Array(8 + 12 + cipherBuffer.byteLength);
-        framed.set(header, 0);
-        framed.set(iv, 8);
-        framed.set(new Uint8Array(cipherBuffer), 20);
-        return framed.buffer;
+        return { iv: iv, data: new Uint8Array(cipherBuffer) };
       }
 
-      async function decryptChunk(aesKey, framedBuffer, expectedFileIndex, expectedChunkSeq) {
-        var framed = new Uint8Array(framedBuffer);
-        if (framed.byteLength < 36) {
-          throw new Error('Corrupted encrypted frame');
-        }
-        var header = framed.subarray(0, 8);
-        var view = new DataView(framed.buffer, framed.byteOffset, 8);
-        var fileIdx = view.getUint32(0, false);
-        var chunkSeq = view.getUint32(4, false);
-        if (fileIdx !== (expectedFileIndex >>> 0) || chunkSeq !== (expectedChunkSeq >>> 0)) {
-          throw new Error('Chunk sequence mismatch');
-        }
+      async function decryptChunk(aesKey, ivBytes, cipherBytes, fileIndex, seq) {
+        var aad = new Uint8Array(8);
+        var view = new DataView(aad.buffer);
+        view.setUint32(0, fileIndex >>> 0, false);
+        view.setUint32(4, seq >>> 0, false);
 
-        var iv = framed.subarray(8, 20);
-        var ciphertext = framed.subarray(20);
         return await crypto.subtle.decrypt(
-          { name: 'AES-GCM', iv: iv, additionalData: header },
+          { name: 'AES-GCM', iv: ivBytes, additionalData: aad },
           aesKey,
-          ciphertext
+          cipherBytes
         );
       }
 
@@ -1830,34 +1783,54 @@
       var mode = 'send';
       var networkState = 'connecting'; // 'online' | 'connecting' | 'connected' | 'offline'
       var probePeer = null;
-      var retryTimer = null;
+      var probeRetryCount = 0;
+      var probeRetryTimer = null;
 
       var senderPeer = null;
       var senderConn = null;
       var senderAesKey = null;
+      var senderHandshakeStarted = false;
+      var senderEcdhPair = null;
+      var senderEcdhPubRaw = null;
+      var senderMlKemInstance = null;
+      var senderMlKemPk = null;
+      var senderMlKemSk = null;
+      var senderUsePq = false;
       var selectedFiles = [];
       var shareCode = '';
       var isSending = false;
       var sendCancelled = false;
+      var senderSentChunks = 0;
+      var senderAckedChunks = 0;
+      var senderAckWakeup = null;
 
       var receiverPeer = null;
       var receiverConn = null;
       var receiverAesKey = null;
+      var receiverWatchdog = null;
+      var receiverHelloTimer = null;
+      var receiverHelloAttempts = 0;
+      var receiverHandshakeDone = false;
       var totalIncomingBytes = 0;
       var receivedTotalBytes = 0;
       var currentFileMeta = null;
-      var currentFileIndex = 0;
-      var receiveChunkSeq = 0;
-      var currentChunks = [];
+      var receiveWriteChain = Promise.resolve();
+      var receiveAckedChunks = 0;
+      var activeDiskWriter = null;
       var receiveCancelled = false;
       var lastSpeedTime = 0;
       var lastSpeedBytes = 0;
       var createdObjectUrls = [];
       var toastTimer = null;
 
+      var supportsDirPicker = typeof window.showDirectoryPicker === 'function';
+      var supportsOpfs = Boolean(navigator.storage && typeof navigator.storage.getDirectory === 'function');
+      var selectedDirHandle = null;
+
       /* ========================================================================
          DOM Elements
          ======================================================================== */
+      var metaThemeColor = document.getElementById('metaThemeColor');
       var signalStatusBtn = document.getElementById('signalStatusBtn');
       var signalTooltip = document.getElementById('signalTooltip');
       var iconSignalOnline = document.getElementById('iconSignalOnline');
@@ -1919,6 +1892,9 @@
       var connectBtn = document.getElementById('connectBtn');
       var connectSpinner = document.getElementById('connectSpinner');
       var connectBtnText = document.getElementById('connectBtnText');
+      var diskTargetBar = document.getElementById('diskTargetBar');
+      var diskTargetLabel = document.getElementById('diskTargetLabel');
+      var chooseFolderBtn = document.getElementById('chooseFolderBtn');
       var receiveProgressBox = document.getElementById('receiveProgressBox');
       var receiveCurrentFile = document.getElementById('receiveCurrentFile');
       var receivePercent = document.getElementById('receivePercent');
@@ -1932,261 +1908,37 @@
       var receivedFileList = document.getElementById('receivedFileList');
 
       /* ========================================================================
-         P2P Signal Status SVG Controller
-         ======================================================================== */
-      function setNetworkState(state, customTooltip) {
-        networkState = state;
-        signalStatusBtn.setAttribute('data-state', state);
-
-        iconSignalOnline.classList.toggle('hidden', state !== 'online');
-        iconSignalConnecting.classList.toggle('hidden', state !== 'connecting');
-        iconSignalConnected.classList.toggle('hidden', state !== 'connected');
-        iconSignalOffline.classList.toggle('hidden', state !== 'offline');
-
-        if (customTooltip) {
-          signalTooltip.textContent = customTooltip;
-        } else if (state === 'online') {
-          signalTooltip.textContent = 'P2P Online';
-        } else if (state === 'connecting') {
-          signalTooltip.textContent = 'Connecting...';
-        } else if (state === 'connected') {
-          signalTooltip.textContent = 'Connected';
-        } else {
-          signalTooltip.textContent = 'Offline \u2014 click to retry';
-        }
-      }
-
-      function destroyProbePeer() {
-        try { if (probePeer) probePeer.destroy(); } catch (e) {}
-        probePeer = null;
-      }
-
-      function initNetworkProbe(onReadyCallback) {
-        clearTimeout(retryTimer);
-        if (typeof window.Peer !== 'function') {
-          setNetworkState('offline');
-          return;
-        }
-        destroyProbePeer();
-        setNetworkState('connecting');
-
-        try {
-          probePeer = new window.Peer(PEER_CONFIG);
-        } catch (err) {
-          setNetworkState('offline');
-          return;
-        }
-
-        probePeer.on('open', function () {
-          if (networkState !== 'connected') {
-            setNetworkState('online');
-          }
-          if (typeof onReadyCallback === 'function') {
-            onReadyCallback();
-          }
-        });
-
-        probePeer.on('disconnected', function () {
-          if (probePeer && !probePeer.destroyed) {
-            setNetworkState('connecting');
-            try { probePeer.reconnect(); } catch (e) {}
-          }
-        });
-
-        probePeer.on('error', function () {
-          if (networkState !== 'connected') {
-            setNetworkState('offline');
-          }
-        });
-      }
-
-      signalStatusBtn.addEventListener('click', function () {
-        if (networkState === 'offline') {
-          showNotice('');
-          if (selectedFiles.length > 0 && mode === 'send') {
-            initSenderPeer();
-          } else {
-            initNetworkProbe();
-          }
-          showToast('Reconnecting...');
-        } else if (networkState === 'connected') {
-          showToast('Connected to peer');
-        } else if (networkState === 'connecting') {
-          showToast('Connecting...');
-        } else {
-          showToast('P2P Online');
-        }
-      });
-
-      /* ========================================================================
-         UI Helpers
-         ======================================================================== */
-      function showNotice(msg, isError) {
-        if (!msg) {
-          inlineNotice.classList.add('hidden');
-          inlineNotice.textContent = '';
-          inlineNotice.classList.remove('is-error');
-          return;
-        }
-        inlineNotice.textContent = msg;
-        inlineNotice.classList.toggle('is-error', Boolean(isError));
-        inlineNotice.classList.remove('hidden');
-      }
-
-      function showToast(msg) {
-        toastPill.textContent = msg;
-        toastPill.classList.add('is-visible');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toastPill.classList.remove('is-visible');
-        }, 2200);
-      }
-
-      function formatBytes(bytes) {
-        if (!bytes || bytes <= 0) return '0 B';
-        var units = ['B', 'KB', 'MB', 'GB', 'TB'];
-        var idx = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
-        var val = bytes / Math.pow(1024, idx);
-        return (val >= 100 || idx === 0 ? val.toFixed(0) : val.toFixed(1)) + ' ' + units[idx];
-      }
-
-      function formatEta(seconds) {
-        if (!isFinite(seconds) || seconds < 1) return '';
-        if (seconds < 60) return Math.ceil(seconds) + 's left';
-        var m = Math.floor(seconds / 60);
-        var s = Math.ceil(seconds % 60);
-        return m + 'm ' + s + 's left';
-      }
-
-      function generateCode() {
-        var bytes = new Uint8Array(6);
-        crypto.getRandomValues(bytes);
-        var out = '';
-        for (var i = 0; i < 6; i++) {
-          out += CODE_ALPHABET[bytes[i] % CODE_ALPHABET.length];
-        }
-        return out;
-      }
-
-      function extractShareCode(raw) {
-        var str = (raw || '').trim();
-        var match = str.match(/[?&]code=([A-Za-z0-9]{6})/i);
-        if (match && match[1]) return match[1].toUpperCase();
-        return str.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
-      }
-
-      function playChime() {
-        if (!settings.chime) return;
-        try {
-          var AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          var ctx = new AudioCtx();
-          var now = ctx.currentTime;
-          [587.33, 880].forEach(function (freq, i) {
-            var osc = ctx.createOscillator();
-            var gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now + i * 0.09);
-            gain.gain.setValueAtTime(0.001, now + i * 0.09);
-            gain.gain.exponentialRampToValueAtTime(0.07, now + i * 0.09 + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + 0.24);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now + i * 0.09);
-            osc.stop(now + i * 0.09 + 0.25);
-          });
-        } catch (e) {}
-      }
-
-      function copyText(text, btnEl, defaultLabel) {
-        var copied = false;
-        try {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          copied = document.execCommand('copy');
-          document.body.removeChild(ta);
-        } catch (e) {}
-
-        if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).catch(function () {});
-        }
-
-        var origHtml = btnEl.innerHTML;
-        btnEl.innerHTML =
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' +
-          '<span>Copied</span>';
-        showToast(defaultLabel + ' copied');
-        setTimeout(function () {
-          btnEl.innerHTML = origHtml;
-        }, 1400);
-      }
-
-      function ensurePeerJS() {
-        if (typeof window.Peer !== 'function') {
-          showNotice('PeerJS library failed to load. Check your internet connection.', true);
-          setNetworkState('offline');
-          return false;
-        }
-        return true;
-      }
-
-      function waitForBufferDrain(dc) {
-        if (!dc || dc.bufferedAmount < MAX_BUFFERED_AMOUNT) return Promise.resolve();
-        return new Promise(function (resolve) {
-          var check = function () {
-            if (!dc || dc.readyState !== 'open' || dc.bufferedAmount < MAX_BUFFERED_AMOUNT / 2) {
-              resolve();
-            } else {
-              setTimeout(check, 20);
-            }
-          };
-          check();
-        });
-      }
-
-      /* ========================================================================
-         Theme, Settings & Modals
+         Theme, Favicon & Settings UI
          ======================================================================== */
       function applyTheme(theme) {
-        var t = theme === 'light' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', t);
-        var themeMeta = document.getElementById('theme-color-meta');
-        if (themeMeta) {
-          themeMeta.setAttribute('content', t === 'dark' ? '#000000' : '#E9E9E4');
+        var resolved = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', resolved);
+        if (metaThemeColor) {
+          metaThemeColor.setAttribute('content', resolved === 'dark' ? '#000000' : '#E9E9E4');
         }
-        headerThemeTooltip.textContent = t === 'dark' ? 'Paper White' : 'AMOLED Dark';
+        headerThemeTooltip.textContent = resolved === 'dark' ? 'Paper White' : 'AMOLED Dark';
         themeChoiceBtns.forEach(function (btn) {
-          btn.classList.toggle('is-active', btn.getAttribute('data-theme-choice') === t);
+          btn.classList.toggle('is-active', btn.getAttribute('data-theme-choice') === resolved);
         });
       }
 
-      /* Generate PNG shortcut icon (32x32) & apple-touch-icon (180x180) from the candy SVG */
-      function initPngFavicons() {
+      function initAppleTouchIcon() {
         try {
           var svgLink = document.getElementById('faviconSvg');
           if (!svgLink || !svgLink.href) return;
           var img = new Image();
           img.onload = function () {
-            function makePngLink(rel, size) {
-              var canvas = document.createElement('canvas');
-              canvas.width = size;
-              canvas.height = size;
-              var ctx = canvas.getContext('2d');
-              if (!ctx) return;
-              ctx.drawImage(img, 0, 0, size, size);
-              var link = document.createElement('link');
-              link.rel = rel;
-              if (rel === 'shortcut icon') link.type = 'image/png';
-              link.sizes = size + 'x' + size;
-              link.href = canvas.toDataURL('image/png');
-              document.head.appendChild(link);
-            }
-            makePngLink('shortcut icon', 32);
-            makePngLink('apple-touch-icon', 180);
+            var canvas = document.createElement('canvas');
+            canvas.width = 180;
+            canvas.height = 180;
+            var ctx = canvas.getContext('2d');
+            if (!ctx) return;
+            ctx.drawImage(img, 0, 0, 180, 180);
+            var link = document.createElement('link');
+            link.rel = 'apple-touch-icon';
+            link.sizes = '180x180';
+            link.href = canvas.toDataURL('image/png');
+            document.head.appendChild(link);
           };
           img.src = svgLink.href;
         } catch (e) {}
@@ -2273,6 +2025,351 @@
       });
 
       /* ========================================================================
+         P2P Signal Status SVG Controller & Exponential Backoff Reconnect
+         ======================================================================== */
+      function setNetworkState(state, customTooltip) {
+        networkState = state;
+        signalStatusBtn.setAttribute('data-state', state);
+
+        iconSignalOnline.classList.toggle('hidden', state !== 'online');
+        iconSignalConnecting.classList.toggle('hidden', state !== 'connecting');
+        iconSignalConnected.classList.toggle('hidden', state !== 'connected');
+        iconSignalOffline.classList.toggle('hidden', state !== 'offline');
+
+        if (customTooltip) {
+          signalTooltip.textContent = customTooltip;
+        } else if (state === 'online') {
+          signalTooltip.textContent = 'P2P Online';
+        } else if (state === 'connecting') {
+          signalTooltip.textContent = 'Connecting...';
+        } else if (state === 'connected') {
+          signalTooltip.textContent = 'Connected to peer';
+        } else {
+          signalTooltip.textContent = 'Offline — click to retry';
+        }
+      }
+
+      function destroyProbePeer() {
+        clearTimeout(probeRetryTimer);
+        try { if (probePeer) probePeer.destroy(); } catch (e) {}
+        probePeer = null;
+      }
+
+      function scheduleProbeReconnect() {
+        clearTimeout(probeRetryTimer);
+        var delay = Math.min(16000, 1000 * Math.pow(2, probeRetryCount));
+        probeRetryCount = Math.min(probeRetryCount + 1, 5);
+        probeRetryTimer = setTimeout(function () {
+          if (networkState === 'offline') {
+            initNetworkProbe();
+          }
+        }, delay);
+      }
+
+      function initNetworkProbe(onReadyCallback) {
+        clearTimeout(probeRetryTimer);
+        if (typeof window.Peer !== 'function') {
+          setNetworkState('offline');
+          return;
+        }
+        destroyProbePeer();
+        setNetworkState('connecting');
+
+        try {
+          probePeer = new window.Peer(PEER_CONFIG);
+        } catch (err) {
+          setNetworkState('offline');
+          scheduleProbeReconnect();
+          return;
+        }
+
+        probePeer.on('open', function () {
+          probeRetryCount = 0;
+          if (networkState !== 'connected') {
+            setNetworkState('online');
+          }
+          if (typeof onReadyCallback === 'function') {
+            onReadyCallback();
+          }
+        });
+
+        probePeer.on('disconnected', function () {
+          if (probePeer && !probePeer.destroyed) {
+            setNetworkState('connecting');
+            try { probePeer.reconnect(); } catch (e) {}
+          }
+        });
+
+        probePeer.on('error', function () {
+          if (networkState !== 'connected') {
+            setNetworkState('offline');
+            scheduleProbeReconnect();
+          }
+        });
+      }
+
+      signalStatusBtn.addEventListener('click', function () {
+        if (networkState === 'offline') {
+          probeRetryCount = 0;
+          showNotice('');
+          if (selectedFiles.length > 0 && mode === 'send') {
+            initSenderPeer();
+          } else {
+            initNetworkProbe();
+          }
+          showToast('Reconnecting...');
+        } else if (networkState === 'connected') {
+          showToast('Connected to peer');
+        } else if (networkState === 'connecting') {
+          showToast('Connecting...');
+        } else {
+          showToast('P2P Online');
+        }
+      });
+
+      /* ========================================================================
+         UI Helpers
+         ======================================================================== */
+      function showNotice(msg) {
+        if (!msg) {
+          inlineNotice.classList.add('hidden');
+          inlineNotice.textContent = '';
+          return;
+        }
+        inlineNotice.textContent = msg;
+        inlineNotice.classList.remove('hidden');
+      }
+
+      function showToast(msg) {
+        toastPill.textContent = msg;
+        toastPill.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastPill.classList.remove('is-visible');
+        }, 2300);
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes || bytes <= 0) return '0 B';
+        var units = ['B', 'KB', 'MB', 'GB', 'TB'];
+        var idx = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
+        var val = bytes / Math.pow(1024, idx);
+        return (val >= 100 || idx === 0 ? val.toFixed(0) : val.toFixed(2)) + ' ' + units[idx];
+      }
+
+      function formatEta(seconds) {
+        if (!isFinite(seconds) || seconds < 1) return '';
+        if (seconds < 60) return Math.ceil(seconds) + 's left';
+        var m = Math.floor(seconds / 60);
+        var s = Math.ceil(seconds % 60);
+        return m + 'm ' + s + 's left';
+      }
+
+      function generateCode() {
+        var bytes = new Uint8Array(6);
+        crypto.getRandomValues(bytes);
+        var out = '';
+        for (var i = 0; i < 6; i++) {
+          out += CODE_ALPHABET[bytes[i] % CODE_ALPHABET.length];
+        }
+        return out;
+      }
+
+      function extractShareCode(raw) {
+        var str = (raw || '').trim();
+        var match = str.match(/[?&]code=([A-Za-z0-9]{6})/i);
+        if (match && match[1]) return match[1].toUpperCase();
+        return str.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      }
+
+      function playChime() {
+        if (!settings.chime) return;
+        try {
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          var ctx = new AudioCtx();
+          var now = ctx.currentTime;
+          [587.33, 880].forEach(function (freq, i) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.09);
+            gain.gain.setValueAtTime(0.001, now + i * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.07, now + i * 0.09 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + 0.24);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.09);
+            osc.stop(now + i * 0.09 + 0.25);
+          });
+        } catch (e) {}
+      }
+
+      function copyText(text, btnEl, label) {
+        var copied = false;
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (e) {}
+
+        if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+
+        var origHtml = btnEl.innerHTML;
+        btnEl.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' +
+          '<span>Copied</span>';
+        showToast(label + ' copied');
+        setTimeout(function () {
+          btnEl.innerHTML = origHtml;
+        }, 1400);
+      }
+
+      function ensurePeerJS() {
+        if (typeof window.Peer !== 'function') {
+          showNotice('PeerJS library failed to load. Check your internet connection.');
+          setNetworkState('offline');
+          return false;
+        }
+        return true;
+      }
+
+      /* ========================================================================
+         Zero-RAM Multi-Tier Disk Streaming Writer
+         ======================================================================== */
+      function updateDiskTargetUI() {
+        if (supportsDirPicker) {
+          diskTargetBar.classList.remove('hidden');
+          if (selectedDirHandle) {
+            diskTargetLabel.textContent = 'Saving to: ' + selectedDirHandle.name;
+            chooseFolderBtn.textContent = 'Change';
+          } else {
+            diskTargetLabel.textContent = 'Direct disk streaming';
+            chooseFolderBtn.textContent = 'Save to folder';
+          }
+        } else {
+          diskTargetBar.classList.add('hidden');
+        }
+      }
+
+      chooseFolderBtn.addEventListener('click', async function () {
+        if (!supportsDirPicker) return;
+        try {
+          var handle = await window.showDirectoryPicker({ mode: 'readwrite' });
+          if (handle) {
+            selectedDirHandle = handle;
+            updateDiskTargetUI();
+            showToast('Folder selected: ' + handle.name);
+          }
+        } catch (err) {
+          if (err && err.name !== 'AbortError') {
+            showNotice('Could not access selected folder.');
+          }
+        }
+      });
+
+      function sanitizeFilename(name) {
+        var cleaned = String(name || 'candyshare-file')
+          .replace(/[<>:"/\\|?*\x00-\x1F]/g, '_')
+          .trim();
+        return cleaned || 'candyshare-file';
+      }
+
+      async function getUniqueFileHandle(dirHandle, desiredName) {
+        var safeName = sanitizeFilename(desiredName);
+        var dotIdx = safeName.lastIndexOf('.');
+        var base = dotIdx > 0 ? safeName.slice(0, dotIdx) : safeName;
+        var ext = dotIdx > 0 ? safeName.slice(dotIdx) : '';
+        var candidate = safeName;
+        var counter = 1;
+
+        while (counter < 500) {
+          try {
+            await dirHandle.getFileHandle(candidate, { create: false });
+            candidate = base + ' (' + counter + ')' + ext;
+            counter++;
+          } catch (notFoundErr) {
+            break;
+          }
+        }
+        return await dirHandle.getFileHandle(candidate, { create: true });
+      }
+
+      async function createDiskStreamWriter(meta) {
+        var safeName = sanitizeFilename(meta.name);
+
+        // Tier 1: Direct write to user-picked directory via showDirectoryPicker()
+        if (selectedDirHandle) {
+          try {
+            var dirFileHandle = await getUniqueFileHandle(selectedDirHandle, safeName);
+            var dirWritable = await dirFileHandle.createWritable();
+            return {
+              finalName: dirFileHandle.name,
+              write: async function (buf) { await dirWritable.write(buf); },
+              close: async function () {
+                await dirWritable.close();
+                return { savedDirectly: true, name: dirFileHandle.name };
+              },
+              abort: async function () {
+                try { await dirWritable.abort(); } catch (e) {}
+                try { await selectedDirHandle.removeEntry(dirFileHandle.name); } catch (e) {}
+              }
+            };
+          } catch (fsaErr) {}
+        }
+
+        // Tier 2: Automatic OPFS disk streaming
+        if (supportsOpfs) {
+          try {
+            var opfsRoot = await navigator.storage.getDirectory();
+            var tempName = 'cs-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '-' + safeName;
+            var opfsHandle = await opfsRoot.getFileHandle(tempName, { create: true });
+            var opfsWritable = await opfsHandle.createWritable();
+            return {
+              finalName: safeName,
+              write: async function (buf) { await opfsWritable.write(buf); },
+              close: async function () {
+                await opfsWritable.close();
+                var diskFile = await opfsHandle.getFile();
+                return {
+                  savedDirectly: false,
+                  blob: diskFile,
+                  name: safeName,
+                  cleanup: async function () {
+                    try { await opfsRoot.removeEntry(tempName); } catch (e) {}
+                  }
+                };
+              },
+              abort: async function () {
+                try { await opfsWritable.abort(); } catch (e) {}
+                try { await opfsRoot.removeEntry(tempName); } catch (e) {}
+              }
+            };
+          } catch (opfsErr) {}
+        }
+
+        // Tier 3: In-memory Blob fallback
+        var memChunks = [];
+        return {
+          finalName: safeName,
+          write: async function (buf) { memChunks.push(buf); },
+          close: async function () {
+            var blob = new Blob(memChunks, { type: meta.mime || 'application/octet-stream' });
+            memChunks = [];
+            return { savedDirectly: false, blob: blob, name: safeName };
+          },
+          abort: async function () { memChunks = []; }
+        };
+      }
+
+      /* ========================================================================
          Tab Switching (Send / Receive)
          ======================================================================== */
       function setMode(nextMode) {
@@ -2289,17 +2386,61 @@
       tabReceive.addEventListener('click', function () { setMode('receive'); });
 
       /* ========================================================================
-         Sender Logic
+         Sender Logic (Backpressure + Idempotent PQ-Init)
          ======================================================================== */
+      function waitForBufferDrain(dc) {
+        if (!dc || dc.bufferedAmount < MAX_BUFFERED_AMOUNT) return Promise.resolve();
+        return new Promise(function (resolve) {
+          var check = function () {
+            if (!dc || dc.readyState !== 'open' || dc.bufferedAmount < MAX_BUFFERED_AMOUNT / 2) {
+              resolve();
+            } else {
+              setTimeout(check, 20);
+            }
+          };
+          check();
+        });
+      }
+
+      function waitForReceiverWindow(conn) {
+        if (senderSentChunks - senderAckedChunks < MAX_UNACKED_CHUNKS) {
+          return Promise.resolve();
+        }
+        return new Promise(function (resolve) {
+          var timer = setTimeout(function () {
+            senderAckWakeup = null;
+            resolve();
+          }, 1500);
+          senderAckWakeup = function () {
+            clearTimeout(timer);
+            senderAckWakeup = null;
+            resolve();
+          };
+          if (sendCancelled || !conn || !conn.open) {
+            clearTimeout(timer);
+            senderAckWakeup = null;
+            resolve();
+          }
+        });
+      }
+
       function destroySenderPeer() {
         try { if (senderConn) senderConn.close(); } catch (e) {}
         try { if (senderPeer) senderPeer.destroy(); } catch (e) {}
         senderConn = null;
         senderPeer = null;
         senderAesKey = null;
+        senderHandshakeStarted = false;
+        senderEcdhPair = null;
+        senderEcdhPubRaw = null;
+        senderMlKemInstance = null;
+        senderMlKemPk = null;
+        senderMlKemSk = null;
+        senderUsePq = false;
         shareCode = '';
         isSending = false;
         sendCancelled = false;
+        if (senderAckWakeup) senderAckWakeup();
         sendSafetyBadge.classList.add('hidden');
         sendPeerName.classList.add('hidden');
       }
@@ -2421,7 +2562,8 @@
       cancelSendBtn.addEventListener('click', function () {
         sendCancelled = true;
         isSending = false;
-        try { if (senderConn && senderConn.open) senderConn.send({ type: 'cancel' }); } catch (e) {}
+        if (senderAckWakeup) senderAckWakeup();
+        try { if (senderConn && senderConn.open) senderConn.send({ t: 'cancel' }); } catch (e) {}
         sendProgressBox.classList.add('hidden');
         sendActions.classList.remove('hidden');
         setNetworkState('online');
@@ -2441,7 +2583,7 @@
         try {
           senderPeer = new window.Peer(PEER_PREFIX + shareCode, PEER_CONFIG);
         } catch (err) {
-          showNotice('Could not initialize P2P connection.', true);
+          showNotice('Could not initialize P2P connection.');
           setNetworkState('offline');
           return;
         }
@@ -2459,85 +2601,104 @@
         });
 
         senderPeer.on('connection', function (conn) {
-          if (senderConn && senderConn.open) {
+          if (senderConn && senderConn.open && isSending) {
             try { conn.close(); } catch (e) {}
             return;
           }
           senderConn = conn;
           senderAesKey = null;
+          senderHandshakeStarted = false;
           senderWaitingLabel.textContent = 'Securing...';
           setNetworkState('connecting');
 
-          conn.on('data', async function (data) {
-            if (!data || typeof data !== 'object') return;
+          conn.on('data', async function (msg) {
+            if (!msg || typeof msg !== 'object' || !msg.t) return;
 
-            if (data.type === 'pq-init') {
+            if (msg.t === 'pq-hello') {
+              // Idempotent response to Receiver's pq-hello retries
+              if (senderHandshakeStarted) return;
+              senderHandshakeStarted = true;
+
               try {
-                if (data.deviceLabel) {
-                  sendPeerName.textContent = data.deviceLabel;
+                if (msg.deviceLabel) {
+                  sendPeerName.textContent = msg.deviceLabel;
                   sendPeerName.classList.remove('hidden');
                 }
-                var receiverUsesPq = data.suite === 'ML-KEM-768+P-256' && Boolean(data.mlkemPk);
 
-                if (!receiverUsesPq && settings.requirePq) {
-                  showNotice('Receiver does not support ML-KEM-768 and strict Post-Quantum mode is enabled.', true);
-                  setNetworkState('online');
-                  try { conn.send({ type: 'pq-abort', reason: 'Sender requires ML-KEM-768 handshake.' }); } catch (e) {}
+                var MlKem768 = await loadMlKemWithTimeout();
+                senderUsePq = Boolean(MlKem768);
+
+                if (!senderUsePq && settings.requirePq) {
+                  showNotice('ML-KEM-768 unavailable and Require Post-Quantum handshake is enabled.');
+                  try { conn.send({ t: 'cancel', reason: 'Sender requires ML-KEM-768 handshake.' }); } catch (e) {}
                   try { conn.close(); } catch (e) {}
+                  setNetworkState('online');
                   return;
                 }
 
-                var MlKem768 = receiverUsesPq ? await loadMlKem() : null;
-                if (receiverUsesPq && !MlKem768) {
-                  if (settings.requirePq) {
-                    showNotice('ML-KEM-768 module unavailable and strict Post-Quantum mode is enabled.', true);
-                    setNetworkState('online');
-                    try { conn.send({ type: 'pq-abort', reason: 'Sender ML-KEM-768 module unavailable.' }); } catch (e) {}
-                    try { conn.close(); } catch (e) {}
-                    return;
-                  }
-                  receiverUsesPq = false;
-                }
-
-                var curveName = receiverUsesPq ? 'P-256' : 'P-384';
-                var receiverEcdhBytes = b64ToBuf(data.ecdhPub);
-                var receiverEcdhKey = await crypto.subtle.importKey(
-                  'raw',
-                  receiverEcdhBytes,
-                  { name: 'ECDH', namedCurve: curveName },
-                  false,
-                  []
-                );
-                var myEcdhPair = await crypto.subtle.generateKey(
+                var curveName = senderUsePq ? 'P-256' : 'P-384';
+                senderEcdhPair = await crypto.subtle.generateKey(
                   { name: 'ECDH', namedCurve: curveName },
                   false,
                   ['deriveBits']
                 );
-                var myEcdhPubRaw = new Uint8Array(await crypto.subtle.exportKey('raw', myEcdhPair.publicKey));
+                senderEcdhPubRaw = new Uint8Array(await crypto.subtle.exportKey('raw', senderEcdhPair.publicKey));
+
+                var initPayload = {
+                  t: 'pq-init',
+                  suite: senderUsePq ? 'ML-KEM-768+P-256' : 'ECDH-P-384',
+                  ecdhPub: bufToB64(senderEcdhPubRaw),
+                  deviceLabel: settings.deviceLabel || ''
+                };
+
+                if (senderUsePq) {
+                  senderMlKemInstance = new MlKem768();
+                  var kp = await senderMlKemInstance.generateKeyPair();
+                  senderMlKemPk = kp[0];
+                  senderMlKemSk = kp[1];
+                  initPayload.mlkemPk = bufToB64(senderMlKemPk);
+                }
+
+                conn.send(initPayload);
+              } catch (err) {
+                showNotice('Key initialization failed: ' + err.message);
+                try { conn.close(); } catch (e) {}
+                setNetworkState('online');
+              }
+            } else if (msg.t === 'pq-resp') {
+              try {
+                var activePq = senderUsePq && msg.suite === 'ML-KEM-768+P-256' && Boolean(msg.mlkemCt);
+
+                if (!activePq && settings.requirePq) {
+                  showNotice('Receiver downgraded from ML-KEM-768 and strict Post-Quantum mode is enabled.');
+                  try { conn.send({ t: 'cancel', reason: 'Sender requires ML-KEM-768 handshake.' }); } catch (e) {}
+                  try { conn.close(); } catch (e) {}
+                  setNetworkState('online');
+                  return;
+                }
+
+                var curveName = activePq ? 'P-256' : 'P-384';
+                var peerEcdhBytes = b64ToBuf(msg.ecdhPub);
+                var peerEcdhKey = await crypto.subtle.importKey(
+                  'raw',
+                  peerEcdhBytes,
+                  { name: 'ECDH', namedCurve: curveName },
+                  false,
+                  []
+                );
                 var ssEcdhBits = await crypto.subtle.deriveBits(
-                  { name: 'ECDH', public: receiverEcdhKey },
-                  myEcdhPair.privateKey,
-                  receiverUsesPq ? 256 : 384
+                  { name: 'ECDH', public: peerEcdhKey },
+                  senderEcdhPair.privateKey,
+                  activePq ? 256 : 384
                 );
                 var ssEcdh = new Uint8Array(ssEcdhBits);
 
                 var ssPq = null;
-                var transcript = concatUint8(receiverEcdhBytes, myEcdhPubRaw);
-                var responsePayload = {
-                  type: 'pq-response',
-                  suite: receiverUsesPq ? 'ML-KEM-768+P-256' : 'ECDH-P-384',
-                  ecdhPub: bufToB64(myEcdhPubRaw),
-                  deviceLabel: settings.deviceLabel || ''
-                };
-
-                if (receiverUsesPq) {
-                  var receiverMlKemPk = b64ToBuf(data.mlkemPk);
-                  var kem = new MlKem768();
-                  var encapRes = await kem.encap(receiverMlKemPk);
-                  var ctBytes = encapRes[0];
-                  ssPq = encapRes[1];
-                  responsePayload.mlkemCt = bufToB64(ctBytes);
-                  transcript = concatUint8(transcript, concatUint8(receiverMlKemPk, ctBytes));
+                var transcript = concatUint8(senderEcdhPubRaw, peerEcdhBytes);
+                if (activePq) {
+                  var ctBytes = b64ToBuf(msg.mlkemCt);
+                  ssPq = await senderMlKemInstance.decap(ctBytes, senderMlKemSk);
+                  transcript = concatUint8(transcript, concatUint8(senderMlKemPk, ctBytes));
                 }
 
                 var derived = await deriveHybridSession(ssPq, ssEcdh, transcript);
@@ -2548,21 +2709,24 @@
                 senderWaitingLabel.textContent = 'Connected';
                 setNetworkState('connected');
 
-                conn.send(responsePayload);
+                startSendingFiles(conn);
               } catch (err) {
-                showNotice('Key exchange failed: ' + err.message, true);
-                setNetworkState('online');
+                showNotice('Key exchange failed: ' + err.message);
                 try { conn.close(); } catch (e) {}
+                setNetworkState('online');
               }
-            } else if (data.type === 'pq-ack') {
-              startSendingFiles(conn);
-            } else if (data.type === 'pq-abort') {
-              showNotice(data.reason || 'Handshake aborted by receiver.', true);
-              setNetworkState('online');
-            } else if (data.type === 'cancel') {
+            } else if (msg.t === 'chunk-ack') {
+              if (typeof msg.acked === 'number' && msg.acked > senderAckedChunks) {
+                senderAckedChunks = msg.acked;
+                if (senderAckWakeup && (senderSentChunks - senderAckedChunks < MAX_UNACKED_CHUNKS / 2)) {
+                  senderAckWakeup();
+                }
+              }
+            } else if (msg.t === 'cancel') {
               sendCancelled = true;
               isSending = false;
-              showNotice('Transfer cancelled by receiver.', true);
+              if (senderAckWakeup) senderAckWakeup();
+              showNotice(msg.reason || 'Transfer cancelled by receiver.');
               setNetworkState('online');
               sendProgressBox.classList.add('hidden');
               sendActions.classList.remove('hidden');
@@ -2570,9 +2734,10 @@
           });
 
           conn.on('close', function () {
+            if (senderAckWakeup) senderAckWakeup();
             if (isSending && !sendCancelled) {
               isSending = false;
-              showNotice('Receiver disconnected before transfer finished.', true);
+              showNotice('Receiver disconnected before transfer finished.');
               sendActions.classList.remove('hidden');
             }
             setNetworkState('online');
@@ -2580,7 +2745,11 @@
         });
 
         senderPeer.on('error', function (err) {
-          showNotice('Connection error: ' + (err && err.type ? err.type : 'network issue'), true);
+          if (err && err.type === 'unavailable-id') {
+            initSenderPeer();
+            return;
+          }
+          showNotice('Connection error: ' + (err && err.type ? err.type : 'network issue'));
           setNetworkState('offline');
         });
       }
@@ -2589,6 +2758,9 @@
         if (isSending || selectedFiles.length === 0 || !senderAesKey) return;
         isSending = true;
         sendCancelled = false;
+        senderSentChunks = 0;
+        senderAckedChunks = 0;
+        senderAckWakeup = null;
         showNotice('');
 
         var totalBytes = selectedFiles.reduce(function (s, f) { return s + f.size; }, 0);
@@ -2599,12 +2771,6 @@
         sendActions.classList.add('hidden');
         cancelSendBtn.classList.remove('hidden');
 
-        var manifest = selectedFiles.map(function (f) {
-          return { name: f.name, size: f.size, type: f.type || 'application/octet-stream' };
-        });
-
-        conn.send({ type: 'manifest', files: manifest, totalBytes: totalBytes });
-
         var lastTime = performance.now();
         var lastBytes = 0;
         var currentSpeed = 0;
@@ -2614,32 +2780,44 @@
             if (sendCancelled || !conn.open) break;
             var file = selectedFiles[i];
             sendCurrentFile.textContent = file.name;
+
             conn.send({
-              type: 'file-start',
-              index: i,
+              t: 'meta',
+              fileIndex: i,
               name: file.name,
               size: file.size,
-              mime: file.type || 'application/octet-stream'
+              mime: file.type || 'application/octet-stream',
+              totalBytes: totalBytes
             });
 
             var offset = 0;
-            var chunkSeq = 0;
+            var seq = 0;
             while (offset < file.size) {
               if (sendCancelled || !conn.open) break;
               var slice = file.slice(offset, offset + chunkSize);
               var plainBuffer = await slice.arrayBuffer();
-              var encryptedBuffer = await encryptChunk(senderAesKey, plainBuffer, i, chunkSeq);
+              var enc = await encryptChunk(senderAesKey, plainBuffer, i, seq);
 
               if (sendCancelled || !conn.open) break;
               await waitForBufferDrain(conn.dataChannel);
+              await waitForReceiverWindow(conn);
+              if (sendCancelled || !conn.open) break;
 
-              conn.send(encryptedBuffer);
+              conn.send({
+                t: 'chunk',
+                fileIndex: i,
+                seq: seq,
+                iv: enc.iv,
+                data: enc.data
+              });
+
               offset += plainBuffer.byteLength;
               sentBytes += plainBuffer.byteLength;
-              chunkSeq++;
+              seq++;
+              senderSentChunks++;
 
               var now = performance.now();
-              if (now - lastTime >= 200 || sentBytes === totalBytes) {
+              if (now - lastTime >= 180 || sentBytes === totalBytes) {
                 var dt = (now - lastTime) / 1000;
                 if (dt > 0) currentSpeed = (sentBytes - lastBytes) / dt;
                 lastTime = now;
@@ -2655,11 +2833,11 @@
             }
 
             if (sendCancelled || !conn.open) break;
-            conn.send({ type: 'file-end', index: i });
+            conn.send({ t: 'file-done', fileIndex: i });
           }
 
           if (!sendCancelled && conn.open) {
-            conn.send({ type: 'all-done' });
+            conn.send({ t: 'all-done' });
             sendPercent.textContent = '100%';
             sendProgressBar.style.transform = 'scaleX(1)';
             sendBytes.textContent = formatBytes(totalBytes) + ' / ' + formatBytes(totalBytes);
@@ -2671,7 +2849,7 @@
           }
         } catch (err) {
           if (!sendCancelled) {
-            showNotice('Transfer interrupted: ' + err.message, true);
+            showNotice('Transfer interrupted: ' + err.message);
             sendActions.classList.remove('hidden');
           }
         } finally {
@@ -2680,14 +2858,23 @@
       }
 
       /* ========================================================================
-         Receiver Logic
+         Receiver Logic (pq-hello Retry + 15s Watchdog + Sequential Disk Stream)
          ======================================================================== */
+      function clearReceiverTimers() {
+        clearTimeout(receiverWatchdog);
+        clearInterval(receiverHelloTimer);
+        receiverWatchdog = null;
+        receiverHelloTimer = null;
+      }
+
       function destroyReceiverPeer() {
+        clearReceiverTimers();
         try { if (receiverConn) receiverConn.close(); } catch (e) {}
         try { if (receiverPeer) receiverPeer.destroy(); } catch (e) {}
         receiverConn = null;
         receiverPeer = null;
         receiverAesKey = null;
+        receiverHandshakeDone = false;
         receiveSafetyBadge.classList.add('hidden');
         receivePeerName.classList.add('hidden');
       }
@@ -2712,7 +2899,7 @@
         return url;
       }
 
-      function appendReceivedFileItem(name, size, blobUrl) {
+      function appendReceivedFileItem(name, size, blobUrl, savedDirectly) {
         receivedFileList.classList.remove('hidden');
         var item = document.createElement('div');
         item.className = 'file-item';
@@ -2731,20 +2918,28 @@
         nameEl.textContent = name;
         var sizeEl = document.createElement('div');
         sizeEl.className = 'file-size';
-        sizeEl.textContent = formatBytes(size);
+        sizeEl.textContent = formatBytes(size) + (savedDirectly ? ' \u2022 Saved to folder' : '');
         meta.appendChild(nameEl);
         meta.appendChild(sizeEl);
         left.appendChild(meta);
 
-        var dlLink = document.createElement('a');
-        dlLink.href = blobUrl;
-        dlLink.download = name;
-        dlLink.className = 'btn btn-secondary btn-sm';
-        dlLink.style.textDecoration = 'none';
-        dlLink.textContent = 'Download';
-
         item.appendChild(left);
-        item.appendChild(dlLink);
+
+        if (savedDirectly) {
+          var badge = document.createElement('span');
+          badge.className = 'safety-badge';
+          badge.textContent = 'Saved';
+          item.appendChild(badge);
+        } else if (blobUrl) {
+          var dlLink = document.createElement('a');
+          dlLink.href = blobUrl;
+          dlLink.download = name;
+          dlLink.className = 'btn btn-secondary btn-sm';
+          dlLink.style.textDecoration = 'none';
+          dlLink.textContent = 'Download';
+          item.appendChild(dlLink);
+        }
+
         receivedFileList.appendChild(item);
       }
 
@@ -2767,7 +2962,12 @@
 
       cancelReceiveBtn.addEventListener('click', function () {
         receiveCancelled = true;
-        try { if (receiverConn && receiverConn.open) receiverConn.send({ type: 'cancel' }); } catch (e) {}
+        if (activeDiskWriter) {
+          var w = activeDiskWriter;
+          activeDiskWriter = null;
+          w.abort();
+        }
+        try { if (receiverConn && receiverConn.open) receiverConn.send({ t: 'cancel' }); } catch (e) {}
         receiveProgressBox.classList.add('hidden');
         setConnectLoading(false);
         destroyReceiverPeer();
@@ -2778,7 +2978,7 @@
       function connectToSender(rawCode) {
         var cleanCode = extractShareCode(rawCode);
         if (cleanCode.length !== 6) {
-          showNotice('Please enter a valid 6-character share code.', true);
+          showNotice('Please enter a valid 6-character share code.');
           return;
         }
         codeInput.value = cleanCode;
@@ -2789,32 +2989,43 @@
         receiveCancelled = false;
         totalIncomingBytes = 0;
         receivedTotalBytes = 0;
-        currentChunks = [];
+        receiveWriteChain = Promise.resolve();
+        receiveAckedChunks = 0;
+        activeDiskWriter = null;
         currentFileMeta = null;
 
         setConnectLoading(true);
         setNetworkState('connecting');
 
+        // 15-second watchdog timer
+        receiverWatchdog = setTimeout(function () {
+          if (!receiverHandshakeDone) {
+            setConnectLoading(false);
+            receiveProgressBox.classList.add('hidden');
+            destroyReceiverPeer();
+            setNetworkState('online');
+            showToast('Connection timed out — check code or network');
+            showNotice('Could not connect to code ' + cleanCode + '. Verify the sender is online.');
+          }
+        }, CONNECT_TIMEOUT_MS);
+
         try {
           receiverPeer = new window.Peer(PEER_CONFIG);
         } catch (err) {
+          clearReceiverTimers();
           setConnectLoading(false);
-          showNotice('Could not initialize P2P connection.', true);
+          showNotice('Could not initialize P2P connection.');
           setNetworkState('offline');
           return;
         }
 
         receiverPeer.on('open', function () {
-          receiverConn = receiverPeer.connect(PEER_PREFIX + cleanCode, { reliable: true });
+          receiverConn = receiverPeer.connect(PEER_PREFIX + cleanCode, {
+            reliable: true,
+            serialization: 'binary'
+          });
 
-          var receiverEcdhPair = null;
-          var receiverEcdhPubRaw = null;
-          var receiverMlKemInstance = null;
-          var receiverMlKemPk = null;
-          var receiverMlKemSk = null;
-          var usePqCurve = false;
-
-          receiverConn.on('open', async function () {
+          receiverConn.on('open', function () {
             setConnectLoading(false);
             receiveProgressBox.classList.remove('hidden');
             cancelReceiveBtn.classList.remove('hidden');
@@ -2826,104 +3037,44 @@
             lastSpeedTime = performance.now();
             lastSpeedBytes = 0;
 
-            try {
-              var MlKem768 = await loadMlKem();
-              if (!MlKem768 && settings.requirePq) {
-                showNotice('ML-KEM-768 module unavailable and strict Post-Quantum mode is enabled.', true);
-                receiveProgressBox.classList.add('hidden');
-                destroyReceiverPeer();
-                setNetworkState('online');
+            // Send pq-hello immediately and retry every 1200ms (up to 8 times) until pq-init arrives
+            receiverHelloAttempts = 0;
+            function sendHello() {
+              if (receiveCancelled || receiverHandshakeDone || !receiverConn || !receiverConn.open) {
+                clearInterval(receiverHelloTimer);
                 return;
               }
-
-              usePqCurve = Boolean(MlKem768);
-              var curveName = usePqCurve ? 'P-256' : 'P-384';
-              receiverEcdhPair = await crypto.subtle.generateKey(
-                { name: 'ECDH', namedCurve: curveName },
-                false,
-                ['deriveBits']
-              );
-              receiverEcdhPubRaw = new Uint8Array(await crypto.subtle.exportKey('raw', receiverEcdhPair.publicKey));
-
-              var initPayload = {
-                type: 'pq-init',
-                suite: usePqCurve ? 'ML-KEM-768+P-256' : 'ECDH-P-384',
-                ecdhPub: bufToB64(receiverEcdhPubRaw),
-                deviceLabel: settings.deviceLabel || ''
-              };
-
-              if (usePqCurve) {
-                receiverMlKemInstance = new MlKem768();
-                var kp = await receiverMlKemInstance.generateKeyPair();
-                receiverMlKemPk = kp[0];
-                receiverMlKemSk = kp[1];
-                initPayload.mlkemPk = bufToB64(receiverMlKemPk);
+              receiverHelloAttempts++;
+              receiverConn.send({ t: 'pq-hello', deviceLabel: settings.deviceLabel || '' });
+              if (receiverHelloAttempts >= 8) {
+                clearInterval(receiverHelloTimer);
               }
-
-              receiverConn.send(initPayload);
-            } catch (err) {
-              showNotice('Key generation failed: ' + err.message, true);
-              receiveProgressBox.classList.add('hidden');
-              destroyReceiverPeer();
-              setNetworkState('online');
             }
+            sendHello();
+            receiverHelloTimer = setInterval(sendHello, 1200);
           });
 
-          receiverConn.on('data', async function (data) {
-            if (receiveCancelled) return;
+          receiverConn.on('data', function (msg) {
+            if (receiveCancelled || !msg || typeof msg !== 'object' || !msg.t) return;
 
-            if (data instanceof ArrayBuffer || ArrayBuffer.isView(data)) {
-              if (!receiverAesKey) {
-                receiveCancelled = true;
-                showNotice('Rejected unencrypted payload before handshake completed.', true);
-                destroyReceiverPeer();
-                setNetworkState('online');
-                return;
-              }
-              try {
-                var framed = data instanceof ArrayBuffer
-                  ? data
-                  : data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
-                var plainChunk = await decryptChunk(receiverAesKey, framed, currentFileIndex, receiveChunkSeq);
-                receiveChunkSeq++;
-                currentChunks.push(plainChunk);
-                receivedTotalBytes += plainChunk.byteLength;
+            if (msg.t === 'pq-init') {
+              clearInterval(receiverHelloTimer);
+              if (receiverHandshakeDone) return;
 
-                var now = performance.now();
-                if (now - lastSpeedTime >= 200 || receivedTotalBytes === totalIncomingBytes) {
-                  var dt = (now - lastSpeedTime) / 1000;
-                  var speed = dt > 0 ? (receivedTotalBytes - lastSpeedBytes) / dt : 0;
-                  lastSpeedTime = now;
-                  lastSpeedBytes = receivedTotalBytes;
-
-                  var pct = totalIncomingBytes > 0 ? Math.min(100, (receivedTotalBytes / totalIncomingBytes) * 100) : 0;
-                  receivePercent.textContent = Math.round(pct) + '%';
-                  receiveProgressBar.style.transform = 'scaleX(' + (pct / 100) + ')';
-                  receiveBytes.textContent = formatBytes(receivedTotalBytes) + ' / ' + formatBytes(totalIncomingBytes);
-                  var eta = speed > 0 ? formatEta((totalIncomingBytes - receivedTotalBytes) / speed) : '';
-                  receiveSpeedEta.textContent = formatBytes(speed) + '/s' + (eta ? ' \u2022 ' + eta : '');
-                }
-              } catch (authErr) {
-                receiveCancelled = true;
-                receiveProgressBox.classList.add('hidden');
-                showNotice('AES-256-GCM authentication failed: data integrity compromised.', true);
-                destroyReceiverPeer();
-                setNetworkState('online');
-              }
-              return;
-            }
-
-            if (data && typeof data === 'object') {
-              if (data.type === 'pq-response') {
+              (async function () {
                 try {
-                  if (data.deviceLabel) {
-                    receivePeerName.textContent = data.deviceLabel;
+                  if (msg.deviceLabel) {
+                    receivePeerName.textContent = msg.deviceLabel;
                     receivePeerName.classList.remove('hidden');
                   }
-                  var activePq = usePqCurve && data.suite === 'ML-KEM-768+P-256' && Boolean(data.mlkemCt);
+
+                  var senderOfferedPq = msg.suite === 'ML-KEM-768+P-256' && Boolean(msg.mlkemPk);
+                  var MlKem768 = senderOfferedPq ? await loadMlKemWithTimeout() : null;
+                  var activePq = Boolean(senderOfferedPq && MlKem768);
 
                   if (!activePq && settings.requirePq) {
-                    showNotice('Sender downgraded from ML-KEM-768 and strict Post-Quantum mode is enabled.', true);
+                    showNotice('Post-Quantum ML-KEM-768 unavailable and strict mode is enabled.');
+                    try { receiverConn.send({ t: 'cancel', reason: 'Receiver requires ML-KEM-768 handshake.' }); } catch (e) {}
                     receiveProgressBox.classList.add('hidden');
                     destroyReceiverPeer();
                     setNetworkState('online');
@@ -2931,7 +3082,7 @@
                   }
 
                   var curveName = activePq ? 'P-256' : 'P-384';
-                  var senderEcdhBytes = b64ToBuf(data.ecdhPub);
+                  var senderEcdhBytes = b64ToBuf(msg.ecdhPub);
                   var senderEcdhKey = await crypto.subtle.importKey(
                     'raw',
                     senderEcdhBytes,
@@ -2939,62 +3090,150 @@
                     false,
                     []
                   );
+                  var myEcdhPair = await crypto.subtle.generateKey(
+                    { name: 'ECDH', namedCurve: curveName },
+                    false,
+                    ['deriveBits']
+                  );
+                  var myEcdhPubRaw = new Uint8Array(await crypto.subtle.exportKey('raw', myEcdhPair.publicKey));
                   var ssEcdhBits = await crypto.subtle.deriveBits(
                     { name: 'ECDH', public: senderEcdhKey },
-                    receiverEcdhPair.privateKey,
+                    myEcdhPair.privateKey,
                     activePq ? 256 : 384
                   );
                   var ssEcdh = new Uint8Array(ssEcdhBits);
 
                   var ssPq = null;
-                  var transcript = concatUint8(receiverEcdhPubRaw, senderEcdhBytes);
+                  var transcript = concatUint8(senderEcdhBytes, myEcdhPubRaw);
+                  var respPayload = {
+                    t: 'pq-resp',
+                    suite: activePq ? 'ML-KEM-768+P-256' : 'ECDH-P-384',
+                    ecdhPub: bufToB64(myEcdhPubRaw)
+                  };
+
                   if (activePq) {
-                    var ctBytes = b64ToBuf(data.mlkemCt);
-                    ssPq = await receiverMlKemInstance.decap(ctBytes, receiverMlKemSk);
-                    transcript = concatUint8(transcript, concatUint8(receiverMlKemPk, ctBytes));
+                    var senderMlKemPk = b64ToBuf(msg.mlkemPk);
+                    var kem = new MlKem768();
+                    var encapRes = await kem.encap(senderMlKemPk);
+                    var ctBytes = encapRes[0];
+                    ssPq = encapRes[1];
+                    respPayload.mlkemCt = bufToB64(ctBytes);
+                    transcript = concatUint8(transcript, concatUint8(senderMlKemPk, ctBytes));
                   }
 
                   var derived = await deriveHybridSession(ssPq, ssEcdh, transcript);
                   receiverAesKey = derived.aesKey;
+                  receiverHandshakeDone = true;
+                  clearTimeout(receiverWatchdog);
 
                   receiveSafetyHex.textContent = derived.safetyHex;
                   receiveSafetyBadge.classList.remove('hidden');
                   setNetworkState('connected');
                   receiveCurrentFile.textContent = 'Waiting for files...';
-                  receiverConn.send({ type: 'pq-ack' });
+
+                  receiverConn.send(respPayload);
                 } catch (err) {
-                  showNotice('Key decapsulation failed: ' + err.message, true);
+                  showNotice('Key exchange failed: ' + err.message);
                   receiveProgressBox.classList.add('hidden');
                   destroyReceiverPeer();
                   setNetworkState('online');
                 }
-              } else if (data.type === 'pq-abort') {
-                showNotice(data.reason || 'Handshake aborted by sender.', true);
-                receiveProgressBox.classList.add('hidden');
+              })();
+            } else if (msg.t === 'meta') {
+              totalIncomingBytes = msg.totalBytes || msg.size || 0;
+              var nextMeta = {
+                fileIndex: msg.fileIndex || 0,
+                name: msg.name || 'file',
+                size: msg.size || 0,
+                mime: msg.mime || 'application/octet-stream'
+              };
+              currentFileMeta = nextMeta;
+
+              receiveWriteChain = receiveWriteChain.then(async function () {
+                if (receiveCancelled) return;
+                activeDiskWriter = await createDiskStreamWriter(nextMeta);
+                receiveCurrentFile.textContent = activeDiskWriter.finalName;
+                receiveBytes.textContent = formatBytes(receivedTotalBytes) + ' / ' + formatBytes(totalIncomingBytes);
+              });
+            } else if (msg.t === 'chunk') {
+              if (!receiverAesKey) {
+                receiveCancelled = true;
+                showNotice('Rejected unencrypted payload before handshake completed.');
                 destroyReceiverPeer();
                 setNetworkState('online');
-              } else if (data.type === 'manifest') {
-                totalIncomingBytes = data.totalBytes || 0;
-                receiveBytes.textContent = '0 B / ' + formatBytes(totalIncomingBytes);
-              } else if (data.type === 'file-start') {
-                currentFileIndex = typeof data.index === 'number' ? data.index : 0;
-                receiveChunkSeq = 0;
-                currentFileMeta = {
-                  name: data.name || 'file',
-                  size: data.size || 0,
-                  mime: data.mime || 'application/octet-stream'
-                };
-                currentChunks = [];
-                receiveCurrentFile.textContent = currentFileMeta.name;
-              } else if (data.type === 'file-end') {
-                if (currentFileMeta) {
-                  var blob = new Blob(currentChunks, { type: currentFileMeta.mime });
-                  var blobUrl = triggerDownload(blob, currentFileMeta.name);
-                  appendReceivedFileItem(currentFileMeta.name, currentFileMeta.size || blob.size, blobUrl);
-                  currentChunks = [];
-                  currentFileMeta = null;
+                return;
+              }
+
+              var fIdx = msg.fileIndex >>> 0;
+              var seq = msg.seq >>> 0;
+              var rawIv = msg.iv;
+              var rawCipher = msg.data;
+
+              receiveWriteChain = receiveWriteChain.then(async function () {
+                if (receiveCancelled || !activeDiskWriter) return;
+                try {
+                  var ivBytes = await toUint8Array(rawIv);
+                  var cipherBytes = await toUint8Array(rawCipher);
+                  var plainChunk = await decryptChunk(receiverAesKey, ivBytes, cipherBytes, fIdx, seq);
+                  await activeDiskWriter.write(plainChunk);
+
+                  receivedTotalBytes += plainChunk.byteLength;
+                  receiveAckedChunks++;
+
+                  if (receiveAckedChunks % FLOW_ACK_INTERVAL === 0 && receiverConn && receiverConn.open) {
+                    try { receiverConn.send({ t: 'chunk-ack', acked: receiveAckedChunks }); } catch (e) {}
+                  }
+
+                  var now = performance.now();
+                  if (now - lastSpeedTime >= 180 || receivedTotalBytes === totalIncomingBytes) {
+                    var dt = (now - lastSpeedTime) / 1000;
+                    var speed = dt > 0 ? (receivedTotalBytes - lastSpeedBytes) / dt : 0;
+                    lastSpeedTime = now;
+                    lastSpeedBytes = receivedTotalBytes;
+
+                    var pct = totalIncomingBytes > 0 ? Math.min(100, (receivedTotalBytes / totalIncomingBytes) * 100) : 0;
+                    receivePercent.textContent = Math.round(pct) + '%';
+                    receiveProgressBar.style.transform = 'scaleX(' + (pct / 100) + ')';
+                    receiveBytes.textContent = formatBytes(receivedTotalBytes) + ' / ' + formatBytes(totalIncomingBytes);
+                    var eta = speed > 0 ? formatEta((totalIncomingBytes - receivedTotalBytes) / speed) : '';
+                    receiveSpeedEta.textContent = formatBytes(speed) + '/s' + (eta ? ' \u2022 ' + eta : '');
+                  }
+                } catch (err) {
+                  if (!receiveCancelled) {
+                    receiveCancelled = true;
+                    if (activeDiskWriter) {
+                      var w = activeDiskWriter;
+                      activeDiskWriter = null;
+                      await w.abort();
+                    }
+                    receiveProgressBox.classList.add('hidden');
+                    showNotice('Decryption or disk write failed: ' + err.message);
+                    destroyReceiverPeer();
+                    setNetworkState('online');
+                  }
                 }
-              } else if (data.type === 'all-done') {
+              });
+            } else if (msg.t === 'file-done') {
+              var finishedMeta = currentFileMeta;
+              currentFileMeta = null;
+              receiveWriteChain = receiveWriteChain.then(async function () {
+                if (receiveCancelled || !activeDiskWriter || !finishedMeta) return;
+                var writer = activeDiskWriter;
+                activeDiskWriter = null;
+                var result = await writer.close();
+                if (result.savedDirectly) {
+                  appendReceivedFileItem(result.name, finishedMeta.size, null, true);
+                } else {
+                  var blobUrl = triggerDownload(result.blob, result.name);
+                  appendReceivedFileItem(result.name, finishedMeta.size || result.blob.size, blobUrl, false);
+                  if (typeof result.cleanup === 'function') {
+                    setTimeout(function () { result.cleanup(); }, 12000);
+                  }
+                }
+              });
+            } else if (msg.t === 'all-done') {
+              receiveWriteChain = receiveWriteChain.then(function () {
+                if (receiveCancelled) return;
                 receivePercent.textContent = '100%';
                 receiveProgressBar.style.transform = 'scaleX(1)';
                 receiveBytes.textContent = formatBytes(totalIncomingBytes) + ' / ' + formatBytes(totalIncomingBytes);
@@ -3002,27 +3241,37 @@
                 cancelReceiveBtn.classList.add('hidden');
                 playChime();
                 showToast('Files received');
-              } else if (data.type === 'cancel') {
-                receiveCancelled = true;
-                receiveProgressBox.classList.add('hidden');
-                showNotice('Transfer cancelled by sender.', true);
-                setNetworkState('online');
+              });
+            } else if (msg.t === 'cancel') {
+              receiveCancelled = true;
+              clearReceiverTimers();
+              if (activeDiskWriter) {
+                var w = activeDiskWriter;
+                activeDiskWriter = null;
+                w.abort();
               }
+              receiveProgressBox.classList.add('hidden');
+              setConnectLoading(false);
+              showNotice(msg.reason || 'Transfer cancelled by sender.');
+              setNetworkState('online');
             }
           });
 
           receiverConn.on('close', function () {
+            clearReceiverTimers();
             setConnectLoading(false);
             setNetworkState('online');
           });
         });
 
         receiverPeer.on('error', function (err) {
+          clearReceiverTimers();
           setConnectLoading(false);
           var msg = err && err.type === 'peer-unavailable'
             ? 'No active sender found for code ' + cleanCode + '.'
             : 'Connection failed. Check the code and try again.';
-          showNotice(msg, true);
+          showNotice(msg);
+          showToast(err && err.type === 'peer-unavailable' ? 'Code not found' : 'Connection failed');
           setNetworkState(err && err.type === 'peer-unavailable' ? 'online' : 'offline');
         });
       }
@@ -3033,11 +3282,12 @@
       });
 
       /* ========================================================================
-         Initialize App, Preload PQ Module & Auto-Detect ?code=XXXXXX
+         Boot: Settings, Favicon, Preload ML-KEM, Network Probe & ?code= Auto-Connect
          ======================================================================== */
       syncSettingsUI();
-      initPngFavicons();
-      loadMlKem();
+      updateDiskTargetUI();
+      initAppleTouchIcon();
+      loadMlKemWithTimeout();
 
       window.addEventListener('load', function () {
         var urlCode = null;
